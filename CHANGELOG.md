@@ -1,5 +1,19 @@
 # CHANGELOG
 
+## 2026.11.30
+
+### What Changed
+- **kiro-audit: the tumbler check no longer FAILs on systems without tumbler.** It failed whenever `libgepub` was
+  missing, but only tumbler (Xfce's thumbnailer) needs it. A Plasma-only install has neither, so every Kiro Plasma
+  install got a false FAIL. Found on the v26.11.30 Plasma ISO test on riker: 181 / 6 / 1 before, 181 / 6 / 0 after.
+
+### Technical Details
+- `check_tumbler` returns early with an INFO line when `pkg_missing tumbler`. On systems with tumbler the PASS/FAIL
+  is unchanged. The INFO text stays English like the other findings, so there are no new catalog strings.
+
+### Files Modified
+- `usr/local/bin/kiro-audit`
+
 ## 2026.11.26
 
 ### What Changed

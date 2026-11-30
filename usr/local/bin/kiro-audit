@@ -1142,6 +1142,12 @@ check_tuned_profile() {
 check_tumbler() {
     log_section "$(_t "Tumbler / thumbnailing")"
 
+    # libgepub is only needed by tumbler (Xfce); a Plasma-only install has neither.
+    if pkg_missing tumbler; then
+        info "tumbler not installed — libgepub check not applicable"
+        return
+    fi
+
     pkg_installed libgepub \
         && pass "libgepub installed (tumbler EPUB thumbnailer)" \
         || fail "libgepub missing — tumbler logs 'cannot open shared object file: libgepub-0.7.so.0' on every file-manager launch"
