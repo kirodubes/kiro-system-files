@@ -28,6 +28,13 @@ source /usr/local/lib/kiro-common.sh
 
 **Documented exception — `usr/local/bin/kiro-skell` and `usr/local/bin/kiro-skell-all`.** This pair of scripts does **not** source the library; each **inlines** the handful of helpers it needs (colors, `log_info`, `log_success`, `show_help`, `show_version`, `execute_or_dryrun`, the ERR trap). `kiro-skell` is the **fast** default (backs up only the `~/.config` entries `/etc/skel` overwrites, scanned dynamically); `kiro-skell-all` is the **full** variant (backs up the whole `~/.config`). Reason for self-containment: `kiro-skell` is the single source of truth for ATT's `skell`, which is fetched and shipped to **non-Kiro** systems (stock Arch, Endeavour, CachyOS, Manjaro) where `/usr/local/lib/kiro-common.sh` does not exist. Sourcing it would hard-fail off-Kiro. Keep both self-contained; do not "fix" them to source the library. All their user-facing text uses `"$(basename "$0")"` so a verbatim copy under another name (e.g. `skell`) prints that name unchanged. If `kiro-common.sh`'s log format changes, update the inline copies here by hand.
 
+**Documented exception — `usr/local/bin/kiro-seed-config`** (2026-12-03). Plain `#!/bin/sh`, silent, always exits
+0, no library: the TWM session launchers call it inside a login (`[ -x /usr/local/bin/kiro-seed-config ] &&
+/usr/local/bin/kiro-seed-config .config/<wm> || true`), where `kiro-common.sh`'s ERR trap (banner + 10 s wait) must
+never fire. It copies each named `/etc/skel` path into `$HOME` only when nothing is there (no overwrite, links left
+alone). No TWM package depends on kiro-system-files, so callers must keep the guard. Listed in Kiro-HQ
+`TEMPLATE_EXCLUSIONS.md`.
+
 Key sections and their functions:
 - **Colors** — `$RED`, `$GREEN`, `$YELLOW`, `$BLUE`, `$CYAN`, `$BOLD`, `$RESET` (tput-based, disabled when not a terminal)
 - **Logging** — `log_section`, `log_subsection`, `log_info`, `log_success`, `log_warn`, `log_error`

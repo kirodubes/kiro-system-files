@@ -1,5 +1,27 @@
 # CHANGELOG
 
+## 2026.12.03
+
+### What Changed
+- **New `kiro-seed-config`: one helper that gives a user a desktop's config when it is missing.** `/etc/skel` only
+  reaches users created after a desktop was installed; a second user, a desktop added with plain pacman or a deleted
+  folder left the session without its config (Hyprland editions don't start at all, bspwm and river have no keys).
+  The tiling window managers' session launchers will call this helper before they start; nothing calls it yet in
+  the released packages, so this changes nothing for users today. The `-nemesis` test packages call it first.
+
+### Technical Details
+- `usr/local/bin/kiro-seed-config <path-under-skel> ...`: per path, copy `/etc/skel/<path>` to `$HOME/<path>`
+  only when that does not exist and is not a link (`cp -r` to `.kiro-new`, then `mv`; the temp copy is removed on
+  failure). Leading `/` stripped, paths with `..` refused. Plain `sh`, silent, always exit 0, no `kiro-common.sh`
+  (runs inside a login; documented exception in CLAUDE.md and Kiro-HQ `TEMPLATE_EXCLUSIONS.md`).
+- Tested on the main dev machine against a scratch skel: copy of folders and files, existing folder and dangling link
+  untouched, read-only `~/.config` (exit 0, nothing left), space in `$HOME`, no arguments. `tests/check.sh`: 0 FAIL,
+  0 WARN; shellcheck clean.
+
+### Files Modified
+- `usr/local/bin/kiro-seed-config` (new)
+- `CLAUDE.md`, `CHANGELOG.md`
+
 ## 2026.11.30
 
 ### What Changed
