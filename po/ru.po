@@ -116,36 +116,6 @@ msgstr "Полный отчёт о системе и оборудовании (i
 msgid "inxi;system;hardware;info;information;"
 msgstr "система;оборудование;сведения;inxi;system;hardware;info;information;"
 
-#: usr/local/bin/kiro-appstream-jxl2png:66 usr/local/bin/kiro-aur-check:200
-#: usr/local/bin/kiro-aur-check-notice:111 usr/local/bin/kiro-calamares-log:177
-#: usr/local/bin/kiro-diag:388 usr/local/bin/kiro-enable-ssh:55
-#: usr/local/bin/kiro-fix-gpg-conf:49 usr/local/bin/kiro-fix-mirrors:49
-#: usr/local/bin/kiro-fix-pacman-conf:51 usr/local/bin/kiro-fix-pacman-keys:49
-#: usr/local/bin/kiro-get-mirrors:49 usr/local/bin/kiro-get-nemesis:51
-#: usr/local/bin/kiro-iso-version:43 usr/local/bin/kiro-keep-kirotux-repo:50
-#: usr/local/bin/kiro-lint:431 usr/local/bin/kiro-paru-aur-check:127
-#: usr/local/bin/kiro-probe:58 usr/local/bin/kiro-probe-report:137
-#: usr/local/bin/kiro-report:347 usr/local/bin/kiro-set-cores:49
-#: usr/local/bin/kiro-set-cores-min1:50 usr/local/bin/kiro-set-cores-min2:50
-#: usr/local/bin/kiro-skell:142 usr/local/bin/kiro-skell-all:143
-#: usr/local/bin/kiro-which-vga:50 usr/local/bin/kiro-xlibre-swap:309
-#: usr/local/bin/kiro-yay-aur-check:129
-msgid "Unknown option:"
-msgstr "Неизвестный параметр:"
-
-#: usr/local/bin/kiro-appstream-jxl2png:73
-#: usr/local/bin/kiro-paru-aur-check:142 usr/local/bin/kiro-yay-aur-check:144
-msgid "This script must be run as root."
-msgstr "Этот скрипт нужно запускать от имени root."
-
-#: usr/local/bin/kiro-appstream-jxl2png:87
-#, sh-format
-msgid ""
-"Could not convert $count appstream icons to PNG; pamac shows them blank."
-msgstr ""
-"Не удалось преобразовать $count значков appstream в PNG; pamac показывает их "
-"пустыми."
-
 #: usr/local/bin/kiro-audit:166 usr/local/lib/kiro-common.sh:237
 #, sh-format
 msgid "$name needs root — requesting your password..."
@@ -156,7 +126,7 @@ msgstr "Для $name нужны права root — запрашивается �
 msgid "$name needs root — re-running with sudo..."
 msgstr "Для $name нужны права root — повторный запуск через sudo..."
 
-#: usr/local/bin/kiro-audit:346 usr/local/bin/kiro-audit:1504
+#: usr/local/bin/kiro-audit:346 usr/local/bin/kiro-audit:1510
 #: usr/local/bin/kiro-diag:227
 msgid "Kernel"
 msgstr "Ядро"
@@ -262,56 +232,56 @@ msgstr "Профиль питания tuned-ppd"
 msgid "Tumbler / thumbnailing"
 msgstr "Tumbler / миниатюры"
 
-#: usr/local/bin/kiro-audit:1151
+#: usr/local/bin/kiro-audit:1157
 msgid "Failed systemd units"
 msgstr "Сбойные юниты systemd"
 
-#: usr/local/bin/kiro-audit:1169
+#: usr/local/bin/kiro-audit:1175
 msgid "Boot time and updates (info)"
 msgstr "Время загрузки и обновления (инфо)"
 
-#: usr/local/bin/kiro-audit:1185 usr/local/bin/kiro-diag:252
+#: usr/local/bin/kiro-audit:1191 usr/local/bin/kiro-diag:252
 msgid "Bootloader"
 msgstr "Загрузчик"
 
-#: usr/local/bin/kiro-audit:1217
+#: usr/local/bin/kiro-audit:1223
 msgid "Btrfs snapshots"
 msgstr "Снимки Btrfs"
 
-#: usr/local/bin/kiro-audit:1297
+#: usr/local/bin/kiro-audit:1303
 msgid "Disk format & encryption"
 msgstr "Формат и шифрование диска"
 
-#: usr/local/bin/kiro-audit:1400
+#: usr/local/bin/kiro-audit:1406
 msgid "Kiro Plasma theme/config"
 msgstr "Тема/конфигурация Kiro Plasma"
 
-#: usr/local/bin/kiro-audit:1500
+#: usr/local/bin/kiro-audit:1506
 msgid "Kiro ISO — Installed System Audit"
 msgstr "Kiro ISO — аудит установленной системы"
 
-#: usr/local/bin/kiro-audit:1504
+#: usr/local/bin/kiro-audit:1510
 msgid "Date"
 msgstr "Дата"
 
-#: usr/local/bin/kiro-audit:1504
+#: usr/local/bin/kiro-audit:1510
 msgid "Host"
 msgstr "Хост"
 
-#: usr/local/bin/kiro-audit:1504
+#: usr/local/bin/kiro-audit:1510
 msgid "Virt"
 msgstr "Виртуализация"
 
-#: usr/local/bin/kiro-audit:1519
+#: usr/local/bin/kiro-audit:1525
 #, sh-format
 msgid "$vm_type (virtual machine)"
 msgstr "$vm_type (виртуальная машина)"
 
-#: usr/local/bin/kiro-audit:1556
+#: usr/local/bin/kiro-audit:1562
 msgid "Audit Summary"
 msgstr "Итоги аудита"
 
-#: usr/local/bin/kiro-audit:1567
+#: usr/local/bin/kiro-audit:1573
 #, sh-format
 msgid ""
 "Audit found $FAIL failure(s); $FIXED fix(es) applied — re-run to confirm"
@@ -319,22 +289,22 @@ msgstr ""
 "Аудит обнаружил ошибки: $FAIL; применено исправлений: $FIXED — запустите "
 "снова для проверки"
 
-#: usr/local/bin/kiro-audit:1569
+#: usr/local/bin/kiro-audit:1575
 #, sh-format
 msgid "Audit completed with $FAIL failure(s)"
 msgstr "Аудит завершён, ошибок: $FAIL"
 
-#: usr/local/bin/kiro-audit:1573
+#: usr/local/bin/kiro-audit:1579
 #, sh-format
 msgid "Audit completed with $WARN warning(s)"
 msgstr "Аудит завершён, предупреждений: $WARN"
 
-#: usr/local/bin/kiro-audit:1577
+#: usr/local/bin/kiro-audit:1583
 #, sh-format
 msgid "$name — all checks passed"
 msgstr "$name — все проверки пройдены"
 
-#: usr/local/bin/kiro-audit:1583
+#: usr/local/bin/kiro-audit:1589
 #, sh-format
 msgid ""
 "You are running on a virtual machine ($vm_type).\n"
@@ -384,6 +354,22 @@ msgstr ""
 #, sh-format
 msgid "Continue building $pkgbase anyway? [y/N]"
 msgstr "Всё равно продолжить сборку $pkgbase? [y/N]"
+
+#: usr/local/bin/kiro-aur-check:200 usr/local/bin/kiro-aur-check-notice:111
+#: usr/local/bin/kiro-calamares-log:177 usr/local/bin/kiro-diag:388
+#: usr/local/bin/kiro-enable-ssh:55 usr/local/bin/kiro-fix-gpg-conf:49
+#: usr/local/bin/kiro-fix-mirrors:49 usr/local/bin/kiro-fix-pacman-conf:51
+#: usr/local/bin/kiro-fix-pacman-keys:49 usr/local/bin/kiro-get-mirrors:49
+#: usr/local/bin/kiro-get-nemesis:51 usr/local/bin/kiro-iso-version:43
+#: usr/local/bin/kiro-keep-kirotux-repo:50 usr/local/bin/kiro-lint:431
+#: usr/local/bin/kiro-paru-aur-check:127 usr/local/bin/kiro-probe:58
+#: usr/local/bin/kiro-probe-report:137 usr/local/bin/kiro-report:347
+#: usr/local/bin/kiro-set-cores:49 usr/local/bin/kiro-set-cores-min1:50
+#: usr/local/bin/kiro-set-cores-min2:50 usr/local/bin/kiro-skell:142
+#: usr/local/bin/kiro-skell-all:143 usr/local/bin/kiro-which-vga:50
+#: usr/local/bin/kiro-xlibre-swap:309 usr/local/bin/kiro-yay-aur-check:129
+msgid "Unknown option:"
+msgstr "Неизвестный параметр:"
 
 #: usr/local/bin/kiro-aur-check:210
 #, sh-format
@@ -765,6 +751,10 @@ msgstr "Итоги проверки линтером"
 msgid "paru.conf already runs another PreBuildCommand; it was left alone."
 msgstr ""
 "paru.conf уже запускает другую PreBuildCommand; она оставлена без изменений."
+
+#: usr/local/bin/kiro-paru-aur-check:142 usr/local/bin/kiro-yay-aur-check:144
+msgid "This script must be run as root."
+msgstr "Этот скрипт нужно запускать от имени root."
 
 #: usr/local/bin/kiro-paru-aur-check:148
 msgid "AUR check switched on for paru."
@@ -1750,6 +1740,13 @@ msgstr "Создание системного отчёта: $report_file"
 #, sh-format
 msgid "System report created: $report_file"
 msgstr "Системный отчёт создан: $report_file"
+
+#, sh-format
+#~ msgid ""
+#~ "Could not convert $count appstream icons to PNG; pamac shows them blank."
+#~ msgstr ""
+#~ "Не удалось преобразовать $count значков appstream в PNG; pamac показывает "
+#~ "их пустыми."
 
 #~ msgid "kiro-set-cores"
 #~ msgstr "kiro-set-cores"

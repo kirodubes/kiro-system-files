@@ -115,34 +115,6 @@ msgstr "完整的系统和硬件报告（inxi）"
 msgid "inxi;system;hardware;info;information;"
 msgstr "系统;硬件;信息;inxi;system;hardware;info;information;"
 
-#: usr/local/bin/kiro-appstream-jxl2png:66 usr/local/bin/kiro-aur-check:200
-#: usr/local/bin/kiro-aur-check-notice:111 usr/local/bin/kiro-calamares-log:177
-#: usr/local/bin/kiro-diag:388 usr/local/bin/kiro-enable-ssh:55
-#: usr/local/bin/kiro-fix-gpg-conf:49 usr/local/bin/kiro-fix-mirrors:49
-#: usr/local/bin/kiro-fix-pacman-conf:51 usr/local/bin/kiro-fix-pacman-keys:49
-#: usr/local/bin/kiro-get-mirrors:49 usr/local/bin/kiro-get-nemesis:51
-#: usr/local/bin/kiro-iso-version:43 usr/local/bin/kiro-keep-kirotux-repo:50
-#: usr/local/bin/kiro-lint:431 usr/local/bin/kiro-paru-aur-check:127
-#: usr/local/bin/kiro-probe:58 usr/local/bin/kiro-probe-report:137
-#: usr/local/bin/kiro-report:347 usr/local/bin/kiro-set-cores:49
-#: usr/local/bin/kiro-set-cores-min1:50 usr/local/bin/kiro-set-cores-min2:50
-#: usr/local/bin/kiro-skell:142 usr/local/bin/kiro-skell-all:143
-#: usr/local/bin/kiro-which-vga:50 usr/local/bin/kiro-xlibre-swap:309
-#: usr/local/bin/kiro-yay-aur-check:129
-msgid "Unknown option:"
-msgstr "未知选项："
-
-#: usr/local/bin/kiro-appstream-jxl2png:73
-#: usr/local/bin/kiro-paru-aur-check:142 usr/local/bin/kiro-yay-aur-check:144
-msgid "This script must be run as root."
-msgstr "此脚本必须以 root 身份运行。"
-
-#: usr/local/bin/kiro-appstream-jxl2png:87
-#, sh-format
-msgid ""
-"Could not convert $count appstream icons to PNG; pamac shows them blank."
-msgstr "无法将 $count 个 appstream 图标转换为 PNG；pamac 会将其显示为空白。"
-
 #: usr/local/bin/kiro-audit:166 usr/local/lib/kiro-common.sh:237
 #, sh-format
 msgid "$name needs root — requesting your password..."
@@ -153,7 +125,7 @@ msgstr "$name 需要 root 权限 — 正在请求你的密码..."
 msgid "$name needs root — re-running with sudo..."
 msgstr "$name 需要 root 权限 — 正在使用 sudo 重新运行..."
 
-#: usr/local/bin/kiro-audit:346 usr/local/bin/kiro-audit:1504
+#: usr/local/bin/kiro-audit:346 usr/local/bin/kiro-audit:1510
 #: usr/local/bin/kiro-diag:227
 msgid "Kernel"
 msgstr "内核"
@@ -259,77 +231,77 @@ msgstr "tuned-ppd 电源配置"
 msgid "Tumbler / thumbnailing"
 msgstr "Tumbler / 缩略图"
 
-#: usr/local/bin/kiro-audit:1151
+#: usr/local/bin/kiro-audit:1157
 msgid "Failed systemd units"
 msgstr "失败的 systemd 单元"
 
-#: usr/local/bin/kiro-audit:1169
+#: usr/local/bin/kiro-audit:1175
 msgid "Boot time and updates (info)"
 msgstr "启动时间与更新（信息）"
 
-#: usr/local/bin/kiro-audit:1185 usr/local/bin/kiro-diag:252
+#: usr/local/bin/kiro-audit:1191 usr/local/bin/kiro-diag:252
 msgid "Bootloader"
 msgstr "引导程序"
 
-#: usr/local/bin/kiro-audit:1217
+#: usr/local/bin/kiro-audit:1223
 msgid "Btrfs snapshots"
 msgstr "Btrfs 快照"
 
-#: usr/local/bin/kiro-audit:1297
+#: usr/local/bin/kiro-audit:1303
 msgid "Disk format & encryption"
 msgstr "磁盘格式与加密"
 
-#: usr/local/bin/kiro-audit:1400
+#: usr/local/bin/kiro-audit:1406
 msgid "Kiro Plasma theme/config"
 msgstr "Kiro Plasma 主题/配置"
 
-#: usr/local/bin/kiro-audit:1500
+#: usr/local/bin/kiro-audit:1506
 msgid "Kiro ISO — Installed System Audit"
 msgstr "Kiro ISO — 已安装系统审计"
 
-#: usr/local/bin/kiro-audit:1504
+#: usr/local/bin/kiro-audit:1510
 msgid "Date"
 msgstr "日期"
 
-#: usr/local/bin/kiro-audit:1504
+#: usr/local/bin/kiro-audit:1510
 msgid "Host"
 msgstr "主机"
 
-#: usr/local/bin/kiro-audit:1504
+#: usr/local/bin/kiro-audit:1510
 msgid "Virt"
 msgstr "虚拟化"
 
-#: usr/local/bin/kiro-audit:1519
+#: usr/local/bin/kiro-audit:1525
 #, sh-format
 msgid "$vm_type (virtual machine)"
 msgstr "$vm_type（虚拟机）"
 
-#: usr/local/bin/kiro-audit:1556
+#: usr/local/bin/kiro-audit:1562
 msgid "Audit Summary"
 msgstr "审计摘要"
 
-#: usr/local/bin/kiro-audit:1567
+#: usr/local/bin/kiro-audit:1573
 #, sh-format
 msgid ""
 "Audit found $FAIL failure(s); $FIXED fix(es) applied — re-run to confirm"
 msgstr "审计发现失败：$FAIL 项；已应用修复：$FIXED 项 — 请重新运行以确认"
 
-#: usr/local/bin/kiro-audit:1569
+#: usr/local/bin/kiro-audit:1575
 #, sh-format
 msgid "Audit completed with $FAIL failure(s)"
 msgstr "审计完成，失败：$FAIL 项"
 
-#: usr/local/bin/kiro-audit:1573
+#: usr/local/bin/kiro-audit:1579
 #, sh-format
 msgid "Audit completed with $WARN warning(s)"
 msgstr "审计完成，警告：$WARN 项"
 
-#: usr/local/bin/kiro-audit:1577
+#: usr/local/bin/kiro-audit:1583
 #, sh-format
 msgid "$name — all checks passed"
 msgstr "$name — 所有检查均已通过"
 
-#: usr/local/bin/kiro-audit:1583
+#: usr/local/bin/kiro-audit:1589
 #, sh-format
 msgid ""
 "You are running on a virtual machine ($vm_type).\n"
@@ -378,6 +350,22 @@ msgstr "发现危险的行且无人可问：已停止构建 $pkgbase。"
 #, sh-format
 msgid "Continue building $pkgbase anyway? [y/N]"
 msgstr "仍要继续构建 $pkgbase 吗？[y/N]"
+
+#: usr/local/bin/kiro-aur-check:200 usr/local/bin/kiro-aur-check-notice:111
+#: usr/local/bin/kiro-calamares-log:177 usr/local/bin/kiro-diag:388
+#: usr/local/bin/kiro-enable-ssh:55 usr/local/bin/kiro-fix-gpg-conf:49
+#: usr/local/bin/kiro-fix-mirrors:49 usr/local/bin/kiro-fix-pacman-conf:51
+#: usr/local/bin/kiro-fix-pacman-keys:49 usr/local/bin/kiro-get-mirrors:49
+#: usr/local/bin/kiro-get-nemesis:51 usr/local/bin/kiro-iso-version:43
+#: usr/local/bin/kiro-keep-kirotux-repo:50 usr/local/bin/kiro-lint:431
+#: usr/local/bin/kiro-paru-aur-check:127 usr/local/bin/kiro-probe:58
+#: usr/local/bin/kiro-probe-report:137 usr/local/bin/kiro-report:347
+#: usr/local/bin/kiro-set-cores:49 usr/local/bin/kiro-set-cores-min1:50
+#: usr/local/bin/kiro-set-cores-min2:50 usr/local/bin/kiro-skell:142
+#: usr/local/bin/kiro-skell-all:143 usr/local/bin/kiro-which-vga:50
+#: usr/local/bin/kiro-xlibre-swap:309 usr/local/bin/kiro-yay-aur-check:129
+msgid "Unknown option:"
+msgstr "未知选项："
 
 #: usr/local/bin/kiro-aur-check:210
 #, sh-format
@@ -752,6 +740,10 @@ msgstr "检查摘要"
 #: usr/local/bin/kiro-paru-aur-check:80
 msgid "paru.conf already runs another PreBuildCommand; it was left alone."
 msgstr "paru.conf 已在运行另一个 PreBuildCommand；保持不变。"
+
+#: usr/local/bin/kiro-paru-aur-check:142 usr/local/bin/kiro-yay-aur-check:144
+msgid "This script must be run as root."
+msgstr "此脚本必须以 root 身份运行。"
 
 #: usr/local/bin/kiro-paru-aur-check:148
 msgid "AUR check switched on for paru."
@@ -1717,6 +1709,11 @@ msgstr "正在创建系统报告：$report_file"
 #, sh-format
 msgid "System report created: $report_file"
 msgstr "系统报告已创建：$report_file"
+
+#, sh-format
+#~ msgid ""
+#~ "Could not convert $count appstream icons to PNG; pamac shows them blank."
+#~ msgstr "无法将 $count 个 appstream 图标转换为 PNG；pamac 会将其显示为空白。"
 
 #~ msgid "kiro-set-cores"
 #~ msgstr "kiro-set-cores"

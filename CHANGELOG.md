@@ -1,5 +1,24 @@
 # CHANGELOG
 
+## 2026.12.05
+
+### What Changed
+- **Removed the pamac icon stopgap (`kiro-appstream-jxl2png` + its pacman hook).** pamac 12.0.0 draws the JPEG XL
+  appstream icons itself (upstream fix for manjaro/pamac#595), so the icons no longer need converting to PNG.
+  Tested on riker with real JXL icons and the hook parked: pamac 11.7.5 showed blank icons, 12.0.0 showed them all.
+  Systems that ran the hook keep their converted icons until the next `archlinux-appstream-data` update; pamac 12
+  shows both kinds.
+
+### Technical Details
+- The package upgrade removes `/usr/local/bin/kiro-appstream-jxl2png` and
+  `/etc/pacman.d/hooks/kiro-appstream-jxl2png.hook`. `po/make-mo.sh` dropped its one translated message from the
+  catalogs. `tests/check.sh`: 0 FAIL, 0 WARN.
+
+### Files Modified
+- `usr/local/bin/kiro-appstream-jxl2png` (deleted), `etc/pacman.d/hooks/kiro-appstream-jxl2png.hook` (deleted)
+- `README.md`, `po/*.po`, `po/kiro-system-files.pot`, `usr/share/locale/*/LC_MESSAGES/kiro-system-files.mo`
+- `CHANGELOG.md`
+
 ## 2026.12.03
 
 ### What Changed

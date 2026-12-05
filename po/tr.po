@@ -115,36 +115,6 @@ msgstr "Tam sistem ve donanım raporu (inxi)"
 msgid "inxi;system;hardware;info;information;"
 msgstr "sistem;donanım;bilgi;inxi;system;hardware;info;information;"
 
-#: usr/local/bin/kiro-appstream-jxl2png:66 usr/local/bin/kiro-aur-check:200
-#: usr/local/bin/kiro-aur-check-notice:111 usr/local/bin/kiro-calamares-log:177
-#: usr/local/bin/kiro-diag:388 usr/local/bin/kiro-enable-ssh:55
-#: usr/local/bin/kiro-fix-gpg-conf:49 usr/local/bin/kiro-fix-mirrors:49
-#: usr/local/bin/kiro-fix-pacman-conf:51 usr/local/bin/kiro-fix-pacman-keys:49
-#: usr/local/bin/kiro-get-mirrors:49 usr/local/bin/kiro-get-nemesis:51
-#: usr/local/bin/kiro-iso-version:43 usr/local/bin/kiro-keep-kirotux-repo:50
-#: usr/local/bin/kiro-lint:431 usr/local/bin/kiro-paru-aur-check:127
-#: usr/local/bin/kiro-probe:58 usr/local/bin/kiro-probe-report:137
-#: usr/local/bin/kiro-report:347 usr/local/bin/kiro-set-cores:49
-#: usr/local/bin/kiro-set-cores-min1:50 usr/local/bin/kiro-set-cores-min2:50
-#: usr/local/bin/kiro-skell:142 usr/local/bin/kiro-skell-all:143
-#: usr/local/bin/kiro-which-vga:50 usr/local/bin/kiro-xlibre-swap:309
-#: usr/local/bin/kiro-yay-aur-check:129
-msgid "Unknown option:"
-msgstr "Bilinmeyen seçenek:"
-
-#: usr/local/bin/kiro-appstream-jxl2png:73
-#: usr/local/bin/kiro-paru-aur-check:142 usr/local/bin/kiro-yay-aur-check:144
-msgid "This script must be run as root."
-msgstr "Bu betik root olarak çalıştırılmalıdır."
-
-#: usr/local/bin/kiro-appstream-jxl2png:87
-#, sh-format
-msgid ""
-"Could not convert $count appstream icons to PNG; pamac shows them blank."
-msgstr ""
-"$count appstream simgesi PNG'ye dönüştürülemedi; pamac bunları boş "
-"gösteriyor."
-
 #: usr/local/bin/kiro-audit:166 usr/local/lib/kiro-common.sh:237
 #, sh-format
 msgid "$name needs root — requesting your password..."
@@ -155,7 +125,7 @@ msgstr "$name root yetkisi gerektiriyor — parolanız isteniyor..."
 msgid "$name needs root — re-running with sudo..."
 msgstr "$name root yetkisi gerektiriyor — sudo ile yeniden çalıştırılıyor..."
 
-#: usr/local/bin/kiro-audit:346 usr/local/bin/kiro-audit:1504
+#: usr/local/bin/kiro-audit:346 usr/local/bin/kiro-audit:1510
 #: usr/local/bin/kiro-diag:227
 msgid "Kernel"
 msgstr "Çekirdek"
@@ -261,56 +231,56 @@ msgstr "tuned-ppd güç profili"
 msgid "Tumbler / thumbnailing"
 msgstr "Tumbler / küçük resimler"
 
-#: usr/local/bin/kiro-audit:1151
+#: usr/local/bin/kiro-audit:1157
 msgid "Failed systemd units"
 msgstr "Başarısız systemd birimleri"
 
-#: usr/local/bin/kiro-audit:1169
+#: usr/local/bin/kiro-audit:1175
 msgid "Boot time and updates (info)"
 msgstr "Açılış süresi ve güncellemeler (bilgi)"
 
-#: usr/local/bin/kiro-audit:1185 usr/local/bin/kiro-diag:252
+#: usr/local/bin/kiro-audit:1191 usr/local/bin/kiro-diag:252
 msgid "Bootloader"
 msgstr "Önyükleyici"
 
-#: usr/local/bin/kiro-audit:1217
+#: usr/local/bin/kiro-audit:1223
 msgid "Btrfs snapshots"
 msgstr "Btrfs anlık görüntüleri"
 
-#: usr/local/bin/kiro-audit:1297
+#: usr/local/bin/kiro-audit:1303
 msgid "Disk format & encryption"
 msgstr "Disk biçimi ve şifreleme"
 
-#: usr/local/bin/kiro-audit:1400
+#: usr/local/bin/kiro-audit:1406
 msgid "Kiro Plasma theme/config"
 msgstr "Kiro Plasma teması/yapılandırması"
 
-#: usr/local/bin/kiro-audit:1500
+#: usr/local/bin/kiro-audit:1506
 msgid "Kiro ISO — Installed System Audit"
 msgstr "Kiro ISO — Kurulu Sistem Denetimi"
 
-#: usr/local/bin/kiro-audit:1504
+#: usr/local/bin/kiro-audit:1510
 msgid "Date"
 msgstr "Tarih"
 
-#: usr/local/bin/kiro-audit:1504
+#: usr/local/bin/kiro-audit:1510
 msgid "Host"
 msgstr "Ana makine"
 
-#: usr/local/bin/kiro-audit:1504
+#: usr/local/bin/kiro-audit:1510
 msgid "Virt"
 msgstr "Sanallaştırma"
 
-#: usr/local/bin/kiro-audit:1519
+#: usr/local/bin/kiro-audit:1525
 #, sh-format
 msgid "$vm_type (virtual machine)"
 msgstr "$vm_type (sanal makine)"
 
-#: usr/local/bin/kiro-audit:1556
+#: usr/local/bin/kiro-audit:1562
 msgid "Audit Summary"
 msgstr "Denetim Özeti"
 
-#: usr/local/bin/kiro-audit:1567
+#: usr/local/bin/kiro-audit:1573
 #, sh-format
 msgid ""
 "Audit found $FAIL failure(s); $FIXED fix(es) applied — re-run to confirm"
@@ -318,22 +288,22 @@ msgstr ""
 "Denetim hata buldu: $FAIL; uygulanan düzeltme: $FIXED — doğrulamak için "
 "yeniden çalıştırın"
 
-#: usr/local/bin/kiro-audit:1569
+#: usr/local/bin/kiro-audit:1575
 #, sh-format
 msgid "Audit completed with $FAIL failure(s)"
 msgstr "Denetim tamamlandı, hata sayısı: $FAIL"
 
-#: usr/local/bin/kiro-audit:1573
+#: usr/local/bin/kiro-audit:1579
 #, sh-format
 msgid "Audit completed with $WARN warning(s)"
 msgstr "Denetim tamamlandı, uyarı sayısı: $WARN"
 
-#: usr/local/bin/kiro-audit:1577
+#: usr/local/bin/kiro-audit:1583
 #, sh-format
 msgid "$name — all checks passed"
 msgstr "$name — tüm denetimler başarılı"
 
-#: usr/local/bin/kiro-audit:1583
+#: usr/local/bin/kiro-audit:1589
 #, sh-format
 msgid ""
 "You are running on a virtual machine ($vm_type).\n"
@@ -384,6 +354,22 @@ msgstr ""
 #, sh-format
 msgid "Continue building $pkgbase anyway? [y/N]"
 msgstr "Yine de $pkgbase derlemesine devam edilsin mi? [y/N]"
+
+#: usr/local/bin/kiro-aur-check:200 usr/local/bin/kiro-aur-check-notice:111
+#: usr/local/bin/kiro-calamares-log:177 usr/local/bin/kiro-diag:388
+#: usr/local/bin/kiro-enable-ssh:55 usr/local/bin/kiro-fix-gpg-conf:49
+#: usr/local/bin/kiro-fix-mirrors:49 usr/local/bin/kiro-fix-pacman-conf:51
+#: usr/local/bin/kiro-fix-pacman-keys:49 usr/local/bin/kiro-get-mirrors:49
+#: usr/local/bin/kiro-get-nemesis:51 usr/local/bin/kiro-iso-version:43
+#: usr/local/bin/kiro-keep-kirotux-repo:50 usr/local/bin/kiro-lint:431
+#: usr/local/bin/kiro-paru-aur-check:127 usr/local/bin/kiro-probe:58
+#: usr/local/bin/kiro-probe-report:137 usr/local/bin/kiro-report:347
+#: usr/local/bin/kiro-set-cores:49 usr/local/bin/kiro-set-cores-min1:50
+#: usr/local/bin/kiro-set-cores-min2:50 usr/local/bin/kiro-skell:142
+#: usr/local/bin/kiro-skell-all:143 usr/local/bin/kiro-which-vga:50
+#: usr/local/bin/kiro-xlibre-swap:309 usr/local/bin/kiro-yay-aur-check:129
+msgid "Unknown option:"
+msgstr "Bilinmeyen seçenek:"
 
 #: usr/local/bin/kiro-aur-check:210
 #, sh-format
@@ -767,6 +753,10 @@ msgid "paru.conf already runs another PreBuildCommand; it was left alone."
 msgstr ""
 "paru.conf zaten başka bir PreBuildCommand çalıştırıyor; olduğu gibi "
 "bırakıldı."
+
+#: usr/local/bin/kiro-paru-aur-check:142 usr/local/bin/kiro-yay-aur-check:144
+msgid "This script must be run as root."
+msgstr "Bu betik root olarak çalıştırılmalıdır."
 
 #: usr/local/bin/kiro-paru-aur-check:148
 msgid "AUR check switched on for paru."
@@ -1758,6 +1748,13 @@ msgstr "Sistem raporu oluşturuluyor: $report_file"
 #, sh-format
 msgid "System report created: $report_file"
 msgstr "Sistem raporu oluşturuldu: $report_file"
+
+#, sh-format
+#~ msgid ""
+#~ "Could not convert $count appstream icons to PNG; pamac shows them blank."
+#~ msgstr ""
+#~ "$count appstream simgesi PNG'ye dönüştürülemedi; pamac bunları boş "
+#~ "gösteriyor."
 
 #~ msgid "kiro-set-cores"
 #~ msgstr "kiro-set-cores"
