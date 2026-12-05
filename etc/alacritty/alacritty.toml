@@ -1,0 +1,8 @@
+# Kiro system-wide alacritty default (kiro-system-files).
+# alacritty reads this file only when the user has no config of their own (it is the last place it looks, after
+# ~/.config/alacritty/alacritty.toml). KiroTux ISOs ship no per-user alacritty config, so without this the
+# terminal is opaque there; on the Kiro ISO kiro-dot-files gives every user their own file, which wins.
+# alacritty-tweak-tool writes ~/.config/alacritty/alacritty.toml, so a user's own choice always overrides this.
+
+[window]
+opacity = 0.8

@@ -8,16 +8,24 @@
   Tested on riker with real JXL icons and the hook parked: pamac 11.7.5 showed blank icons, 12.0.0 showed them all.
   Systems that ran the hook keep their converted icons until the next `archlinux-appstream-data` update; pamac 12
   shows both kinds.
+- **See-through alacritty by default where the user has no alacritty config** (KiroTux; Erik). New
+  `/etc/alacritty/alacritty.toml` with `opacity = 0.8` (the kiro-dot-files value). alacritty reads it only when
+  `~/.config/alacritty/alacritty.toml` (and its other user paths) do not exist, so the Kiro ISO (kiro-dot-files
+  gives every user a config) is unchanged and a choice in alacritty-tweak-tool always wins.
 
 ### Technical Details
 - The package upgrade removes `/usr/local/bin/kiro-appstream-jxl2png` and
   `/etc/pacman.d/hooks/kiro-appstream-jxl2png.hook`. `po/make-mo.sh` dropped its one translated message from the
   catalogs. `tests/check.sh`: 0 FAIL, 0 WARN.
+- alacritty 0.17 config search order ends with `/etc/alacritty/alacritty.toml` (man alacritty). Replaces the
+  `alacritty -o window.opacity=0.85` tried the same day in the bspwm/hlwm/awesome/river twins: a command-line
+  option beats every config file. Nothing else owns `/etc/alacritty`.
 
 ### Files Modified
 - `usr/local/bin/kiro-appstream-jxl2png` (deleted), `etc/pacman.d/hooks/kiro-appstream-jxl2png.hook` (deleted)
 - `README.md`, `po/*.po`, `po/kiro-system-files.pot`, `usr/share/locale/*/LC_MESSAGES/kiro-system-files.mo`
 - `CHANGELOG.md`
+- `etc/alacritty/alacritty.toml` (new)
 
 ## 2026.12.03
 
