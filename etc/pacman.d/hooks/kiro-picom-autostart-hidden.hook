@@ -1,0 +1,17 @@
+# picom-git's /etc/xdg/autostart/picom.desktop starts picom with no config in every session that runs XDG autostart
+# (XFCE, Cinnamon, MATE, leftwm): picom stops with "Backend not specified" (FATAL) at each login. Every Kiro session
+# starts its own compositor (xfwm4, muffin, marco, picom/fastcompmgr from the session script), so the autostart copy is
+# hidden (2026-12-06, picard desktop test).
+[Trigger]
+Type = Package
+Operation = Install
+Operation = Upgrade
+Target = picom
+Target = picom-git
+Target = kiro-system-files
+Target = kiro-system-files-nemesis
+
+[Action]
+Description = Hiding picom's XDG autostart entry (each Kiro session starts its own compositor)...
+When = PostTransaction
+Exec = /bin/sh -c 'f=/etc/xdg/autostart/picom.desktop; [ -f "$f" ] && ! grep -q "^Hidden=true" "$f" && printf "Hidden=true\n" >> "$f"; exit 0'

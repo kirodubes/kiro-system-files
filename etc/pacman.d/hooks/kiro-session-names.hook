@@ -1,0 +1,27 @@
+# Every Kiro session in the login screen reads "Kiro <Name>" (the TWMs and XFCE ship their own kiro-*.desktop); the
+# desktops Kiro does not wrap keep upstream's session file, so their Name= (and translated Name[xx]=) lines are
+# rewritten after every install/upgrade. Only the name changes: the session id (mate, gnome, plasma, ...) stays, so
+# DESKTOP_SESSION, archlinux-logout, SDDM's remembered session and autologin lines keep working (Erik, 2026-12-07).
+[Trigger]
+Type = Path
+Operation = Install
+Operation = Upgrade
+Target = usr/share/xsessions/mate.desktop
+Target = usr/share/xsessions/cinnamon.desktop
+Target = usr/share/wayland-sessions/cinnamon-wayland.desktop
+Target = usr/share/wayland-sessions/gnome.desktop
+Target = usr/share/wayland-sessions/budgie-desktop.desktop
+Target = usr/share/wayland-sessions/plasma.desktop
+Target = usr/share/wayland-sessions/plasma-bigscreen-wayland.desktop
+
+[Trigger]
+Type = Package
+Operation = Install
+Operation = Upgrade
+Target = kiro-system-files
+Target = kiro-system-files-nemesis
+
+[Action]
+Description = Naming the desktop sessions "Kiro ..." in the login screen...
+When = PostTransaction
+Exec = /bin/sh -c 'n(){ [ -f "$1" ] && sed -i -E "s/^(Name(\[[^]]*\])?)=.*/\1=$2/" "$1"; }; x=/usr/share/xsessions; w=/usr/share/wayland-sessions; n $x/mate.desktop "Kiro Mate"; n $x/cinnamon.desktop "Kiro Cinnamon"; n $w/cinnamon-wayland.desktop "Kiro Cinnamon Wayland"; n $w/gnome.desktop "Kiro Gnome"; n $w/budgie-desktop.desktop "Kiro Budgie"; n $w/plasma.desktop "Kiro Plasma"; n $w/plasma-bigscreen-wayland.desktop "Kiro Plasma Bigscreen"; exit 0'

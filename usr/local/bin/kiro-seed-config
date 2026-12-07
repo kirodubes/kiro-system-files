@@ -9,7 +9,7 @@
 #   Give the user a desktop's config when it is missing: for each path
 #   under /etc/skel named on the command line (for example
 #   .config/kiro-hyprland-dms .config/waybar), copy it into $HOME when
-#   $HOME has nothing there yet. Never overwrites, never touches a link,
+#   $HOME has nothing there yet (an empty folder counts as nothing). Never overwrites, never touches a link,
 #   always exits 0.
 #   Called by the session launchers of Kiro's tiling window managers
 #   right before they start the compositor or window manager:
@@ -34,6 +34,9 @@ for rel in "$@"; do
 	src="$skel/$rel"
 	dest="$HOME/$rel"
 	[ -e "$src" ] || continue
+	# an empty folder is no config: upstream i3's config wizard leaves an empty ~/.config/i3 at first start.
+	# rmdir only removes an empty folder, never a link or a folder with files.
+	[ -d "$dest" ] && [ ! -L "$dest" ] && rmdir "$dest" 2>/dev/null
 	[ -e "$dest" ] || [ -L "$dest" ] && continue
 	mkdir -p "${dest%/*}" 2>/dev/null || continue
 	if cp -r "$src" "$dest.kiro-new" 2>/dev/null && mv -f "$dest.kiro-new" "$dest" 2>/dev/null; then

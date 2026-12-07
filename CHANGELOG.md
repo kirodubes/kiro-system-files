@@ -1,5 +1,33 @@
 # CHANGELOG
 
+## 2026.12.07
+
+### What Changed
+- **Promoted from the testing twin kiro-system-files-nemesis** (Erik, 2026-12-07), after the picard desktop tests:
+  - **Every desktop reads "Kiro ..." in the login screen:** MATE, Cinnamon, Cinnamon (Wayland), GNOME, Budgie, Plasma
+    and Plasma Bigscreen now read Kiro Mate, Kiro Cinnamon, Kiro Cinnamon Wayland, Kiro Gnome, Kiro Budgie, Kiro
+    Plasma and Kiro Plasma Bigscreen, in every language, like the TWMs and XFCE already did.
+  - **picom's XDG autostart entry is hidden:** picom-git's `/etc/xdg/autostart/picom.desktop` started picom with no
+    config in XFCE, Cinnamon, MATE and leftwm, where it stopped with "Backend not specified" at every login. Every
+    Kiro session starts its own compositor.
+  - **A user who started plain i3 once now gets Kiro's i3 config:** upstream i3's config wizard leaves an empty
+    `~/.config/i3`, and `kiro-seed-config` took that for the user's own config.
+
+### Technical Details
+- `kiro-session-names.hook`: Path triggers on the 7 upstream session files plus a Package trigger on
+  kiro-system-files(-nemesis); an inline `sh` rewrites `Name=` and every `Name[xx]=`. Session ids stay, so
+  `DESKTOP_SESSION`, archlinux-logout, SDDM's remembered session and autologin are untouched. Tested on picard.
+- `kiro-picom-autostart-hidden.hook` (picom, picom-git, kiro-system-files(-nemesis); PostTransaction) appends
+  `Hidden=true` once; the file belongs to picom-git, so a hook, not a shipped file.
+- `kiro-seed-config`: an empty destination folder is `rmdir`ed (empty only, links skipped) before the "nothing there
+  yet" check; works for every TWM. picard: olduser's empty `~/.config/i3` seeded, kiro-i3 desktop test GO.
+- Files copied unchanged from the twin (they name both packages), so the twin keeps merging production cleanly.
+
+### Files Modified
+- `etc/pacman.d/hooks/kiro-session-names.hook` (new)
+- `etc/pacman.d/hooks/kiro-picom-autostart-hidden.hook` (new)
+- `usr/local/bin/kiro-seed-config`
+
 ## 2026.12.05
 
 ### What Changed
