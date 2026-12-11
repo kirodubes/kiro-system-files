@@ -1,5 +1,25 @@
 # CHANGELOG
 
+## 2026.12.11
+
+### What Changed
+- **kiro-audit no longer fails a KiroTux install where the buyer unticked extras.** The KiroTux installer's new
+  "Included extras" page lets a buyer remove groups such as power tuning or the firewall. kiro-audit then reported
+  ananicy-cpp missing (2 FAIL), firewalld missing (2 WARN) and the tuned profile missing (1 WARN), so a correct install
+  read as broken (kirotux-awesome QEMU install, 2026-12-11: 133/3/2). Those packages now show as INFO "removed in the
+  installer (Included extras), not checked". The same install now audits 133/0/0.
+
+### Technical Details
+- Calamares job `kiro_extras` (kirotux-calamares-config) writes `/etc/kiro-extras-removed`: one package per line,
+  `#` group comments, only packages that were actually removed. `extra_removed()` in kiro-audit is true when a package
+  is missing **and** listed there; a package reinstalled later is checked as usual again.
+- Applies to `check_services` (ananicy-cpp, firewalld) and `check_tuned_profile` (tuned). Without the file (every
+  Kiro install, older KiroTux installs) nothing changes.
+- Tested on the kirotux-awesome VM with the file absent (133/3/2, unchanged) and present (133/0/0, text and `--json`).
+
+### Files Modified
+- `usr/local/bin/kiro-audit`, `CHANGELOG.md`
+
 ## 2026.12.07
 
 ### What Changed

@@ -327,6 +327,10 @@ apply_fix() {
 
 pkg_installed()  { pacman -Q "$1" &>/dev/null; }
 pkg_missing()    { ! pacman -Q "$1" &>/dev/null; }
+# Unticked on the KiroTux installer's "Included extras" page: the buyer's choice, not a broken install.
+# The kiro_extras Calamares job lists every package it removed in this file.
+EXTRAS_RECORD=/etc/kiro-extras-removed
+extra_removed()  { pkg_missing "$1" && [[ -f "${EXTRAS_RECORD}" ]] && grep -qx "$1" "${EXTRAS_RECORD}"; }
 
 #####################################################################
 # Functions
@@ -745,20 +749,28 @@ check_services() {
     fi
 
     # ananicy-cpp must be installed and enabled
-    pkg_installed ananicy-cpp \
-        && pass "ananicy-cpp installed" \
-        || fail "ananicy-cpp not installed"
-    systemctl is-enabled ananicy-cpp &>/dev/null \
-        && pass "ananicy-cpp.service enabled" \
-        || fail "ananicy-cpp.service not enabled"
+    if extra_removed ananicy-cpp; then
+        info "ananicy-cpp removed in the installer (Included extras), not checked"
+    else
+        pkg_installed ananicy-cpp \
+            && pass "ananicy-cpp installed" \
+            || fail "ananicy-cpp not installed"
+        systemctl is-enabled ananicy-cpp &>/dev/null \
+            && pass "ananicy-cpp.service enabled" \
+            || fail "ananicy-cpp.service not enabled"
+    fi
 
     # firewalld — shipped on the ISO and enabled via Calamares (security baseline)
-    pkg_installed firewalld \
-        && pass "firewalld installed" \
-        || warn "firewalld not installed"
-    systemctl is-enabled firewalld &>/dev/null \
-        && pass "firewalld.service enabled" \
-        || warn "firewalld.service not enabled"
+    if extra_removed firewalld; then
+        info "firewalld removed in the installer (Included extras), not checked"
+    else
+        pkg_installed firewalld \
+            && pass "firewalld installed" \
+            || warn "firewalld not installed"
+        systemctl is-enabled firewalld &>/dev/null \
+            && pass "firewalld.service enabled" \
+            || warn "firewalld.service not enabled"
+    fi
 
     # logrotate.timer — enabled via Calamares so file-based logs (pacman.log,
     # Xorg/app logs) rotate; journald rotates its own store separately
@@ -1112,6 +1124,10 @@ check_tuned_profile() {
     # Background: the tuned package's pacman install writes ppd_base_profile=balanced,
     # which short-circuits ppd.conf's `default=performance` fallback. kiro_final
     # overwrites it with "performance" so the throughput-performance active_profile holds.
+    if extra_removed tuned; then
+        info "tuned removed in the installer (Included extras), not checked"
+        return
+    fi
     if [[ ! -f /etc/tuned/ppd_base_profile ]]; then
         warn "/etc/tuned/ppd_base_profile missing (tuned not installed?)"
         return
