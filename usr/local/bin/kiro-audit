@@ -543,8 +543,12 @@ check_kiro_final_config() {
     # EDITOR=nano in /etc/profile
     grep -q 'EDITOR=nano' /etc/profile 2>/dev/null && pass "EDITOR=nano set in /etc/profile" || fail "EDITOR=nano not set in /etc/profile"
 
-    # Bluetooth AutoEnable
-    grep -q '^AutoEnable=true' /etc/bluetooth/main.conf 2>/dev/null && pass "Bluetooth AutoEnable=true" || fail "Bluetooth AutoEnable not set in /etc/bluetooth/main.conf"
+    # Bluetooth AutoEnable (main.conf belongs to bluez, which the KiroTux XFCE installer can remove)
+    if extra_removed bluez; then
+        info "Bluetooth removed in the installer (Included extras), AutoEnable not checked"
+    else
+        grep -q '^AutoEnable=true' /etc/bluetooth/main.conf 2>/dev/null && pass "Bluetooth AutoEnable=true" || fail "Bluetooth AutoEnable not set in /etc/bluetooth/main.conf"
+    fi
 
     # makepkg.conf optimizations (kiro_before)
     local nproc_count makeflags_j lower
@@ -726,6 +730,10 @@ check_services() {
     log_section "$(_t "Systemd services")"
 
     for svc in NetworkManager sddm bluetooth; do
+        if [[ "${svc}" == bluetooth ]] && extra_removed bluez; then
+            info "bluetooth removed in the installer (Included extras), not checked"
+            continue
+        fi
         systemctl is-enabled "${svc}" &>/dev/null && pass "${svc} enabled" || warn "${svc} not enabled"
     done
 
