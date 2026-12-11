@@ -3,6 +3,9 @@
 ## 2026.12.11
 
 ### What Changed
+- **kiro-audit recognises Limine** (promoted from kiro-system-files-nemesis eac1693). KiroTux installs can choose
+  Limine as bootloader; kiro-audit warned "UEFI system but bootloader type unclear" on them. It now passes
+  "Limine bootloader is installed". Tested on the twin: kirotux-leftwm QEMU Limine install, 139/1/0 → 140/0/0.
 - **kiro-audit no longer fails a KiroTux install where the buyer unticked extras.** The KiroTux installer's new
   "Included extras" page lets a buyer remove groups such as power tuning or the firewall. kiro-audit then reported
   ananicy-cpp missing (2 FAIL), firewalld missing (2 WARN) and the tuned profile missing (1 WARN), so a correct install
@@ -10,6 +13,9 @@
   installer (Included extras), not checked". The same install now audits 133/0/0.
 
 ### Technical Details
+- Promotion: the twin's `usr/local/bin/kiro-audit` copied in (the only file that differed besides the twin's docs).
+  `check_bootloader()` has a Limine branch after systemd-boot and before GRUB: the `limine` package plus
+  `limine.conf` at `/boot/efi`, `/efi` or `/boot`.
 - Calamares job `kiro_extras` (kirotux-calamares-config) writes `/etc/kiro-extras-removed`: one package per line,
   `#` group comments, only packages that were actually removed. `extra_removed()` in kiro-audit is true when a package
   is missing **and** listed there; a package reinstalled later is checked as usual again.
@@ -18,6 +24,7 @@
 - Tested on the kirotux-awesome VM with the file absent (133/3/2, unchanged) and present (133/0/0, text and `--json`).
 
 ### Files Modified
+- `usr/local/bin/kiro-audit` (Limine, promoted)
 - `usr/local/bin/kiro-audit`, `CHANGELOG.md`
 
 ## 2026.12.07

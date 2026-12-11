@@ -1210,6 +1210,10 @@ check_bootloader() {
         pass "System booted via UEFI"
         if command -v bootctl &>/dev/null && [[ "$(bootctl is-installed 2>/dev/null)" == "yes" ]]; then
             pass "systemd-boot is installed"
+        # KiroTux can install Limine (limine.conf at the ESP root, written by limine-entry-tool).
+        elif pkg_installed limine \
+            && { [[ -f /boot/efi/limine.conf ]] || [[ -f /efi/limine.conf ]] || [[ -f /boot/limine.conf ]]; }; then
+            pass "Limine bootloader is installed"
         elif [[ -d /boot/grub ]] || pkg_installed grub; then
             pass "GRUB EFI bootloader detected"
         else
