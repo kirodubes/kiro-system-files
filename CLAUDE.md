@@ -35,6 +35,13 @@ never fire. It copies each named `/etc/skel` path into `$HOME` only when nothing
 alone). No TWM package depends on kiro-system-files, so callers must keep the guard. Listed in Kiro-HQ
 `TEMPLATE_EXCLUSIONS.md`.
 
+**Documented exception — `usr/local/bin/kiro-strip-install-secrets`** (2026-12-14). Python, silent, always exits 0,
+no library: run by `etc/pacman.d/hooks/kiro-strip-install-secrets.hook` after every kiro-system-files(-nemesis)
+install/upgrade, where nothing may fail an update. It blanks password/passphrase values in
+`/var/log/Calamares-install.json` (same rule as kiro-calamares-config's `kiro_strip_secrets`, file mode kept) on
+installs from before that installer module (2026-11-09) and KiroTux installs before 2026-12-14. `tests/check.sh`
+checks Python scripts with an `ast` parse instead of `bash -n` (`py_scripts()`).
+
 Key sections and their functions:
 - **Colors** — `$RED`, `$GREEN`, `$YELLOW`, `$BLUE`, `$CYAN`, `$BOLD`, `$RESET` (tput-based, disabled when not a terminal)
 - **Logging** — `log_section`, `log_subsection`, `log_info`, `log_success`, `log_warn`, `log_error`

@@ -116,7 +116,20 @@ warn() { echo "  ${YELLOW}WARN${RESET}  $1"; WARNS=$((WARNS + 1)); }
 cleanup() { [[ -n "$TMP" ]] && rm -rf "$TMP"; return 0; }
 trap cleanup EXIT
 
-scripts() { find "$REPO/usr/local/bin" -maxdepth 1 -name 'kiro-*' -type f | sort; }
+# Shell scripts only: kiro-strip-install-secrets (pacman hook helper, 2026-12-14) is Python, checked by py_scripts.
+scripts() {
+    local f
+    for f in $(find "$REPO/usr/local/bin" -maxdepth 1 -name 'kiro-*' -type f | sort); do
+        head -n1 "$f" | grep -q python || echo "$f"
+    done
+}
+py_scripts() {
+    local f
+    for f in $(find "$REPO/usr/local/bin" -maxdepth 1 -name 'kiro-*' -type f | sort); do
+        head -n1 "$f" | grep -q python && echo "$f"
+    done
+    return 0
+}
 
 # A generated non-C locale: LANGUAGE is ignored under C/POSIX, so the translated runs need one.
 base_locale() { locale -a 2>/dev/null | grep -viE '^(c|c\.utf-?8|posix)$' | head -1; }
@@ -134,6 +147,10 @@ check_syntax() {
         bash -n "$f" || { fail "bash -n: ${f#"$REPO"/}"; bad=1; }
     done
     [[ $bad -eq 0 ]] && pass "bash -n on every script"
+    for f in $(py_scripts); do
+        python3 -c 'import ast, sys; ast.parse(open(sys.argv[1]).read())' "$f" 2>/dev/null && pass "python syntax: ${f#"$REPO"/}" \
+            || { fail "python syntax: ${f#"$REPO"/}"; bad=1; }
+    done
 
     if ! command -v shellcheck >/dev/null 2>&1; then
         warn "shellcheck not installed: skipped the warning comparison"
