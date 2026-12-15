@@ -1,5 +1,27 @@
 # CHANGELOG
 
+## 2026.12.15
+
+### What Changed
+- **Every desktop now gets the user folders (Documents, Downloads, Pictures, …) at first login.** On awesome,
+  bspwm, chadwm, i3, leftwm, qtile and ohmychadwm a new user got none: these window managers don't run
+  `/etc/xdg/autostart/xdg-user-dirs.desktop`, and the systemd unit that xdg-user-dirs enables only starts with
+  `graphical-session-pre.target`, which a plain X11 window manager never reaches. Found testing the KiroTux awesome
+  ISO (Erik: one fix in kiro-system-files, for every desktop on Kiro and KiroTux).
+
+### Technical Details
+- New symlink `etc/systemd/user/default.target.wants/xdg-user-dirs.service ->
+  /usr/lib/systemd/user/xdg-user-dirs.service` (the unit xdg-user-dirs 0.20 ships; there is no
+  `xdg-user-dirs-update.service`). `default.target` is reached by every user manager at login, whatever the
+  session, so `xdg-user-dirs-update` writes `~/.config/user-dirs.dirs` and creates the folders. On GNOME/KDE it may
+  run a second time through `graphical-session-pre.target`; the tool is idempotent.
+- Recipe (KIRO-PKG-BUILD-APPS, both kiro-system-files and -nemesis): `xdg-user-dirs` added to `depends`, so the
+  symlink never dangles.
+
+### Files Modified
+- `etc/systemd/user/default.target.wants/xdg-user-dirs.service` (new symlink)
+- `CHANGELOG.md`
+
 ## 2026.12.14
 
 ### What Changed
