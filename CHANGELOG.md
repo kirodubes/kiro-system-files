@@ -8,6 +8,9 @@
   `/etc/xdg/autostart/xdg-user-dirs.desktop`, and the systemd unit that xdg-user-dirs enables only starts with
   `graphical-session-pre.target`, which a plain X11 window manager never reaches. Found testing the KiroTux awesome
   ISO (Erik: one fix in kiro-system-files, for every desktop on Kiro and KiroTux).
+- **The journal now keeps everything** (Erik, 2026-12-15: "store as much we can"). Kiro stored only warnings and
+  kept logs for 3 days, so the kernel's suspend and hibernate lines were never saved: a laptop that hung on resume
+  (KiroTux awesome test, Yoga) left nothing to diagnose. Now all levels are stored, with no time limit, up to 1 GB.
 
 ### Technical Details
 - New symlink `etc/systemd/user/default.target.wants/xdg-user-dirs.service ->
@@ -17,8 +20,14 @@
   run a second time through `graphical-session-pre.target`; the tool is idempotent.
 - Recipe (KIRO-PKG-BUILD-APPS, both kiro-system-files and -nemesis): `xdg-user-dirs` added to `depends`, so the
   symlink never dangles.
+- `etc/systemd/journald.conf.d/10-kiro-journal.conf`: `MaxLevelStore=debug` and `MaxLevelSyslog=debug`
+  (journald's own default, was `warning`), `MaxLevelKMsg=notice` (only what journald forwards into the kernel ring
+  buffer, kept low so it doesn't flood dmesg); `SystemMaxUse=1G`, `SystemMaxFileSize=128M`, `SystemMaxFiles=100`
+  (was 100M/50M/10); `MaxRetentionSec=0` and `MaxFileSec=1month` (was 3d/1d). `SystemKeepFree=500M` unchanged, so a
+  nearly full disk still drops old entries first.
 
 ### Files Modified
+- `etc/systemd/journald.conf.d/10-kiro-journal.conf`
 - `etc/systemd/user/default.target.wants/xdg-user-dirs.service` (new symlink)
 - `CHANGELOG.md`
 
