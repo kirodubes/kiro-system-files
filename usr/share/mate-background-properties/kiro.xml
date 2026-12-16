@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE wallpapers SYSTEM "gnome-wp-list.dtd">
+<wallpapers>
+  <wallpaper deleted="false">
+    <name>Kiro</name>
+    <filename>/usr/share/backgrounds/kiro/kiro-wallpaper.jpg</filename>
+    <options>zoom</options>
+    <shade_type>solid</shade_type>
+    <pcolor>#222222</pcolor>
+    <scolor>#222222</scolor>
+  </wallpaper>
+  <wallpaper deleted="false">
+    <name>Kiro Splash</name>
+    <filename>/usr/share/backgrounds/kiro/splash.jpg</filename>
+    <options>zoom</options>
+    <shade_type>solid</shade_type>
+    <pcolor>#222222</pcolor>
+    <scolor>#222222</scolor>
+  </wallpaper>
+  <wallpaper deleted="false">
+    <name>Kiro Ram</name>
+    <filename>/usr/share/backgrounds/kiro/ram.jpg</filename>
+    <options>zoom</options>
+    <shade_type>solid</shade_type>
+    <pcolor>#222222</pcolor>
+    <scolor>#222222</scolor>
+  </wallpaper>
+</wallpapers>

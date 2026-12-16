@@ -1,5 +1,20 @@
 # CHANGELOG
 
+## 2026.12.16
+
+### What Changed
+- **Kiro's wallpapers now show up in MATE's background picker** (Appearance > Background). It listed only
+  MATE's own, years-old wallpapers: MATE finds wallpapers only through an XML list, and Kiro shipped none.
+
+### Technical Details
+- New `usr/share/mate-background-properties/kiro.xml` (gnome-wp-list format, the same as celestial-gtk-theme's)
+  lists the three images in `/usr/share/backgrounds/kiro/`, option `zoom`. The Kiro Atelier paintings get their own
+  list in kiro-atelier-wallpapers, so each package lists only the files it ships.
+
+### Files Modified
+- `usr/share/mate-background-properties/kiro.xml` (new)
+- `CHANGELOG.md`
+
 ## 2026.12.15
 
 ### What Changed
