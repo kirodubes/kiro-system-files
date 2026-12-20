@@ -8,6 +8,7 @@
   whenever the sysctl files were applied again, Kiro's 0 switched forwarding back off: every NAT VM kept DNS but
   could no longer connect (seen 2026-12-17 on the main dev machine; the KiroTux installer then hung on its internet
   check). The line is gone; Kiro now matches plain Arch and archiso, which set nothing.
+- **New short command `kes`** starts `kiro-enable-ssh`: less to type in a VM or on a live ISO.
 
 ### Technical Details
 - The kernel default is already 0, so the line never changed anything at boot; it only undid a 1 set at runtime.
@@ -19,6 +20,7 @@
 ### Files Modified
 - `etc/sysctl.d/99-kiro-optimizations.conf`
 - `usr/local/bin/kiro-verify`
+- `usr/local/bin/kes` (new symlink to `kiro-enable-ssh`, like `skell` -> `kiro-skell`)
 - `CHANGELOG.md`
 
 ## 2026.12.16
