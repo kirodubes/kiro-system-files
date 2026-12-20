@@ -1,5 +1,26 @@
 # CHANGELOG
 
+## 2026.12.20
+
+### What Changed
+- **Virtual machines and containers no longer lose their internet connection after an update.** Kiro set
+  `net.ipv4.ip_forward = 0`. libvirt (virt-manager, GNOME Boxes) and Docker set it to 1 when they start, but
+  whenever the sysctl files were applied again, Kiro's 0 switched forwarding back off: every NAT VM kept DNS but
+  could no longer connect (seen 2026-12-17 on the main dev machine; the KiroTux installer then hung on its internet
+  check). The line is gone; Kiro now matches plain Arch and archiso, which set nothing.
+
+### Technical Details
+- The kernel default is already 0, so the line never changed anything at boot; it only undid a 1 set at runtime.
+  Arch's `25-systemd-sysctl.hook` re-applies every sysctl file, ours included, on each systemd, filesystem or
+  libvirt upgrade. A comment in its place says why the key is left unset.
+- `kiro-verify` reads its expected values from the same file, so its ip_forward check went with the line; the
+  now-unused `explain_ip_forward()` helper and its branch in `check_sysctl()` are removed.
+
+### Files Modified
+- `etc/sysctl.d/99-kiro-optimizations.conf`
+- `usr/local/bin/kiro-verify`
+- `CHANGELOG.md`
+
 ## 2026.12.16
 
 ### What Changed

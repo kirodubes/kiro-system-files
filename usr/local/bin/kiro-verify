@@ -153,45 +153,6 @@ check_config_files() {
 }
 
 ##################################################################################################################
-# Sysctl explainers
-##################################################################################################################
-explain_ip_forward() {
-    local causes=()
-
-    systemctl is-active --quiet libvirtd   2>/dev/null && causes+=("libvirtd — virtual machines (KVM/QEMU)")
-    systemctl is-active --quiet docker     2>/dev/null && causes+=("docker — containers")
-    systemctl is-active --quiet podman     2>/dev/null && causes+=("podman — containers")
-    systemctl is-active --quiet lxd        2>/dev/null && causes+=("lxd — containers")
-    systemctl is-active --quiet tailscaled 2>/dev/null && causes+=("tailscaled — Tailscale VPN")
-    systemctl is-active --quiet openvpn    2>/dev/null && causes+=("openvpn — VPN")
-
-    local wg_units
-    wg_units=$(systemctl list-units --state=active --no-legend 'wg-quick@*' 2>/dev/null | awk '{print $1}' | tr '\n' ' ')
-    [[ -n "${wg_units// /}" ]] && causes+=("WireGuard VPN (${wg_units% })")
-
-    local ovpn_units
-    ovpn_units=$(systemctl list-units --state=active --no-legend 'openvpn-client@*' 'openvpn-server@*' 2>/dev/null | awk '{print $1}' | tr '\n' ' ')
-    [[ -n "${ovpn_units// /}" ]] && causes+=("OpenVPN (${ovpn_units% })")
-
-    if [[ ${#causes[@]} -gt 0 ]]; then
-        if [[ "${JSON_MODE}" == true ]]; then
-            local causes_joined
-            causes_joined=$(IFS=', '; echo "${causes[*]}")
-            warn_check "net.ipv4.ip_forward=1 — kiro sets 0, but overridden at runtime by: ${causes_joined}"
-        else
-            warn_check "net.ipv4.ip_forward=1 — kiro sets 0, but overridden at runtime by:"
-            for c in "${causes[@]}"; do
-                echo "           - $c"
-            done
-            echo "         These services need packet forwarding to route traffic between"
-            echo "         virtual machines, containers, or VPN tunnels. This is expected."
-        fi
-    else
-        warn_check "net.ipv4.ip_forward=1 — no known service identified; check: libvirtd, docker, WireGuard, OpenVPN"
-    fi
-}
-
-##################################################################################################################
 # Sysctl values
 ##################################################################################################################
 check_sysctl() {
@@ -228,8 +189,6 @@ check_sysctl() {
 
         if [[ "$actual" == "$expected" ]]; then
             ok "sysctl $key = $actual"
-        elif [[ "$key" == "net.ipv4.ip_forward" && "$expected" == "0" && "$actual" == "1" ]]; then
-            explain_ip_forward
         else
             ko "sysctl $key: expected '$expected', got '$actual'"
         fi
