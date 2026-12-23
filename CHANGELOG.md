@@ -6,6 +6,8 @@
 - **Low memory no longer closes the whole desktop.** When memory got tight, `systemd-oomd` could end the complete login
   session with every open program. Now the kernel ends the program that uses the most memory, and the desktop, sound and
   D-Bus stay up. Active after the update and a restart.
+- **The same protection for the services behind the desktop.** After some updates `systemd-oomd` could still end D-Bus or,
+  on Hyprland, the desktop itself. A program that takes too much memory is still stopped.
 - **One volume icon, not two.** pasystray, the new volume icon of the Kiro X11 tiling window managers, also starts itself
   in every desktop through XDG autostart. A pacman hook now hides that entry; each tiling WM starts it from its own
   session script.
@@ -13,6 +15,10 @@
 ### Technical Details
 - On X11 the whole login is one cgroup (`session-N.scope`), so a pressure kill in `user.slice` took all of it. The
   `user.slice` and `session.slice` policies are now `auto`; `system.slice` and the user's `app.slice` keep the 80% rule.
+- `user/slice.d/` also matches the user manager's root slice (`-.slice` = `user@.service`), so oomd watched all user services
+  as one group: after a `systemctl --user daemon-reload` on Kiro XFCE, from login on KiroTux Hyprland. `-.slice.d` sets it to
+  `auto`. Tested in both VMs with a lowered limit: without the file D-Bus or Hyprland is killed and the login ends, with it
+  both stay, and a runaway service in `app.slice` is still killed.
 - The file is named `zz-kiro-oomd.conf` because older ISOs left an unowned `user.slice.d/oomd.conf` that says `kill`.
 - systemd gives user services a kernel kill score of 200, so PipeWire and D-Bus went before the real memory user:
   `OOMScoreAdjust=0` on `user@.service` and `DefaultOOMScoreAdjust=0` make them equal.
@@ -27,6 +33,7 @@
 ### Files Modified
 - `etc/systemd/system/user.slice.d/zz-kiro-oomd.conf` (replaces `10-kiro-oomd-per-slice.conf`)
 - `etc/systemd/user/session.slice.d/zz-kiro-oomd.conf` (new)
+- `etc/systemd/user/-.slice.d/zz-kiro-oomd.conf` (new)
 - `etc/systemd/system/user@.service.d/zz-kiro-oom.conf` (new)
 - `etc/systemd/user.conf.d/10-kiro-user.conf`
 - `etc/systemd/oomd.conf.d/10-kiro-oomd.conf` (comment)
