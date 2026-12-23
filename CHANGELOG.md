@@ -13,6 +13,7 @@
   session script.
 - **`kiro-audit` checks the new low-memory protection**, both the files and what is really active.
 - **`kiro-verify` no longer gives a false warning about huge pages** ("expected 511, got 409"): 409 is the value Kiro sets.
+- **New short command `iso`** starts `kiro-iso-version`: it shows which Kiro ISO your system was installed from.
 
 ### Technical Details
 - On X11 the whole login is one cgroup (`session-N.scope`), so a pressure kill in `user.slice` took all of it. The
@@ -45,6 +46,7 @@
 - `etc/systemd/oomd.conf.d/10-kiro-oomd.conf` (comment)
 - `etc/pacman.d/hooks/kiro-pasystray-autostart-hidden.hook`
 - `usr/local/bin/kiro-audit`, `usr/local/bin/kiro-verify`
+- `usr/local/bin/iso` (new symlink to `kiro-iso-version`, like `kes` -> `kiro-enable-ssh`)
 
 ## 2026.12.20
 
