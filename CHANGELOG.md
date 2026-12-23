@@ -11,6 +11,8 @@
 - **One volume icon, not two.** pasystray, the new volume icon of the Kiro X11 tiling window managers, also starts itself
   in every desktop through XDG autostart. A pacman hook now hides that entry; each tiling WM starts it from its own
   session script.
+- **`kiro-audit` checks the new low-memory protection**, both the files and what is really active.
+- **`kiro-verify` no longer gives a false warning about huge pages** ("expected 511, got 409"): 409 is the value Kiro sets.
 
 ### Technical Details
 - On X11 the whole login is one cgroup (`session-N.scope`), so a pressure kill in `user.slice` took all of it. The
@@ -29,6 +31,10 @@
   after each install or upgrade of pasystray or kiro-system-files.
 - leftwm runs XDG autostart itself. The packaged entry started pasystray before the default sink existed, so it kept its
   blue "not connected" logo at every login, and our own start was skipped because it already ran.
+- `kiro-audit` reads the live policy with `systemctl show user.slice` and `oomctl`, because a later drop-in can win and a
+  running user manager keeps the old policy until a restart. Tested on picard (good, and with `kill` forced at runtime)
+  and on riker with 26.12-15, where it finds the missing `-.slice.d` file.
+- `kiro-verify` still had the kernel default 511; `thp-tuning.conf` sets 409 since 2026-06-26.
 
 ### Files Modified
 - `etc/systemd/system/user.slice.d/zz-kiro-oomd.conf` (replaces `10-kiro-oomd-per-slice.conf`)
@@ -38,6 +44,7 @@
 - `etc/systemd/user.conf.d/10-kiro-user.conf`
 - `etc/systemd/oomd.conf.d/10-kiro-oomd.conf` (comment)
 - `etc/pacman.d/hooks/kiro-pasystray-autostart-hidden.hook`
+- `usr/local/bin/kiro-audit`, `usr/local/bin/kiro-verify`
 
 ## 2026.12.20
 

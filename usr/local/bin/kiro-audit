@@ -1030,6 +1030,10 @@ check_hardening_tuning() {
         /etc/systemd/oomd.conf.d/10-kiro-oomd.conf
         /etc/systemd/system/system.slice.d/10-kiro-oomd-per-slice.conf
         /etc/systemd/user/slice.d/10-kiro-oomd-per-slice.conf
+        /etc/systemd/system/user.slice.d/zz-kiro-oomd.conf
+        /etc/systemd/system/user@.service.d/zz-kiro-oom.conf
+        /etc/systemd/user/-.slice.d/zz-kiro-oomd.conf
+        /etc/systemd/user/session.slice.d/zz-kiro-oomd.conf
     )
     local f
     for f in "${oomd_files[@]}"; do
@@ -1045,6 +1049,28 @@ check_hardening_tuning() {
         pass "systemd-oomd.service active"
     else
         warn "systemd-oomd.service not active (will start at next boot if enabled)"
+    fi
+
+    # Files alone prove nothing: a later drop-in can win, and a running user manager keeps its old policy until a restart
+    local policy
+    policy=$(systemctl show user.slice -p ManagedOOMMemoryPressure --value 2>/dev/null) || policy=""
+    if [[ "${policy}" == "auto" ]]; then
+        pass "user.slice: oomd does not kill login sessions"
+    else
+        fail "user.slice: ManagedOOMMemoryPressure=${policy:-unknown}, expected auto (low memory can close the whole desktop)"
+    fi
+    if systemctl is-active systemd-oomd &>/dev/null; then
+        local oomctl_out watched
+        oomctl_out=$(oomctl 2>/dev/null) || oomctl_out=""
+        watched=$(grep -oE 'Path: /user\.slice(/user-[0-9]+\.slice(/(session-[^/]+\.scope|user@[0-9]+\.service(/session\.slice.*)?))?)?$' \
+            <<< "${oomctl_out}" | sed 's/^Path: //' | sort -u | paste -sd' ') || watched=""
+        if [[ -z "${oomctl_out}" ]]; then
+            warn "oomctl gave no answer, live oomd policy not checked"
+        elif [[ -n "${watched}" ]]; then
+            warn "oomd still watches the desktop itself: ${watched} (restart after the update)"
+        else
+            pass "oomd watches no desktop session or session.slice"
+        fi
     fi
 
     # 2. Intel ME blacklist (privacy + attack surface)

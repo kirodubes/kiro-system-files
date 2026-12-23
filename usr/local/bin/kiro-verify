@@ -351,10 +351,10 @@ check_thp() {
     if [[ -f "$khuge_file" ]]; then
         local val
         val=$(cat "$khuge_file")
-        if [[ "$val" == "511" ]]; then
-            ok "THP khugepaged/max_ptes_none: 511"
+        if [[ "$val" == "409" ]]; then
+            ok "THP khugepaged/max_ptes_none: 409"
         else
-            warn_check "THP khugepaged/max_ptes_none: expected 511, got $val"
+            warn_check "THP khugepaged/max_ptes_none: expected 409, got $val"
         fi
     fi
 
