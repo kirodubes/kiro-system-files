@@ -1,0 +1,16 @@
+# pasystray's /etc/xdg/autostart/pasystray.desktop starts it in every session that runs XDG autostart. XFCE, Cinnamon,
+# MATE and Plasma then show a second volume icon, and leftwm starts it before the default sink exists, so it keeps its
+# blue "not connected" logo and blocks our own start. Each Kiro tiling WM starts pasystray from its session script, so
+# the autostart copy is hidden (2026-12-23, kirotux-leftwm VM).
+[Trigger]
+Type = Package
+Operation = Install
+Operation = Upgrade
+Target = pasystray
+Target = kiro-system-files
+Target = kiro-system-files-nemesis
+
+[Action]
+Description = Hiding pasystray's XDG autostart entry (each Kiro tiling WM starts it itself)...
+When = PostTransaction
+Exec = /bin/sh -c 'f=/etc/xdg/autostart/pasystray.desktop; [ -f "$f" ] && ! grep -q "^Hidden=true" "$f" && printf "Hidden=true\n" >> "$f"; exit 0'

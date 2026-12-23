@@ -1,5 +1,21 @@
 # CHANGELOG
 
+## 2026.12.23
+
+### What Changed
+- **One volume icon, not two.** pasystray, the new volume icon of the Kiro X11 tiling window managers, also starts itself
+  in every desktop through XDG autostart. A pacman hook now hides that entry; each tiling WM starts it from its own
+  session script.
+
+### Technical Details
+- Same pattern as `kiro-picom-autostart-hidden.hook`: `Hidden=true` is added to `/etc/xdg/autostart/pasystray.desktop`
+  after each install or upgrade of pasystray or kiro-system-files.
+- leftwm runs XDG autostart itself. The packaged entry started pasystray before the default sink existed, so it kept its
+  blue "not connected" logo at every login, and our own start was skipped because it already ran.
+
+### Files Modified
+- `etc/pacman.d/hooks/kiro-pasystray-autostart-hidden.hook`
+
 ## 2026.12.20
 
 ### What Changed
