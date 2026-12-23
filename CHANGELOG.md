@@ -3,17 +3,33 @@
 ## 2026.12.23
 
 ### What Changed
+- **Low memory no longer closes the whole desktop.** When memory got tight, `systemd-oomd` could end the complete login
+  session with every open program. Now the kernel ends the program that uses the most memory, and the desktop, sound and
+  D-Bus stay up. Active after the update and a restart.
 - **One volume icon, not two.** pasystray, the new volume icon of the Kiro X11 tiling window managers, also starts itself
   in every desktop through XDG autostart. A pacman hook now hides that entry; each tiling WM starts it from its own
   session script.
 
 ### Technical Details
+- On X11 the whole login is one cgroup (`session-N.scope`), so a pressure kill in `user.slice` took all of it. The
+  `user.slice` and `session.slice` policies are now `auto`; `system.slice` and the user's `app.slice` keep the 80% rule.
+- The file is named `zz-kiro-oomd.conf` because older ISOs left an unowned `user.slice.d/oomd.conf` that says `kill`.
+- systemd gives user services a kernel kill score of 200, so PipeWire and D-Bus went before the real memory user:
+  `OOMScoreAdjust=0` on `user@.service` and `DefaultOOMScoreAdjust=0` make them equal.
+- With uwsm the compositor and its apps are one service; `DefaultOOMPolicy=continue` keeps it running when one app is killed.
+- Tested in 4 GB VMs with a program that fills memory and swap (Kiro XFCE), and with one forced kill inside the Hyprland
+  service (KiroTux Hyprland DMS). Rejected: `ManagedOOMPreference=omit` on the session, oomd then killed small idle services.
 - Same pattern as `kiro-picom-autostart-hidden.hook`: `Hidden=true` is added to `/etc/xdg/autostart/pasystray.desktop`
   after each install or upgrade of pasystray or kiro-system-files.
 - leftwm runs XDG autostart itself. The packaged entry started pasystray before the default sink existed, so it kept its
   blue "not connected" logo at every login, and our own start was skipped because it already ran.
 
 ### Files Modified
+- `etc/systemd/system/user.slice.d/zz-kiro-oomd.conf` (replaces `10-kiro-oomd-per-slice.conf`)
+- `etc/systemd/user/session.slice.d/zz-kiro-oomd.conf` (new)
+- `etc/systemd/system/user@.service.d/zz-kiro-oom.conf` (new)
+- `etc/systemd/user.conf.d/10-kiro-user.conf`
+- `etc/systemd/oomd.conf.d/10-kiro-oomd.conf` (comment)
 - `etc/pacman.d/hooks/kiro-pasystray-autostart-hidden.hook`
 
 ## 2026.12.20
