@@ -125,162 +125,166 @@ msgstr "$name root yetkisi gerektiriyor — parolanız isteniyor..."
 msgid "$name needs root — re-running with sudo..."
 msgstr "$name root yetkisi gerektiriyor — sudo ile yeniden çalıştırılıyor..."
 
-#: usr/local/bin/kiro-audit:346 usr/local/bin/kiro-audit:1510
+#: usr/local/bin/kiro-audit:350 usr/local/bin/kiro-audit:1690
 #: usr/local/bin/kiro-diag:227
 msgid "Kernel"
 msgstr "Çekirdek"
 
-#: usr/local/bin/kiro-audit:394
+#: usr/local/bin/kiro-audit:398
 msgid "Microcode"
 msgstr "Mikrokod"
 
-#: usr/local/bin/kiro-audit:412
+#: usr/local/bin/kiro-audit:416
 msgid "mkinitcpio"
 msgstr "mkinitcpio"
 
-#: usr/local/bin/kiro-audit:451
+#: usr/local/bin/kiro-audit:455
 msgid "Audio stack"
 msgstr "Ses yığını"
 
-#: usr/local/bin/kiro-audit:461
+#: usr/local/bin/kiro-audit:465
 msgid "Calamares cleanup"
 msgstr "Calamares temizliği"
 
-#: usr/local/bin/kiro-audit:522
+#: usr/local/bin/kiro-audit:526
 msgid "kiro_final configuration"
 msgstr "kiro_final yapılandırması"
 
-#: usr/local/bin/kiro-audit:564
+#: usr/local/bin/kiro-audit:572
 msgid "Pacman repositories"
 msgstr "Pacman depoları"
 
-#: usr/local/bin/kiro-audit:664
+#: usr/local/bin/kiro-audit:672
 msgid "Desktop environments"
 msgstr "Masaüstü ortamları"
 
-#: usr/local/bin/kiro-audit:687
+#: usr/local/bin/kiro-audit:695
 msgid "SDDM"
 msgstr "SDDM"
 
-#: usr/local/bin/kiro-audit:703
+#: usr/local/bin/kiro-audit:773
+msgid "Wayland desktop"
+msgstr "Wayland masaüstü"
+
+#: usr/local/bin/kiro-audit:837
 msgid "User groups"
 msgstr "Kullanıcı grupları"
 
-#: usr/local/bin/kiro-audit:712
+#: usr/local/bin/kiro-audit:846
 #, sh-format
 msgid "Checking groups for user: $user"
 msgstr "Kullanıcının grupları denetleniyor: $user"
 
-#: usr/local/bin/kiro-audit:722
+#: usr/local/bin/kiro-audit:856
 msgid "Systemd services"
 msgstr "Systemd hizmetleri"
 
-#: usr/local/bin/kiro-audit:774
+#: usr/local/bin/kiro-audit:920
 msgid "Key file permissions"
 msgstr "Önemli dosya izinleri"
 
-#: usr/local/bin/kiro-audit:807
+#: usr/local/bin/kiro-audit:953
 msgid "ISO version"
 msgstr "ISO sürümü"
 
-#: usr/local/bin/kiro-audit:818
+#: usr/local/bin/kiro-audit:964
 msgid "NVIDIA"
 msgstr "NVIDIA"
 
-#: usr/local/bin/kiro-audit:841
+#: usr/local/bin/kiro-audit:987
 msgid "chwd driver install"
 msgstr "chwd sürücü kurulumu"
 
-#: usr/local/bin/kiro-audit:861
+#: usr/local/bin/kiro-audit:1007
 msgid "Package integrity (pacman -Qk)"
 msgstr "Paket bütünlüğü (pacman -Qk)"
 
-#: usr/local/bin/kiro-audit:885
+#: usr/local/bin/kiro-audit:1031
 msgid "Sysctl security baseline"
 msgstr "Sysctl güvenlik taban çizgisi"
 
-#: usr/local/bin/kiro-audit:919 usr/local/bin/kiro-verify:243
+#: usr/local/bin/kiro-audit:1065 usr/local/bin/kiro-verify:202
 msgid "ZRAM"
 msgstr "ZRAM"
 
-#: usr/local/bin/kiro-audit:941
+#: usr/local/bin/kiro-audit:1087
 msgid "Udev rules"
 msgstr "Udev kuralları"
 
-#: usr/local/bin/kiro-audit:976
+#: usr/local/bin/kiro-audit:1122
 msgid "Systemd drop-ins"
 msgstr "Systemd drop-in dosyaları"
 
-#: usr/local/bin/kiro-audit:992
+#: usr/local/bin/kiro-audit:1138
 msgid "Modprobe & THP tuning"
 msgstr "Modprobe ve THP ayarları"
 
-#: usr/local/bin/kiro-audit:1006
+#: usr/local/bin/kiro-audit:1152
 msgid "Hardening & tuning (2026-05-28)"
 msgstr "Sıkılaştırma ve ayarlama (2026-05-28)"
 
-#: usr/local/bin/kiro-audit:1079
+#: usr/local/bin/kiro-audit:1251
 msgid "systemd-resolved configuration"
 msgstr "systemd-resolved yapılandırması"
 
-#: usr/local/bin/kiro-audit:1107
+#: usr/local/bin/kiro-audit:1279
 msgid "tuned-ppd power profile"
 msgstr "tuned-ppd güç profili"
 
-#: usr/local/bin/kiro-audit:1143
+#: usr/local/bin/kiro-audit:1319
 msgid "Tumbler / thumbnailing"
 msgstr "Tumbler / küçük resimler"
 
-#: usr/local/bin/kiro-audit:1157
+#: usr/local/bin/kiro-audit:1333
 msgid "Failed systemd units"
 msgstr "Başarısız systemd birimleri"
 
-#: usr/local/bin/kiro-audit:1175
+#: usr/local/bin/kiro-audit:1351
 msgid "Boot time and updates (info)"
 msgstr "Açılış süresi ve güncellemeler (bilgi)"
 
-#: usr/local/bin/kiro-audit:1191 usr/local/bin/kiro-diag:252
+#: usr/local/bin/kiro-audit:1367 usr/local/bin/kiro-diag:252
 msgid "Bootloader"
 msgstr "Önyükleyici"
 
-#: usr/local/bin/kiro-audit:1223
+#: usr/local/bin/kiro-audit:1403
 msgid "Btrfs snapshots"
 msgstr "Btrfs anlık görüntüleri"
 
-#: usr/local/bin/kiro-audit:1303
+#: usr/local/bin/kiro-audit:1483
 msgid "Disk format & encryption"
 msgstr "Disk biçimi ve şifreleme"
 
-#: usr/local/bin/kiro-audit:1406
+#: usr/local/bin/kiro-audit:1586
 msgid "Kiro Plasma theme/config"
 msgstr "Kiro Plasma teması/yapılandırması"
 
-#: usr/local/bin/kiro-audit:1506
+#: usr/local/bin/kiro-audit:1686
 msgid "Kiro ISO — Installed System Audit"
 msgstr "Kiro ISO — Kurulu Sistem Denetimi"
 
-#: usr/local/bin/kiro-audit:1510
+#: usr/local/bin/kiro-audit:1690
 msgid "Date"
 msgstr "Tarih"
 
-#: usr/local/bin/kiro-audit:1510
+#: usr/local/bin/kiro-audit:1690
 msgid "Host"
 msgstr "Ana makine"
 
-#: usr/local/bin/kiro-audit:1510
+#: usr/local/bin/kiro-audit:1690
 msgid "Virt"
 msgstr "Sanallaştırma"
 
-#: usr/local/bin/kiro-audit:1525
+#: usr/local/bin/kiro-audit:1705
 #, sh-format
 msgid "$vm_type (virtual machine)"
 msgstr "$vm_type (sanal makine)"
 
-#: usr/local/bin/kiro-audit:1562
+#: usr/local/bin/kiro-audit:1743
 msgid "Audit Summary"
 msgstr "Denetim Özeti"
 
-#: usr/local/bin/kiro-audit:1573
+#: usr/local/bin/kiro-audit:1754
 #, sh-format
 msgid ""
 "Audit found $FAIL failure(s); $FIXED fix(es) applied — re-run to confirm"
@@ -288,22 +292,22 @@ msgstr ""
 "Denetim hata buldu: $FAIL; uygulanan düzeltme: $FIXED — doğrulamak için "
 "yeniden çalıştırın"
 
-#: usr/local/bin/kiro-audit:1575
+#: usr/local/bin/kiro-audit:1756
 #, sh-format
 msgid "Audit completed with $FAIL failure(s)"
 msgstr "Denetim tamamlandı, hata sayısı: $FAIL"
 
-#: usr/local/bin/kiro-audit:1579
+#: usr/local/bin/kiro-audit:1760
 #, sh-format
 msgid "Audit completed with $WARN warning(s)"
 msgstr "Denetim tamamlandı, uyarı sayısı: $WARN"
 
-#: usr/local/bin/kiro-audit:1583
+#: usr/local/bin/kiro-audit:1764
 #, sh-format
 msgid "$name — all checks passed"
 msgstr "$name — tüm denetimler başarılı"
 
-#: usr/local/bin/kiro-audit:1589
+#: usr/local/bin/kiro-audit:1770
 #, sh-format
 msgid ""
 "You are running on a virtual machine ($vm_type).\n"
@@ -995,35 +999,35 @@ msgstr "~/.config şuraya yedekleniyor: ~/.config-backup-$time"
 msgid "Config File Presence"
 msgstr "Yapılandırma Dosyalarının Varlığı"
 
-#: usr/local/bin/kiro-verify:198
+#: usr/local/bin/kiro-verify:159
 msgid "Sysctl Runtime Values"
 msgstr "Sysctl Çalışma Zamanı Değerleri"
 
-#: usr/local/bin/kiro-verify:304
+#: usr/local/bin/kiro-verify:263
 msgid "IO Schedulers"
 msgstr "IO Zamanlayıcıları"
 
-#: usr/local/bin/kiro-verify:356
+#: usr/local/bin/kiro-verify:315
 msgid "Transparent Huge Pages"
 msgstr "Saydam Büyük Sayfalar (THP)"
 
-#: usr/local/bin/kiro-verify:418
+#: usr/local/bin/kiro-verify:377
 msgid "Blacklisted Modules"
 msgstr "Kara Listedeki Modüller"
 
-#: usr/local/bin/kiro-verify:442
+#: usr/local/bin/kiro-verify:401
 msgid "Systemd Unit State"
 msgstr "Systemd Birim Durumu"
 
-#: usr/local/bin/kiro-verify:494
+#: usr/local/bin/kiro-verify:453
 msgid "Journal Error Scan"
 msgstr "Günlük Hata Taraması"
 
-#: usr/local/bin/kiro-verify:564
+#: usr/local/bin/kiro-verify:523
 msgid "Kiro System Configuration Verifier"
 msgstr "Kiro Sistem Yapılandırması Doğrulayıcısı"
 
-#: usr/local/bin/kiro-verify:577
+#: usr/local/bin/kiro-verify:536
 msgid "Verification Summary"
 msgstr "Doğrulama Özeti"
 

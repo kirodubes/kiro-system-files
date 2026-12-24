@@ -1,5 +1,22 @@
 # CHANGELOG
 
+## 2026.12.24
+
+### What Changed
+- **`kiro-audit` checks the Wayland desktop.** On a system with Hyprland, Niri or Wayfire it now looks at the desktop that is running: errors in its
+  config, whether the bar and shell (DMS, Noctalia, Impasto, Caelestia, Waybar) are running, whether screen sharing for OBS is installed, and whether
+  only one program handles the idle screen-off.
+
+### Technical Details
+- New `check_wayland_desktop()` + `check_wayland_config()`: the edition comes from the compositor's command line or `NIRI_CONFIG`. Hyprland:
+  `hyprctl configerrors` (exits 0 with errors too, so the text is read); Niri: `niri validate`; Wayfire has no check of its own, so every name in
+  `plugins =` must have its library. Installed but not running gives one INFO line; without a Wayland compositor the section is not shown.
+- Tested on KiroTux Hyprland DMS v26.12.24 in a VM: 152/0/0, and a broken config, a stopped DMS and an extra hypridle are each reported.
+  Niri and Wayfire: not tested yet.
+
+### Files Modified
+- `usr/local/bin/kiro-audit`, `po/` (heading in 15 languages)
+
 ## 2026.12.23
 
 ### What Changed

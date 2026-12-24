@@ -11,7 +11,7 @@ set -euo pipefail
 #   Comprehensive post-install audit of a Kiro system. Checks kernel,
 #   microcode, mkinitcpio, audio stack, Calamares cleanup, kiro_final
 #   configuration, pacman repositories, desktop environments, SDDM,
-#   user groups, systemd services and drop-ins, udev rules, file
+#   Wayland desktop (config, shell, portal, idle), user groups, systemd services and drop-ins, udev rules, file
 #   permissions, bootloader, and package integrity. `--fix` auto-remediates
 #   known issues. Re-runs itself as root (polkit popup or sudo) if needed.
 #
@@ -705,6 +705,132 @@ check_sddm() {
     else
         warn "SDDM theme not set to edu-simplicity or simplicity-kirotux"
     fi
+}
+
+# Run a command as the desktop user, inside that user's session bus and runtime folder.
+as_session_user() {
+    local user="$1" uid="$2"; shift 2
+    timeout 10 runuser -u "${user}" -- env XDG_RUNTIME_DIR="/run/user/${uid}" \
+        DBUS_SESSION_BUS_ADDRESS="unix:path=/run/user/${uid}/bus" "$@"
+}
+
+check_wayland_config() {
+    local comp="$1" pid="$2" user="$3" uid="$4" out="" conf="" home plugin
+    local -a missing=()
+    home=$(getent passwd "${uid}" | cut -d: -f6)
+    case "${comp}" in
+        Hyprland)
+            # hyprctl exits 0 with errors too, so read its text.
+            if out=$(as_session_user "${user}" "${uid}" hyprctl --instance 0 configerrors 2>&1); then
+                out=$(grep -vE '^[[:space:]]*$|^no errors' <<<"${out}" | head -n3 || true)
+                if [[ -z "${out}" ]]; then
+                    pass "Hyprland config has no errors"
+                else
+                    fail "Hyprland config has errors: ${out}"
+                fi
+            else
+                warn "hyprctl gave no answer, Hyprland config not checked"
+            fi
+            ;;
+        niri)
+            conf=$(tr '\0' '\n' <"/proc/${pid}/cmdline" | sed -n '/\.kdl$/{p;q}')
+            [[ -z "${conf}" ]] && conf=$(tr '\0' '\n' <"/proc/${pid}/environ" | sed -n 's/^NIRI_CONFIG=//p' | head -n1)
+            [[ -z "${conf}" ]] && conf="${home}/.config/niri/config.kdl"
+            if out=$(as_session_user "${user}" "${uid}" niri validate -c "${conf}" 2>&1); then
+                pass "niri config is valid (${conf})"
+            else
+                fail "niri config has errors, run: niri validate -c ${conf}"
+            fi
+            ;;
+        wayfire)
+            # Wayfire has no config check of its own: a plugin name without a library is the usual break.
+            conf="${home}/.config/wayfire.ini"
+            if [[ ! -f "${conf}" ]]; then
+                fail "wayfire config missing: ${conf}"
+                return 0
+            fi
+            for plugin in $(sed -e ':a' -e '/\\$/{N;s/\\\n/ /;ba' -e '}' "${conf}" | sed -n 's/^[[:space:]]*plugins[[:space:]]*=//p' | tail -n1); do
+                [[ -e "/usr/lib/wayfire/lib${plugin}.so" || "${plugin}" == /* ]] || missing+=("${plugin}")
+            done
+            if (( ${#missing[@]} == 0 )); then
+                pass "every plugin in wayfire.ini is installed"
+            else
+                fail "wayfire.ini names plugins that are not installed: ${missing[*]}"
+            fi
+            ;;
+    esac
+    return 0
+}
+
+check_wayland_desktop() {
+    local -a installed=()
+    local p comp="" pid="" uid user edition shell="" pattern="" portal idle_owner="" n
+    for p in hyprland niri wayfire; do
+        if pkg_installed "$p" || pkg_installed "$p-git"; then installed+=("$p"); fi
+    done
+    (( ${#installed[@]} > 0 )) || return 0
+
+    log_section "$(_t "Wayland desktop")"
+
+    for p in Hyprland niri wayfire; do
+        pid=$(pgrep -o -x "$p" || true)
+        if [[ -n "${pid}" ]]; then comp="$p"; break; fi
+    done
+    if [[ -z "${comp}" ]]; then
+        info "${installed[*]} installed but not running: log in to it and run kiro-audit again to check it"
+        return 0
+    fi
+    uid=$(stat -c %u "/proc/${pid}")
+    user=$(id -nu "${uid}")
+
+    # The Kiro editions keep their config in a folder of their own, named in the start command or in NIRI_CONFIG.
+    edition=$(cat "/proc/${pid}/cmdline" "/proc/${pid}/environ" 2>/dev/null | tr '\0' '\n' \
+        | grep -oE 'kiro-(hyprland|niri)(-(dms|noctalia|impasto|caelestia))?/' | sort | uniq -c | sort -rn \
+        | awk 'NR==1 {sub("/$", "", $2); print $2}' || true)
+    [[ "${comp}" == wayfire ]] && edition=kiro-wayfire
+    pass "${comp} is running${edition:+ (${edition})}"
+
+    check_wayland_config "${comp}" "${pid}" "${user}" "${uid}"
+
+    case "${edition}" in
+        *-dms)       shell=DMS       pattern='^(/usr/bin/)?dms run' ;;
+        *-noctalia)  shell=Noctalia  pattern='(^|/)noctalia( |$)|noctalia-shell' ;;
+        *-impasto)   shell=Impasto   pattern='(qs|quickshell) .*quickshell/impasto' ;;
+        *-caelestia) shell=Caelestia pattern='(qs|quickshell) .*caelestia' ;;
+        kiro-wayfire) shell=Waybar   pattern='(^|/)waybar( |$)' ;;
+    esac
+    if [[ -n "${shell}" ]]; then
+        n=$(pgrep -c -u "${uid}" -f "${pattern}" || true)
+        if [[ "${n}" -gt 0 ]]; then pass "${shell} is running"; else fail "${shell} is not running: no bar"; fi
+    else
+        info "no Kiro edition recognised, desktop shell not checked"
+    fi
+
+    case "${comp}" in
+        Hyprland) portal=xdg-desktop-portal-hyprland ;;
+        niri)     portal=xdg-desktop-portal-gnome ;;
+        *)        portal=xdg-desktop-portal-wlr ;;
+    esac
+    if pkg_installed "${portal}"; then
+        pass "${portal} installed (screen sharing, OBS)"
+    else
+        warn "${portal} not installed: OBS and video calls cannot share the screen"
+    fi
+
+    # DMS, Noctalia, Impasto and Caelestia switch the screen off themselves; hypridle beside them does it twice.
+    [[ -n "${shell}" && "${shell}" != Waybar ]] && idle_owner="${shell}"
+    if pgrep -u "${uid}" -x hypridle >/dev/null; then
+        if [[ -n "${idle_owner}" ]]; then
+            warn "hypridle runs beside ${idle_owner}: two programs handle the idle screen-off"
+        else
+            pass "hypridle is running (idle)"
+        fi
+    elif [[ -n "${idle_owner}" ]]; then
+        pass "idle screen-off is left to ${idle_owner} (no hypridle beside it)"
+    else
+        warn "hypridle is not running: no lock before sleep"
+    fi
+    return 0
 }
 
 check_user_groups() {
@@ -1590,6 +1716,7 @@ main() {
     check_desktop
     check_sddm
     check_kiro_plasma
+    check_wayland_desktop
     check_user_groups
     check_services
     check_systemd_dropins
