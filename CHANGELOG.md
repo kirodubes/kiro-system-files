@@ -6,6 +6,8 @@
 - **`kiro-audit` checks the Wayland desktop.** On a system with Hyprland, Niri or Wayfire it now looks at the desktop that is running: errors in its
   config, whether the bar and shell (DMS, Noctalia, Impasto, Caelestia, Waybar) are running, whether screen sharing for OBS is installed, and whether
   only one program handles the idle screen-off.
+- **`kiro-audit` knows the Surfn Kiro looks on Plasma.** It no longer warns that no Kiro theme is applied when Surfn Kiro Dark or Light is on, and it
+  gives one INFO line when Kiro's Plasma settings were left out in the installer.
 
 ### Technical Details
 - New `check_wayland_desktop()` + `check_wayland_config()`: the edition comes from the compositor's command line or `NIRI_CONFIG`. Hyprland:
@@ -16,6 +18,10 @@
   Caelestia: not tested yet.
 - Wayfire: `core`, `input`, `input-device`, `output` and `workarounds` are option groups inside Wayfire without a library, so the check skips them
   (our `wayfire.ini` lists `workarounds`, which first gave a false FAIL).
+
+- Plasma: `plasma_value()` reads settings with `~/.config/kdedefaults` first, as the session does; a global theme writes its values there. The theme's
+  `defaults` file is now looked up by the active look, because `surfn-kiro-icons-git` ships two. Tested on KiroTux Plasma v26.12.24 in a VM: all nine
+  values of both looks match, and without the settings packages 146/0/0.
 
 ### Files Modified
 - `usr/local/bin/kiro-audit`, `po/` (heading in 15 languages)

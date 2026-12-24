@@ -1557,6 +1557,13 @@ check_disk_format() {
     fi
 }
 
+# A Plasma setting as the session sees it: a global theme writes its values to ~/.config/kdedefaults, which
+# Plasma puts first in XDG_CONFIG_DIRS; without that a theme's own values look unset.
+plasma_value() {
+    sudo -H -u "$1" env XDG_CONFIG_DIRS="$2/.config/kdedefaults:/etc/xdg" \
+        kreadconfig6 --file "$3" --group "$4" --key "$5" 2>/dev/null || true
+}
+
 # Resolve the EFFECTIVE X cursor for a user through the real lookup chain and
 # record where it came from. Sets globals CURSOR_VAL / CURSOR_SRC (a command
 # substitution can't set globals, so this returns via globals, not stdout).
@@ -1566,7 +1573,7 @@ resolve_cursor() {
     local u="$1" h="$2"
     CURSOR_VAL=""
     CURSOR_SRC=""
-    CURSOR_VAL=$(sudo -H -u "${u}" kreadconfig6 --file kcminputrc --group Mouse --key cursorTheme 2>/dev/null || true)
+    CURSOR_VAL=$(plasma_value "${u}" "${h}" kcminputrc Mouse cursorTheme)
     [[ -n "${CURSOR_VAL}" ]] && { CURSOR_SRC="~/.config/kcminputrc"; return; }
     if [[ -r "${h}/.icons/default/index.theme" ]]; then
         CURSOR_VAL=$(awk -F= '/^Inherits=/{print $2; exit}' "${h}/.icons/default/index.theme" 2>/dev/null || true)
@@ -1589,6 +1596,10 @@ check_kiro_plasma() {
 
     local pkgs
     pkgs=$(pacman -Qq 2>/dev/null | grep '^kiro-plasma-' || true)
+    if [[ -z "${pkgs}" ]] && extra_removed kiro-plasma-system-settings; then
+        info "Kiro's Plasma settings were left out in the installer: this is KDE's own default Plasma"
+        return 0
+    fi
     if [[ -z "${pkgs}" ]]; then
         warn "Plasma installed but no kiro-plasma-* packages present"
         return 0
@@ -1642,13 +1653,15 @@ check_kiro_plasma() {
     fi
 
     local active_lnf
-    active_lnf=$(sudo -H -u "${user}" kreadconfig6 --file kdeglobals --group KDE --key LookAndFeelPackage 2>/dev/null || true)
+    active_lnf=$(plasma_value "${user}" "${home_dir}" kdeglobals KDE LookAndFeelPackage)
+    # Surfn Kiro carries its global themes in the icon package
+    pkg_missing surfn-kiro-icons-git || pkgs+=$'\n'"surfn-kiro-icons-git"
 
     local defaults lnf_id line file group key expected actual src found_active=0
     local hdr_re='^\[([^][]+)\]\[([^][]+)\]$'
     while IFS= read -r pkg; do
         [[ -n "${pkg}" ]] || continue
-        defaults=$(pacman -Ql "${pkg}" 2>/dev/null | awk '{print $2}' | grep -E '/look-and-feel/[^/]+/contents/defaults$' | head -1 || true)
+        defaults=$(pacman -Ql "${pkg}" 2>/dev/null | awk '{print $2}' | grep -F "/look-and-feel/${active_lnf}/contents/defaults" | head -1 || true)
         [[ -n "${defaults}" && -f "${defaults}" ]] || continue
         lnf_id="${defaults#*/look-and-feel/}"; lnf_id="${lnf_id%%/*}"
         [[ "${lnf_id}" == "${active_lnf}" ]] || continue
@@ -1663,7 +1676,7 @@ check_kiro_plasma() {
                 resolve_cursor "${user}" "${home_dir}"
                 actual="${CURSOR_VAL}"; src="${CURSOR_SRC}"
             else
-                actual=$(sudo -H -u "${user}" kreadconfig6 --file "${file}" --group "${group}" --key "${key}" 2>/dev/null || true)
+                actual=$(plasma_value "${user}" "${home_dir}" "${file}" "${group}" "${key}")
                 src="${file}"
             fi
             if [[ -z "${actual}" ]]; then
