@@ -12,7 +12,10 @@
   `hyprctl configerrors` (exits 0 with errors too, so the text is read); Niri: `niri validate`; Wayfire has no check of its own, so every name in
   `plugins =` must have its library. Installed but not running gives one INFO line; without a Wayland compositor the section is not shown.
 - Tested on KiroTux Hyprland DMS v26.12.24 in a VM: 152/0/0, and a broken config, a stopped DMS and an extra hypridle are each reported.
-  Niri and Wayfire: not tested yet.
+  Also Niri DMS (150/0/0), Hyprland Noctalia (152/0/0) and Wayfire (157/0/0; a made-up plugin name is reported). Niri Noctalia, Impasto and
+  Caelestia: not tested yet.
+- Wayfire: `core`, `input`, `input-device`, `output` and `workarounds` are option groups inside Wayfire without a library, so the check skips them
+  (our `wayfire.ini` lists `workarounds`, which first gave a false FAIL).
 
 ### Files Modified
 - `usr/local/bin/kiro-audit`, `po/` (heading in 15 languages)

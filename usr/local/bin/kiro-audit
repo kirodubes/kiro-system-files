@@ -750,6 +750,8 @@ check_wayland_config() {
                 return 0
             fi
             for plugin in $(sed -e ':a' -e '/\\$/{N;s/\\\n/ /;ba' -e '}' "${conf}" | sed -n 's/^[[:space:]]*plugins[[:space:]]*=//p' | tail -n1); do
+                # Option groups inside Wayfire itself: they have no library.
+                case "${plugin}" in core|input|input-device|output|workarounds) continue ;; esac
                 [[ -e "/usr/lib/wayfire/lib${plugin}.so" || "${plugin}" == /* ]] || missing+=("${plugin}")
             done
             if (( ${#missing[@]} == 0 )); then
