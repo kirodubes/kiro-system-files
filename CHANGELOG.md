@@ -1,5 +1,22 @@
 # CHANGELOG
 
+## 2026.12.25
+
+### What Changed
+- **Laptops with a second graphics chip without screen outputs get their desktop back.** X.Org 26.1.0 (Arch, 18 December) crashes on them at the start:
+  a black screen, "Failed to read display number from pipe". Many Intel + AMD and Intel + NVIDIA (open driver) laptops have such a chip. A small check
+  at every start now switches the extra X screen off on those computers only. The chip still works for games (`DRI_PRIME=1`).
+
+### Technical Details
+- `kiro-xorg-headless-gpu.service` runs before the login screen and writes `/etc/X11/xorg.conf.d/05-kiro-headless-gpu.conf` (`AutoAddGPU` off) when one chip
+  has outputs and another has none. Not with NVIDIA's own driver: its PRIME offload needs the extra screen. It removes its file when it is not needed.
+- Cause: https://gitlab.freedesktop.org/xorg/xserver/-/issues/1967 (reads the first output of a chip that has none). Remove the service once Arch ships
+  the repair (merge request 2494).
+- Tested on the Yoga (Intel HD 620 + Radeon R5 M330): without it X crashes, with it the desktop starts. Seven other combinations with a made-up `/sys`.
+
+### Files Modified
+- `usr/local/bin/kiro-xorg-headless-gpu`, `etc/systemd/system/kiro-xorg-headless-gpu.service`, `etc/systemd/system/multi-user.target.wants/`, `CLAUDE.md`
+
 ## 2026.12.24
 
 ### What Changed

@@ -1,0 +1,30 @@
+#!/bin/bash
+set -euo pipefail
+# Keep X.Org from crashing on a second graphics chip without screen outputs (many Intel + AMD and Intel + NVIDIA laptops).
+# xorg-server 26.1.0 reads the first output of every chip and crashes when there is none:
+# https://gitlab.freedesktop.org/xorg/xserver/-/issues/1967. Without the extra X screen the chip still works for games (DRI_PRIME=1).
+# Runs at every boot before the login screen; removes its own file when it is not needed. Remove this once Arch ships the repair.
+# KIRO_SYS and KIRO_CONF are for tests.
+SYS="${KIRO_SYS:-/sys/class/drm}"
+CONF="${KIRO_CONF:-/etc/X11/xorg.conf.d/05-kiro-headless-gpu.conf}"
+
+with_outputs=0 without=0 nvidia=0
+[[ -n "${KIRO_SYS:-}" ]] || udevadm settle --timeout=5 || true
+for card in "${SYS}"/card*; do
+    [[ "${card##*/}" =~ ^card[0-9]+$ ]] || continue
+    driver="$(basename "$(readlink -f "${card}/device/driver")")"
+    # NVIDIA's own X driver needs the extra screen, and does not have this fault.
+    [[ "${driver}" == nvidia* ]] && nvidia=1
+    if compgen -G "${SYS}/${card##*/}-*" >/dev/null; then with_outputs=1; else without=1; fi
+done
+
+if (( with_outputs && without && ! nvidia )); then
+    mkdir -p "${CONF%/*}"
+    printf '%s\n' "# Written by kiro-xorg-headless-gpu at boot: this computer has a graphics chip without screen outputs," \
+        "# and xorg-server 26.1.0 crashes on it. Removed by itself when it is no longer needed." \
+        'Section "ServerFlags"' '    Option "AutoAddGPU" "false"' 'EndSection' > "${CONF}"
+    echo "a graphics chip without outputs: AutoAddGPU off"
+else
+    rm -f "${CONF}"
+    echo "not needed"
+fi

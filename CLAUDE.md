@@ -35,6 +35,9 @@ never fire. It copies each named `/etc/skel` path into `$HOME` only when nothing
 alone). No TWM package depends on kiro-system-files, so callers must keep the guard. Listed in Kiro-HQ
 `TEMPLATE_EXCLUSIONS.md`.
 
+**Documented exception — `usr/local/bin/kiro-xorg-headless-gpu`** (2026-12-25). Plain bash, no library: a boot service runs it before the login
+screen. Temporary: remove it, its service and the link in `multi-user.target.wants` once Arch's xorg-server has the repair of upstream issue 1967.
+
 **Documented exception — `usr/local/bin/kiro-strip-install-secrets`** (2026-12-14). Python, silent, always exits 0,
 no library: run by `etc/pacman.d/hooks/kiro-strip-install-secrets.hook` after every kiro-system-files(-nemesis)
 install/upgrade, where nothing may fail an update. It blanks password/passphrase values in

@@ -1,0 +1,13 @@
+[Unit]
+Description=Keep X.Org from crashing on a graphics chip without screen outputs
+Documentation=https://gitlab.freedesktop.org/xorg/xserver/-/issues/1967
+ConditionPathExists=/usr/bin/Xorg
+After=systemd-udev-trigger.service local-fs.target
+Before=display-manager.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/kiro-xorg-headless-gpu
+
+[Install]
+WantedBy=multi-user.target
