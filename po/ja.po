@@ -1,3 +1,4 @@
+#
 msgid ""
 msgstr ""
 "Project-Id-Version: kiro-system-files\n"
@@ -127,7 +128,7 @@ msgstr "$name には root 権限が必要です — パスワードを要求し�
 msgid "$name needs root — re-running with sudo..."
 msgstr "$name には root 権限が必要です — sudo で再実行します..."
 
-#: usr/local/bin/kiro-audit:350 usr/local/bin/kiro-audit:1690
+#: usr/local/bin/kiro-audit:350 usr/local/bin/kiro-audit:1705
 #: usr/local/bin/kiro-diag:227
 msgid "Kernel"
 msgstr "カーネル"
@@ -164,129 +165,129 @@ msgstr "デスクトップ環境"
 msgid "SDDM"
 msgstr "SDDM"
 
-#: usr/local/bin/kiro-audit:773
+#: usr/local/bin/kiro-audit:775
 msgid "Wayland desktop"
 msgstr "Wayland デスクトップ"
 
-#: usr/local/bin/kiro-audit:837
+#: usr/local/bin/kiro-audit:839
 msgid "User groups"
 msgstr "ユーザーグループ"
 
-#: usr/local/bin/kiro-audit:846
+#: usr/local/bin/kiro-audit:848
 #, sh-format
 msgid "Checking groups for user: $user"
 msgstr "ユーザーのグループを確認しています: $user"
 
-#: usr/local/bin/kiro-audit:856
+#: usr/local/bin/kiro-audit:858
 msgid "Systemd services"
 msgstr "Systemd サービス"
 
-#: usr/local/bin/kiro-audit:920
+#: usr/local/bin/kiro-audit:922
 msgid "Key file permissions"
 msgstr "重要ファイルのパーミッション"
 
-#: usr/local/bin/kiro-audit:953
+#: usr/local/bin/kiro-audit:955
 msgid "ISO version"
 msgstr "ISO バージョン"
 
-#: usr/local/bin/kiro-audit:964
+#: usr/local/bin/kiro-audit:966
 msgid "NVIDIA"
 msgstr "NVIDIA"
 
-#: usr/local/bin/kiro-audit:987
+#: usr/local/bin/kiro-audit:989
 msgid "chwd driver install"
 msgstr "chwd ドライバーのインストール"
 
-#: usr/local/bin/kiro-audit:1007
+#: usr/local/bin/kiro-audit:1009
 msgid "Package integrity (pacman -Qk)"
 msgstr "パッケージの整合性 (pacman -Qk)"
 
-#: usr/local/bin/kiro-audit:1031
+#: usr/local/bin/kiro-audit:1033
 msgid "Sysctl security baseline"
 msgstr "Sysctl セキュリティベースライン"
 
-#: usr/local/bin/kiro-audit:1065 usr/local/bin/kiro-verify:202
+#: usr/local/bin/kiro-audit:1067 usr/local/bin/kiro-verify:202
 msgid "ZRAM"
 msgstr "ZRAM"
 
-#: usr/local/bin/kiro-audit:1087
+#: usr/local/bin/kiro-audit:1089
 msgid "Udev rules"
 msgstr "Udev ルール"
 
-#: usr/local/bin/kiro-audit:1122
+#: usr/local/bin/kiro-audit:1124
 msgid "Systemd drop-ins"
 msgstr "Systemd ドロップイン"
 
-#: usr/local/bin/kiro-audit:1138
+#: usr/local/bin/kiro-audit:1140
 msgid "Modprobe & THP tuning"
 msgstr "Modprobe と THP のチューニング"
 
-#: usr/local/bin/kiro-audit:1152
+#: usr/local/bin/kiro-audit:1154
 msgid "Hardening & tuning (2026-05-28)"
 msgstr "堅牢化とチューニング (2026-05-28)"
 
-#: usr/local/bin/kiro-audit:1251
+#: usr/local/bin/kiro-audit:1253
 msgid "systemd-resolved configuration"
 msgstr "systemd-resolved の設定"
 
-#: usr/local/bin/kiro-audit:1279
+#: usr/local/bin/kiro-audit:1281
 msgid "tuned-ppd power profile"
 msgstr "tuned-ppd 電源プロファイル"
 
-#: usr/local/bin/kiro-audit:1319
+#: usr/local/bin/kiro-audit:1321
 msgid "Tumbler / thumbnailing"
 msgstr "Tumbler / サムネイル生成"
 
-#: usr/local/bin/kiro-audit:1333
+#: usr/local/bin/kiro-audit:1335
 msgid "Failed systemd units"
 msgstr "失敗した systemd ユニット"
 
-#: usr/local/bin/kiro-audit:1351
+#: usr/local/bin/kiro-audit:1353
 msgid "Boot time and updates (info)"
 msgstr "起動時間とアップデート (情報)"
 
-#: usr/local/bin/kiro-audit:1367 usr/local/bin/kiro-diag:252
+#: usr/local/bin/kiro-audit:1369 usr/local/bin/kiro-diag:252
 msgid "Bootloader"
 msgstr "ブートローダー"
 
-#: usr/local/bin/kiro-audit:1403
+#: usr/local/bin/kiro-audit:1405
 msgid "Btrfs snapshots"
 msgstr "Btrfs スナップショット"
 
-#: usr/local/bin/kiro-audit:1483
+#: usr/local/bin/kiro-audit:1485
 msgid "Disk format & encryption"
 msgstr "ディスクのフォーマットと暗号化"
 
-#: usr/local/bin/kiro-audit:1586
+#: usr/local/bin/kiro-audit:1595
 msgid "Kiro Plasma theme/config"
 msgstr "Kiro Plasma のテーマ/設定"
 
-#: usr/local/bin/kiro-audit:1686
+#: usr/local/bin/kiro-audit:1701
 msgid "Kiro ISO — Installed System Audit"
 msgstr "Kiro ISO — インストール済みシステム監査"
 
-#: usr/local/bin/kiro-audit:1690
+#: usr/local/bin/kiro-audit:1705
 msgid "Date"
 msgstr "日付"
 
-#: usr/local/bin/kiro-audit:1690
+#: usr/local/bin/kiro-audit:1705
 msgid "Host"
 msgstr "ホスト"
 
-#: usr/local/bin/kiro-audit:1690
+#: usr/local/bin/kiro-audit:1705
 msgid "Virt"
 msgstr "仮想化"
 
-#: usr/local/bin/kiro-audit:1705
+#: usr/local/bin/kiro-audit:1720
 #, sh-format
 msgid "$vm_type (virtual machine)"
 msgstr "$vm_type (仮想マシン)"
 
-#: usr/local/bin/kiro-audit:1743
+#: usr/local/bin/kiro-audit:1758
 msgid "Audit Summary"
 msgstr "監査サマリー"
 
-#: usr/local/bin/kiro-audit:1754
+#: usr/local/bin/kiro-audit:1769
 #, sh-format
 msgid ""
 "Audit found $FAIL failure(s); $FIXED fix(es) applied — re-run to confirm"
@@ -294,22 +295,22 @@ msgstr ""
 "監査で失敗が見つかりました: $FAIL 件、適用した修正: $FIXED 件 — 確認のため再"
 "実行してください"
 
-#: usr/local/bin/kiro-audit:1756
+#: usr/local/bin/kiro-audit:1771
 #, sh-format
 msgid "Audit completed with $FAIL failure(s)"
 msgstr "監査が完了しました (失敗: $FAIL 件)"
 
-#: usr/local/bin/kiro-audit:1760
+#: usr/local/bin/kiro-audit:1775
 #, sh-format
 msgid "Audit completed with $WARN warning(s)"
 msgstr "監査が完了しました (警告: $WARN 件)"
 
-#: usr/local/bin/kiro-audit:1764
+#: usr/local/bin/kiro-audit:1779
 #, sh-format
 msgid "$name — all checks passed"
 msgstr "$name — すべてのチェックに合格しました"
 
-#: usr/local/bin/kiro-audit:1770
+#: usr/local/bin/kiro-audit:1785
 #, sh-format
 msgid ""
 "You are running on a virtual machine ($vm_type).\n"
@@ -364,18 +365,19 @@ msgid "Continue building $pkgbase anyway? [y/N]"
 msgstr "それでも $pkgbase のビルドを続けますか? [y/N]"
 
 #: usr/local/bin/kiro-aur-check:200 usr/local/bin/kiro-aur-check-notice:111
-#: usr/local/bin/kiro-calamares-log:177 usr/local/bin/kiro-diag:388
-#: usr/local/bin/kiro-enable-ssh:55 usr/local/bin/kiro-fix-gpg-conf:49
-#: usr/local/bin/kiro-fix-mirrors:49 usr/local/bin/kiro-fix-pacman-conf:51
-#: usr/local/bin/kiro-fix-pacman-keys:49 usr/local/bin/kiro-get-mirrors:49
-#: usr/local/bin/kiro-get-nemesis:51 usr/local/bin/kiro-iso-version:43
-#: usr/local/bin/kiro-keep-kirotux-repo:50 usr/local/bin/kiro-lint:431
-#: usr/local/bin/kiro-paru-aur-check:127 usr/local/bin/kiro-probe:58
-#: usr/local/bin/kiro-probe-report:137 usr/local/bin/kiro-report:347
-#: usr/local/bin/kiro-set-cores:49 usr/local/bin/kiro-set-cores-min1:50
-#: usr/local/bin/kiro-set-cores-min2:50 usr/local/bin/kiro-skell:142
-#: usr/local/bin/kiro-skell-all:143 usr/local/bin/kiro-which-vga:50
-#: usr/local/bin/kiro-xlibre-swap:309 usr/local/bin/kiro-yay-aur-check:129
+#: usr/local/bin/kiro-calamares-log:177 usr/local/bin/kiro-chroot:189
+#: usr/local/bin/kiro-diag:388 usr/local/bin/kiro-enable-ssh:55
+#: usr/local/bin/kiro-fix-gpg-conf:49 usr/local/bin/kiro-fix-mirrors:49
+#: usr/local/bin/kiro-fix-pacman-conf:51 usr/local/bin/kiro-fix-pacman-keys:49
+#: usr/local/bin/kiro-get-mirrors:49 usr/local/bin/kiro-get-nemesis:51
+#: usr/local/bin/kiro-iso-version:43 usr/local/bin/kiro-keep-kirotux-repo:50
+#: usr/local/bin/kiro-lint:431 usr/local/bin/kiro-paru-aur-check:127
+#: usr/local/bin/kiro-probe:58 usr/local/bin/kiro-probe-report:137
+#: usr/local/bin/kiro-report:347 usr/local/bin/kiro-set-cores:49
+#: usr/local/bin/kiro-set-cores-min1:50 usr/local/bin/kiro-set-cores-min2:50
+#: usr/local/bin/kiro-skell:142 usr/local/bin/kiro-skell-all:143
+#: usr/local/bin/kiro-which-vga:50 usr/local/bin/kiro-xlibre-swap:309
+#: usr/local/bin/kiro-yay-aur-check:129
 msgid "Unknown option:"
 msgstr "不明なオプション:"
 
@@ -452,6 +454,85 @@ msgstr "警告"
 #: usr/local/bin/kiro-calamares-log:303
 msgid "Errors / tracebacks"
 msgstr "エラー / トレースバック"
+
+#: usr/local/bin/kiro-chroot:49
+msgid ""
+"The system is still in use. Close other terminals that work in it, then "
+"restart the computer."
+msgstr ""
+"システムはまだ使用中です。システム上で作業している他の端末を閉じてから、コン"
+"ピューターを再起動してください。"
+
+#. Translators: keep [y/N] as it is, only y and n are accepted.
+#: usr/local/bin/kiro-chroot:118
+#, sh-format
+msgid "$device is encrypted. Unlock it? [y/N]"
+msgstr "$device は暗号化されています。ロックを解除しますか？ [y/N]"
+
+#: usr/local/bin/kiro-chroot:126
+msgid "The disk could not be unlocked."
+msgstr "ディスクのロックを解除できませんでした。"
+
+#: usr/local/bin/kiro-chroot:135
+msgid "No installed Arch-based system found."
+msgstr "インストール済みの Arch ベースのシステムが見つかりませんでした。"
+
+#: usr/local/bin/kiro-chroot:144
+#, sh-format
+msgid "Which system? [1-$count]"
+msgstr "どのシステムを選びますか？ [1-$count]"
+
+#: usr/local/bin/kiro-chroot:145
+msgid "That is not one of the numbers."
+msgstr "その番号は選択肢にありません。"
+
+#: usr/local/bin/kiro-chroot:154
+msgid "The system could not be mounted."
+msgstr "システムをマウントできませんでした。"
+
+#: usr/local/bin/kiro-chroot:156
+msgid "Not everything in /etc/fstab could be mounted. See the messages above."
+msgstr ""
+"/etc/fstab に記載された項目の一部をマウントできませんでした。上のメッセージを"
+"確認してください。"
+
+#: usr/local/bin/kiro-chroot:160
+msgid ""
+"The EFI partition of this system could not be mounted. Nothing was changed."
+msgstr ""
+"このシステムの EFI パーティションをマウントできませんでした。何も変更されてい"
+"ません。"
+
+#: usr/local/bin/kiro-chroot:165
+msgid "You are now inside your installed system. Type exit to leave it."
+msgstr ""
+"インストール済みのシステムに入りました。終了するには exit と入力してくださ"
+"い。"
+
+#: usr/local/bin/kiro-chroot:166
+msgid "Update it and put the kernels back:"
+msgstr "システムを更新し、カーネルを再インストールします:"
+
+#: usr/local/bin/kiro-chroot:169
+msgid "More repairs:"
+msgstr "その他の修復:"
+
+#: usr/local/bin/kiro-chroot:180
+msgid ""
+"Step into an installed system that no longer starts, from the live USB stick"
+msgstr "ライブ USB から、起動できなくなったインストール済みシステムに入ります"
+
+#: usr/local/bin/kiro-chroot:196
+msgid "Not a disk partition:"
+msgstr "ディスクのパーティションではありません:"
+
+#: usr/local/bin/kiro-chroot:197
+msgid "Another kiro-chroot is still open. Leave that one first."
+msgstr "別の kiro-chroot がまだ開いています。先にそちらを終了してください。"
+
+#: usr/local/bin/kiro-chroot:204
+msgid "Looking for installed systems"
+msgstr "インストール済みのシステムを検索しています"
 
 #: usr/local/bin/kiro-diag:46
 msgid "System"
@@ -1754,13 +1835,3 @@ msgstr "システムレポートを作成しています: $report_file"
 #, sh-format
 msgid "System report created: $report_file"
 msgstr "システムレポートを作成しました: $report_file"
-
-#, sh-format
-#~ msgid ""
-#~ "Could not convert $count appstream icons to PNG; pamac shows them blank."
-#~ msgstr ""
-#~ "$count 個の appstream アイコンを PNG に変換できませんでした。pamac では空"
-#~ "白で表示されます。"
-
-#~ msgid "kiro-set-cores"
-#~ msgstr "kiro-set-cores"

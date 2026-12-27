@@ -1,5 +1,24 @@
 # CHANGELOG
 
+## 2026.12.27
+
+### What Changed
+- **New: `kiro-chroot` gets your own system back when it no longer starts.** Start from the Kiro USB stick and type `kiro-chroot`: it finds the
+  installed system, asks for the passphrase of an encrypted disk, mounts everything and steps inside, ready for the repair. Type `exit` and it
+  unmounts and locks it all again. The same steps by hand are in the Kiro Wiki, https://kiroproject.be/wiki/arch-chroot.html
+
+### Technical Details
+- Looks read-only (ext4 `noload`, xfs `norecovery`), btrfs subvolume `@` first; skips partitions in use. LUKS opens as `luks-<UUID>`, the name in the
+  installed crypttab and fstab, so `mount -a` inside the chroot finds the rest. Stops when fstab has `/boot/efi` and it did not mount: kernels copied
+  by `kernel-install` would go nowhere.
+- A repair tool only: no password reset and no way around encryption.
+- Tested in VMs on fresh v27.01.01 installs with deleted kernels and damaged initramfs, repaired and started again: BIOS + ext4 + GRUB, UEFI + btrfs +
+  systemd-boot, the same encrypted, and encrypted + btrfs + GRUB on UEFI.
+- Messages translated into the 13 languages the other scripts have.
+
+### Files Modified
+- `usr/local/bin/kiro-chroot`, `usr/share/man/man8/kiro-chroot.8`, `README.md`, `po/`, `usr/share/locale/`
+
 ## 2026.12.25
 
 ### What Changed

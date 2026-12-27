@@ -1,0 +1,212 @@
+#!/bin/bash
+set -Euo pipefail
+##################################################################################################################
+# Author    : Erik Dubois
+# Website   : https://kiroproject.be
+##################################################################################################################
+#
+#   DO NOT JUST RUN THIS. EXAMINE AND JUDGE. RUN AT YOUR OWN RISK.
+#
+#   Purpose:
+#   Get your own system back when it no longer starts, from the live USB stick: finds the installed
+#   systems, unlocks an encrypted one with your passphrase, mounts it with everything in its fstab,
+#   runs arch-chroot, and unmounts and locks it all again afterwards.
+#
+#   Why: by hand this takes the right partition, the btrfs subvolume, the LUKS name from crypttab and
+#   the EFI partition. One of them wrong, and a repaired kernel lands in the wrong place.
+#   Same steps by hand: https://kiroproject.be/wiki/arch-chroot.html
+#
+#   A repair tool, nothing else (Erik, 2026-12-27): no password reset, no way around encryption.
+#
+##################################################################################################################
+
+# shellcheck source=/usr/local/lib/kiro-common.sh
+if [[ -f /usr/local/lib/kiro-common.sh ]]; then
+    source /usr/local/lib/kiro-common.sh
+else
+    echo "ERROR: kiro-common.sh not found" >&2
+    exit 1
+fi
+
+TARGET=/run/kiro-chroot
+PROBE=/run/kiro-chroot-probe
+UNLOCKED=()     # LUKS names opened by this run, locked again at the end
+SYSTEMS=()      # "device|subvolume|name" of every installed system found
+
+die() {
+    echo "${RED}$1${RESET}" >&2
+    exit 1
+}
+
+cleanup() {
+    local name
+    trap - ERR
+    cd /
+    mountpoint -q "${PROBE}" && umount "${PROBE}"
+    if mountpoint -q "${TARGET}"; then
+        sync
+        if ! umount -R "${TARGET}"; then
+            log_warn "$(_t "The system is still in use. Close other terminals that work in it, then restart the computer.")"
+            return
+        fi
+    fi
+    for name in "${UNLOCKED[@]}"; do
+        cryptsetup close "${name}"
+    done
+    rmdir "${TARGET}" "${PROBE}" 2>/dev/null || true
+}
+
+# ── Finding the installed systems ────────────────────────────────────────────
+
+# Mount read-only without touching the journal: this only looks.
+probe_mount() {
+    local device="$1" fstype="$2" subvol="$3" options=ro
+    case "${fstype}" in
+        ext4) options=ro,noload ;;
+        xfs) options=ro,norecovery ;;
+        btrfs) [[ -n "${subvol}" ]] && options="ro,subvol=${subvol}" ;;
+    esac
+    mount -t "${fstype}" -o "${options}" "${device}" "${PROBE}" 2>/dev/null
+}
+
+system_name() {
+    local name="" release=""
+    name="$(sed -n 's/^PRETTY_NAME=//p' "${PROBE}/etc/os-release" 2>/dev/null | tr -d '"')" || name=""
+    release="$(sed -n 's/^ISO_RELEASE=//p' "${PROBE}/etc/dev-rel" 2>/dev/null)" || release=""
+    [[ -n "${release}" ]] && name="${name} (Kiro ${release})"
+    echo "${name:-Linux}"
+}
+
+look_in() {
+    local device="$1" fstype="$2" subvol subvols=("")
+    [[ "${fstype}" == btrfs ]] && subvols=("@" "")
+    for subvol in "${subvols[@]}"; do
+        probe_mount "${device}" "${fstype}" "${subvol}" || continue
+        if [[ -f "${PROBE}/etc/fstab" && -x "${PROBE}/usr/bin/pacman" ]]; then
+            SYSTEMS+=("${device}|${subvol}|$(system_name)")
+            umount "${PROBE}"
+            return 0
+        fi
+        umount "${PROBE}"
+    done
+    return 0
+}
+
+find_systems() {
+    local wanted="$1" device fstype mounted
+    SYSTEMS=()
+    while read -r device fstype mounted; do
+        [[ -n "${wanted}" && "${device}" != "${wanted}" ]] && continue
+        [[ -n "${mounted}" ]] && continue
+        case "${fstype}" in
+            ext4 | xfs | btrfs | f2fs) look_in "${device}" "${fstype}" ;;
+        esac
+    done < <(lsblk -rnpo NAME,FSTYPE,MOUNTPOINTS | sort -u)
+}
+
+unlock_disks() {
+    local wanted="$1" device name answer locked=()
+    # A LUKS partition without a child device is still locked.
+    while read -r device; do
+        [[ -n "${wanted}" && "${device}" != "${wanted}" ]] && continue
+        [[ "$(lsblk -rnpo NAME "${device}" | wc -l)" -eq 1 ]] && locked+=("${device}")
+    done < <(lsblk -rnpo NAME,FSTYPE | awk '$2 == "crypto_LUKS" {print $1}' | sort -u)
+
+    for device in "${locked[@]}"; do
+        if [[ -z "${wanted}" ]]; then
+            # Translators: keep [y/N] as it is, only y and n are accepted.
+            read -rp "$(_tf '$device is encrypted. Unlock it? [y/N]') " answer || answer=n
+            [[ "${answer}" =~ ^[yY]$ ]] || continue
+        fi
+        # The name the installed system itself uses, so its fstab finds the disk.
+        name="luks-$(cryptsetup luksUUID "${device}")"
+        if cryptsetup open "${device}" "${name}"; then
+            UNLOCKED+=("${name}")
+        else
+            die "$(_t "The disk could not be unlocked.")"
+        fi
+        [[ -n "${wanted}" ]] && ROOT_DEVICE="/dev/mapper/${name}"
+    done
+    return 0
+}
+
+choose_system() {
+    local count=${#SYSTEMS[@]} i device subvol name answer
+    ((count > 0)) || die "$(_t "No installed Arch-based system found.")"
+    echo
+    for i in "${!SYSTEMS[@]}"; do
+        IFS='|' read -r device subvol name <<<"${SYSTEMS[i]}"
+        echo "  ${BOLD}$((i + 1))${RESET}  ${name}  ${device}${subvol:+  btrfs ${subvol}}"
+    done
+    echo
+    CHOICE=0
+    ((count == 1)) && return 0
+    read -rp "$(_tf 'Which system? [1-$count]') " answer || answer=""
+    [[ "${answer}" =~ ^[0-9]+$ ]] && ((answer >= 1 && answer <= count)) || die "$(_t "That is not one of the numbers.")"
+    CHOICE=$((answer - 1))
+}
+
+# ── Working in the chosen system ─────────────────────────────────────────────
+
+mount_system() {
+    local device subvol name
+    IFS='|' read -r device subvol name <<<"${SYSTEMS[CHOICE]}"
+    mount ${subvol:+-o "subvol=${subvol}"} "${device}" "${TARGET}" || die "$(_t "The system could not be mounted.")"
+    if ! arch-chroot "${TARGET}" mount -a; then
+        log_warn "$(_t "Not everything in /etc/fstab could be mounted. See the messages above.")"
+    fi
+    # Kernels are copied to the EFI partition: without it a repair would go nowhere.
+    if grep -qE '^[^#]+[[:space:]]/boot/efi[[:space:]]' "${TARGET}/etc/fstab" && ! mountpoint -q "${TARGET}/boot/efi"; then
+        die "$(_t "The EFI partition of this system could not be mounted. Nothing was changed.")"
+    fi
+}
+
+step_inside() {
+    log_success "$(_t "You are now inside your installed system. Type exit to leave it.")"
+    log_info "$(_t "Update it and put the kernels back:")"
+    # shellcheck disable=SC2016  # shown to the user, not run here
+    echo '    pacman -Syu $(pacman -Qqo /usr/lib/modules/*/pkgbase)'
+    log_info "$(_t "More repairs:") https://kiroproject.be/wiki/arch-chroot.html"
+    echo
+    arch-chroot "${TARGET}" || true
+}
+
+main() {
+    ROOT_DEVICE=""
+
+    while (($# > 0)); do
+        case "$1" in
+            -h | --help)
+                show_help "$(basename "$0")" "$(_t "Step into an installed system that no longer starts, from the live USB stick")" \
+                    "[--help] [--version] [/dev/sdXn]" ""
+                exit 0
+                ;;
+            -v | --version)
+                show_version "$(basename "$0")"
+                exit 0
+                ;;
+            /dev/*) ROOT_DEVICE="$1" ;;
+            *) die "$(_t "Unknown option:") $1" ;;
+        esac
+        shift
+    done
+
+    ensure_root ${ROOT_DEVICE:+"${ROOT_DEVICE}"}
+    require_root_tools arch-chroot cryptsetup lsblk || exit 1
+    [[ -z "${ROOT_DEVICE}" || -b "${ROOT_DEVICE}" ]] || die "$(_t "Not a disk partition:") ${ROOT_DEVICE}"
+    mountpoint -q "${TARGET}" && die "$(_t "Another kiro-chroot is still open. Leave that one first.")"
+
+    # Failures are answered in place with a clear message; the library's 10 second pause would only get in the way.
+    trap - ERR
+    trap cleanup EXIT
+    mkdir -p "${TARGET}" "${PROBE}"
+
+    log_section "$(_t "Looking for installed systems")"
+    unlock_disks "${ROOT_DEVICE}"
+    find_systems "${ROOT_DEVICE}"
+    choose_system
+    mount_system
+    step_inside
+}
+
+main "$@"

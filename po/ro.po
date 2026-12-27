@@ -1,3 +1,4 @@
+#
 msgid ""
 msgstr ""
 "Project-Id-Version: kiro-system-files\n"
@@ -126,7 +127,7 @@ msgstr "$name necesită root — se solicită parola ta..."
 msgid "$name needs root — re-running with sudo..."
 msgstr "$name necesită root — se rulează din nou cu sudo..."
 
-#: usr/local/bin/kiro-audit:350 usr/local/bin/kiro-audit:1690
+#: usr/local/bin/kiro-audit:350 usr/local/bin/kiro-audit:1705
 #: usr/local/bin/kiro-diag:227
 msgid "Kernel"
 msgstr "Kernel"
@@ -163,129 +164,129 @@ msgstr "Medii desktop"
 msgid "SDDM"
 msgstr "SDDM"
 
-#: usr/local/bin/kiro-audit:773
+#: usr/local/bin/kiro-audit:775
 msgid "Wayland desktop"
 msgstr "Desktop Wayland"
 
-#: usr/local/bin/kiro-audit:837
+#: usr/local/bin/kiro-audit:839
 msgid "User groups"
 msgstr "Grupuri de utilizatori"
 
-#: usr/local/bin/kiro-audit:846
+#: usr/local/bin/kiro-audit:848
 #, sh-format
 msgid "Checking groups for user: $user"
 msgstr "Se verifică grupurile utilizatorului: $user"
 
-#: usr/local/bin/kiro-audit:856
+#: usr/local/bin/kiro-audit:858
 msgid "Systemd services"
 msgstr "Servicii systemd"
 
-#: usr/local/bin/kiro-audit:920
+#: usr/local/bin/kiro-audit:922
 msgid "Key file permissions"
 msgstr "Permisiuni fișiere cheie"
 
-#: usr/local/bin/kiro-audit:953
+#: usr/local/bin/kiro-audit:955
 msgid "ISO version"
 msgstr "Versiune ISO"
 
-#: usr/local/bin/kiro-audit:964
+#: usr/local/bin/kiro-audit:966
 msgid "NVIDIA"
 msgstr "NVIDIA"
 
-#: usr/local/bin/kiro-audit:987
+#: usr/local/bin/kiro-audit:989
 msgid "chwd driver install"
 msgstr "Instalare driver chwd"
 
-#: usr/local/bin/kiro-audit:1007
+#: usr/local/bin/kiro-audit:1009
 msgid "Package integrity (pacman -Qk)"
 msgstr "Integritatea pachetelor (pacman -Qk)"
 
-#: usr/local/bin/kiro-audit:1031
+#: usr/local/bin/kiro-audit:1033
 msgid "Sysctl security baseline"
 msgstr "Linie de bază de securitate sysctl"
 
-#: usr/local/bin/kiro-audit:1065 usr/local/bin/kiro-verify:202
+#: usr/local/bin/kiro-audit:1067 usr/local/bin/kiro-verify:202
 msgid "ZRAM"
 msgstr "ZRAM"
 
-#: usr/local/bin/kiro-audit:1087
+#: usr/local/bin/kiro-audit:1089
 msgid "Udev rules"
 msgstr "Reguli udev"
 
-#: usr/local/bin/kiro-audit:1122
+#: usr/local/bin/kiro-audit:1124
 msgid "Systemd drop-ins"
 msgstr "Drop-in-uri systemd"
 
-#: usr/local/bin/kiro-audit:1138
+#: usr/local/bin/kiro-audit:1140
 msgid "Modprobe & THP tuning"
 msgstr "Modprobe și optimizare THP"
 
-#: usr/local/bin/kiro-audit:1152
+#: usr/local/bin/kiro-audit:1154
 msgid "Hardening & tuning (2026-05-28)"
 msgstr "Securizare și optimizare (2026-05-28)"
 
-#: usr/local/bin/kiro-audit:1251
+#: usr/local/bin/kiro-audit:1253
 msgid "systemd-resolved configuration"
 msgstr "Configurația systemd-resolved"
 
-#: usr/local/bin/kiro-audit:1279
+#: usr/local/bin/kiro-audit:1281
 msgid "tuned-ppd power profile"
 msgstr "Profil de energie tuned-ppd"
 
-#: usr/local/bin/kiro-audit:1319
+#: usr/local/bin/kiro-audit:1321
 msgid "Tumbler / thumbnailing"
 msgstr "Tumbler / miniaturi"
 
-#: usr/local/bin/kiro-audit:1333
+#: usr/local/bin/kiro-audit:1335
 msgid "Failed systemd units"
 msgstr "Unități systemd eșuate"
 
-#: usr/local/bin/kiro-audit:1351
+#: usr/local/bin/kiro-audit:1353
 msgid "Boot time and updates (info)"
 msgstr "Timp de pornire și actualizări (info)"
 
-#: usr/local/bin/kiro-audit:1367 usr/local/bin/kiro-diag:252
+#: usr/local/bin/kiro-audit:1369 usr/local/bin/kiro-diag:252
 msgid "Bootloader"
 msgstr "Bootloader"
 
-#: usr/local/bin/kiro-audit:1403
+#: usr/local/bin/kiro-audit:1405
 msgid "Btrfs snapshots"
 msgstr "Instantanee Btrfs"
 
-#: usr/local/bin/kiro-audit:1483
+#: usr/local/bin/kiro-audit:1485
 msgid "Disk format & encryption"
 msgstr "Formatare și criptare disc"
 
-#: usr/local/bin/kiro-audit:1586
+#: usr/local/bin/kiro-audit:1595
 msgid "Kiro Plasma theme/config"
 msgstr "Tema/configurația Kiro Plasma"
 
-#: usr/local/bin/kiro-audit:1686
+#: usr/local/bin/kiro-audit:1701
 msgid "Kiro ISO — Installed System Audit"
 msgstr "Kiro ISO — Audit al sistemului instalat"
 
-#: usr/local/bin/kiro-audit:1690
+#: usr/local/bin/kiro-audit:1705
 msgid "Date"
 msgstr "Data"
 
-#: usr/local/bin/kiro-audit:1690
+#: usr/local/bin/kiro-audit:1705
 msgid "Host"
 msgstr "Gazdă"
 
-#: usr/local/bin/kiro-audit:1690
+#: usr/local/bin/kiro-audit:1705
 msgid "Virt"
 msgstr "Virtualizare"
 
-#: usr/local/bin/kiro-audit:1705
+#: usr/local/bin/kiro-audit:1720
 #, sh-format
 msgid "$vm_type (virtual machine)"
 msgstr "$vm_type (mașină virtuală)"
 
-#: usr/local/bin/kiro-audit:1743
+#: usr/local/bin/kiro-audit:1758
 msgid "Audit Summary"
 msgstr "Rezumatul auditului"
 
-#: usr/local/bin/kiro-audit:1754
+#: usr/local/bin/kiro-audit:1769
 #, sh-format
 msgid ""
 "Audit found $FAIL failure(s); $FIXED fix(es) applied — re-run to confirm"
@@ -293,22 +294,22 @@ msgstr ""
 "Auditul a găsit erori: $FAIL; corecturi aplicate: $FIXED — rulează din nou "
 "pentru confirmare"
 
-#: usr/local/bin/kiro-audit:1756
+#: usr/local/bin/kiro-audit:1771
 #, sh-format
 msgid "Audit completed with $FAIL failure(s)"
 msgstr "Audit încheiat, erori: $FAIL"
 
-#: usr/local/bin/kiro-audit:1760
+#: usr/local/bin/kiro-audit:1775
 #, sh-format
 msgid "Audit completed with $WARN warning(s)"
 msgstr "Audit încheiat, avertismente: $WARN"
 
-#: usr/local/bin/kiro-audit:1764
+#: usr/local/bin/kiro-audit:1779
 #, sh-format
 msgid "$name — all checks passed"
 msgstr "$name — toate verificările au trecut"
 
-#: usr/local/bin/kiro-audit:1770
+#: usr/local/bin/kiro-audit:1785
 #, sh-format
 msgid ""
 "You are running on a virtual machine ($vm_type).\n"
@@ -363,18 +364,19 @@ msgid "Continue building $pkgbase anyway? [y/N]"
 msgstr "Continui totuși compilarea $pkgbase? [y/N]"
 
 #: usr/local/bin/kiro-aur-check:200 usr/local/bin/kiro-aur-check-notice:111
-#: usr/local/bin/kiro-calamares-log:177 usr/local/bin/kiro-diag:388
-#: usr/local/bin/kiro-enable-ssh:55 usr/local/bin/kiro-fix-gpg-conf:49
-#: usr/local/bin/kiro-fix-mirrors:49 usr/local/bin/kiro-fix-pacman-conf:51
-#: usr/local/bin/kiro-fix-pacman-keys:49 usr/local/bin/kiro-get-mirrors:49
-#: usr/local/bin/kiro-get-nemesis:51 usr/local/bin/kiro-iso-version:43
-#: usr/local/bin/kiro-keep-kirotux-repo:50 usr/local/bin/kiro-lint:431
-#: usr/local/bin/kiro-paru-aur-check:127 usr/local/bin/kiro-probe:58
-#: usr/local/bin/kiro-probe-report:137 usr/local/bin/kiro-report:347
-#: usr/local/bin/kiro-set-cores:49 usr/local/bin/kiro-set-cores-min1:50
-#: usr/local/bin/kiro-set-cores-min2:50 usr/local/bin/kiro-skell:142
-#: usr/local/bin/kiro-skell-all:143 usr/local/bin/kiro-which-vga:50
-#: usr/local/bin/kiro-xlibre-swap:309 usr/local/bin/kiro-yay-aur-check:129
+#: usr/local/bin/kiro-calamares-log:177 usr/local/bin/kiro-chroot:189
+#: usr/local/bin/kiro-diag:388 usr/local/bin/kiro-enable-ssh:55
+#: usr/local/bin/kiro-fix-gpg-conf:49 usr/local/bin/kiro-fix-mirrors:49
+#: usr/local/bin/kiro-fix-pacman-conf:51 usr/local/bin/kiro-fix-pacman-keys:49
+#: usr/local/bin/kiro-get-mirrors:49 usr/local/bin/kiro-get-nemesis:51
+#: usr/local/bin/kiro-iso-version:43 usr/local/bin/kiro-keep-kirotux-repo:50
+#: usr/local/bin/kiro-lint:431 usr/local/bin/kiro-paru-aur-check:127
+#: usr/local/bin/kiro-probe:58 usr/local/bin/kiro-probe-report:137
+#: usr/local/bin/kiro-report:347 usr/local/bin/kiro-set-cores:49
+#: usr/local/bin/kiro-set-cores-min1:50 usr/local/bin/kiro-set-cores-min2:50
+#: usr/local/bin/kiro-skell:142 usr/local/bin/kiro-skell-all:143
+#: usr/local/bin/kiro-which-vga:50 usr/local/bin/kiro-xlibre-swap:309
+#: usr/local/bin/kiro-yay-aur-check:129
 msgid "Unknown option:"
 msgstr "Opțiune necunoscută:"
 
@@ -451,6 +453,83 @@ msgstr "Avertismente"
 #: usr/local/bin/kiro-calamares-log:303
 msgid "Errors / tracebacks"
 msgstr "Erori / traceback-uri"
+
+#: usr/local/bin/kiro-chroot:49
+msgid ""
+"The system is still in use. Close other terminals that work in it, then "
+"restart the computer."
+msgstr ""
+"Sistemul este încă folosit. Închide celelalte terminale care folosesc "
+"sistemul, apoi repornește calculatorul."
+
+#. Translators: keep [y/N] as it is, only y and n are accepted.
+#: usr/local/bin/kiro-chroot:118
+#, sh-format
+msgid "$device is encrypted. Unlock it? [y/N]"
+msgstr "$device este criptat. Deblochezi? [y/N]"
+
+#: usr/local/bin/kiro-chroot:126
+msgid "The disk could not be unlocked."
+msgstr "Discul nu a putut fi deblocat."
+
+#: usr/local/bin/kiro-chroot:135
+msgid "No installed Arch-based system found."
+msgstr "Nu a fost găsit niciun sistem bazat pe Arch instalat."
+
+#: usr/local/bin/kiro-chroot:144
+#, sh-format
+msgid "Which system? [1-$count]"
+msgstr "Care sistem? [1-$count]"
+
+#: usr/local/bin/kiro-chroot:145
+msgid "That is not one of the numbers."
+msgstr "Nu ai introdus unul dintre numere."
+
+#: usr/local/bin/kiro-chroot:154
+msgid "The system could not be mounted."
+msgstr "Sistemul nu a putut fi montat."
+
+#: usr/local/bin/kiro-chroot:156
+msgid "Not everything in /etc/fstab could be mounted. See the messages above."
+msgstr ""
+"Nu s-au putut monta toate elementele din /etc/fstab. Vezi mesajele de mai "
+"sus."
+
+#: usr/local/bin/kiro-chroot:160
+msgid ""
+"The EFI partition of this system could not be mounted. Nothing was changed."
+msgstr ""
+"Partiția EFI a acestui sistem nu a putut fi montată. Nu s-a modificat nimic."
+
+#: usr/local/bin/kiro-chroot:165
+msgid "You are now inside your installed system. Type exit to leave it."
+msgstr "Ești acum în sistemul instalat. Tastează exit pentru a ieși."
+
+#: usr/local/bin/kiro-chroot:166
+msgid "Update it and put the kernels back:"
+msgstr "Actualizează-l și reinstalează nucleele:"
+
+#: usr/local/bin/kiro-chroot:169
+msgid "More repairs:"
+msgstr "Alte reparații:"
+
+#: usr/local/bin/kiro-chroot:180
+msgid ""
+"Step into an installed system that no longer starts, from the live USB stick"
+msgstr ""
+"Intră într-un sistem instalat care nu mai pornește, folosind stickul USB live"
+
+#: usr/local/bin/kiro-chroot:196
+msgid "Not a disk partition:"
+msgstr "Nu este o partiție de disc:"
+
+#: usr/local/bin/kiro-chroot:197
+msgid "Another kiro-chroot is still open. Leave that one first."
+msgstr "Un alt kiro-chroot este încă deschis. Ieși mai întâi din el."
+
+#: usr/local/bin/kiro-chroot:204
+msgid "Looking for installed systems"
+msgstr "Se caută sistemele instalate"
 
 #: usr/local/bin/kiro-diag:46
 msgid "System"
@@ -1747,13 +1826,3 @@ msgstr "Se creează raportul de sistem: $report_file"
 #, sh-format
 msgid "System report created: $report_file"
 msgstr "Raportul de sistem a fost creat: $report_file"
-
-#, sh-format
-#~ msgid ""
-#~ "Could not convert $count appstream icons to PNG; pamac shows them blank."
-#~ msgstr ""
-#~ "Nu s-au putut converti $count pictograme appstream în PNG; pamac le "
-#~ "afișează goale."
-
-#~ msgid "kiro-set-cores"
-#~ msgstr "kiro-set-cores"

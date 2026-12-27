@@ -1,0 +1,53 @@
+.TH KIRO-CHROOT 8 "2026-12-27" "Kiro" "Kiro System Tools"
+.SH NAME
+kiro-chroot \- repair an installed system that no longer starts, from the live USB stick
+.SH SYNOPSIS
+.B kiro-chroot
+[\fB\-h\fR|\fB\-\-help\fR]
+[\fB\-v\fR|\fB\-\-version\fR]
+[\fIPARTITION\fR]
+.SH DESCRIPTION
+.B kiro-chroot
+looks for installed Arch-based systems on the disks of the computer, offers to unlock encrypted partitions,
+and asks which system to use when there is more than one.
+It mounts that system on
+.IR /run/kiro-chroot ,
+with everything in its
+.I /etc/fstab
+such as the btrfs subvolumes and the EFI partition, and opens a shell in it with
+.BR arch-chroot (8).
+Type
+.B exit
+to leave: everything is unmounted and locked again.
+.PP
+Looking for systems is done read-only. Partitions that are in use are skipped.
+An encrypted partition opens only with its passphrase.
+The command asks for administrator rights by itself.
+.SH OPTIONS
+.TP
+.I PARTITION
+Look only at this partition, for example
+.IR /dev/sda2 .
+.TP
+.BR \-h ", " \-\-help
+Print a help message and exit.
+.TP
+.BR \-v ", " \-\-version
+Print version information and exit.
+.SH EXAMPLES
+Update the installed system and put its kernels back:
+.PP
+.RS 4
+.EX
+kiro-chroot
+pacman -Syu $(pacman -Qqo /usr/lib/modules/*/pkgbase)
+exit
+.EE
+.RE
+.SH SEE ALSO
+.BR arch-chroot (8),
+.BR cryptsetup (8),
+.BR pacman (8),
+https://kiroproject.be/wiki/arch-chroot.html
+.SH AUTHOR
+Erik Dubois <https://www.erikdubois.be>

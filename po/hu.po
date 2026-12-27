@@ -1,3 +1,4 @@
+#
 msgid ""
 msgstr ""
 "Project-Id-Version: kiro-system-files\n"
@@ -125,7 +126,7 @@ msgstr "$name rootjogosultságot igényel — a jelszavad kérése..."
 msgid "$name needs root — re-running with sudo..."
 msgstr "$name rootjogosultságot igényel — újrafuttatás sudo-val..."
 
-#: usr/local/bin/kiro-audit:350 usr/local/bin/kiro-audit:1690
+#: usr/local/bin/kiro-audit:350 usr/local/bin/kiro-audit:1705
 #: usr/local/bin/kiro-diag:227
 msgid "Kernel"
 msgstr "Kernel"
@@ -162,129 +163,129 @@ msgstr "Asztali környezetek"
 msgid "SDDM"
 msgstr "SDDM"
 
-#: usr/local/bin/kiro-audit:773
+#: usr/local/bin/kiro-audit:775
 msgid "Wayland desktop"
 msgstr "Wayland-asztal"
 
-#: usr/local/bin/kiro-audit:837
+#: usr/local/bin/kiro-audit:839
 msgid "User groups"
 msgstr "Felhasználói csoportok"
 
-#: usr/local/bin/kiro-audit:846
+#: usr/local/bin/kiro-audit:848
 #, sh-format
 msgid "Checking groups for user: $user"
 msgstr "Felhasználó csoportjainak ellenőrzése: $user"
 
-#: usr/local/bin/kiro-audit:856
+#: usr/local/bin/kiro-audit:858
 msgid "Systemd services"
 msgstr "Systemd szolgáltatások"
 
-#: usr/local/bin/kiro-audit:920
+#: usr/local/bin/kiro-audit:922
 msgid "Key file permissions"
 msgstr "Kulcsfájlok jogosultságai"
 
-#: usr/local/bin/kiro-audit:953
+#: usr/local/bin/kiro-audit:955
 msgid "ISO version"
 msgstr "ISO verzió"
 
-#: usr/local/bin/kiro-audit:964
+#: usr/local/bin/kiro-audit:966
 msgid "NVIDIA"
 msgstr "NVIDIA"
 
-#: usr/local/bin/kiro-audit:987
+#: usr/local/bin/kiro-audit:989
 msgid "chwd driver install"
 msgstr "chwd illesztőprogram-telepítés"
 
-#: usr/local/bin/kiro-audit:1007
+#: usr/local/bin/kiro-audit:1009
 msgid "Package integrity (pacman -Qk)"
 msgstr "Csomagintegritás (pacman -Qk)"
 
-#: usr/local/bin/kiro-audit:1031
+#: usr/local/bin/kiro-audit:1033
 msgid "Sysctl security baseline"
 msgstr "Sysctl biztonsági alapbeállítás"
 
-#: usr/local/bin/kiro-audit:1065 usr/local/bin/kiro-verify:202
+#: usr/local/bin/kiro-audit:1067 usr/local/bin/kiro-verify:202
 msgid "ZRAM"
 msgstr "ZRAM"
 
-#: usr/local/bin/kiro-audit:1087
+#: usr/local/bin/kiro-audit:1089
 msgid "Udev rules"
 msgstr "Udev szabályok"
 
-#: usr/local/bin/kiro-audit:1122
+#: usr/local/bin/kiro-audit:1124
 msgid "Systemd drop-ins"
 msgstr "Systemd drop-in fájlok"
 
-#: usr/local/bin/kiro-audit:1138
+#: usr/local/bin/kiro-audit:1140
 msgid "Modprobe & THP tuning"
 msgstr "Modprobe és THP hangolás"
 
-#: usr/local/bin/kiro-audit:1152
+#: usr/local/bin/kiro-audit:1154
 msgid "Hardening & tuning (2026-05-28)"
 msgstr "Keményítés és hangolás (2026-05-28)"
 
-#: usr/local/bin/kiro-audit:1251
+#: usr/local/bin/kiro-audit:1253
 msgid "systemd-resolved configuration"
 msgstr "systemd-resolved beállítások"
 
-#: usr/local/bin/kiro-audit:1279
+#: usr/local/bin/kiro-audit:1281
 msgid "tuned-ppd power profile"
 msgstr "tuned-ppd energiaprofil"
 
-#: usr/local/bin/kiro-audit:1319
+#: usr/local/bin/kiro-audit:1321
 msgid "Tumbler / thumbnailing"
 msgstr "Tumbler / bélyegképek"
 
-#: usr/local/bin/kiro-audit:1333
+#: usr/local/bin/kiro-audit:1335
 msgid "Failed systemd units"
 msgstr "Sikertelen systemd-egységek"
 
-#: usr/local/bin/kiro-audit:1351
+#: usr/local/bin/kiro-audit:1353
 msgid "Boot time and updates (info)"
 msgstr "Rendszerindítási idő és frissítések (infó)"
 
-#: usr/local/bin/kiro-audit:1367 usr/local/bin/kiro-diag:252
+#: usr/local/bin/kiro-audit:1369 usr/local/bin/kiro-diag:252
 msgid "Bootloader"
 msgstr "Rendszerbetöltő"
 
-#: usr/local/bin/kiro-audit:1403
+#: usr/local/bin/kiro-audit:1405
 msgid "Btrfs snapshots"
 msgstr "Btrfs pillanatképek"
 
-#: usr/local/bin/kiro-audit:1483
+#: usr/local/bin/kiro-audit:1485
 msgid "Disk format & encryption"
 msgstr "Lemezformátum és titkosítás"
 
-#: usr/local/bin/kiro-audit:1586
+#: usr/local/bin/kiro-audit:1595
 msgid "Kiro Plasma theme/config"
 msgstr "Kiro Plasma téma/beállítás"
 
-#: usr/local/bin/kiro-audit:1686
+#: usr/local/bin/kiro-audit:1701
 msgid "Kiro ISO — Installed System Audit"
 msgstr "Kiro ISO — Telepített rendszer auditja"
 
-#: usr/local/bin/kiro-audit:1690
+#: usr/local/bin/kiro-audit:1705
 msgid "Date"
 msgstr "Dátum"
 
-#: usr/local/bin/kiro-audit:1690
+#: usr/local/bin/kiro-audit:1705
 msgid "Host"
 msgstr "Gép"
 
-#: usr/local/bin/kiro-audit:1690
+#: usr/local/bin/kiro-audit:1705
 msgid "Virt"
 msgstr "Virtualizáció"
 
-#: usr/local/bin/kiro-audit:1705
+#: usr/local/bin/kiro-audit:1720
 #, sh-format
 msgid "$vm_type (virtual machine)"
 msgstr "$vm_type (virtuális gép)"
 
-#: usr/local/bin/kiro-audit:1743
+#: usr/local/bin/kiro-audit:1758
 msgid "Audit Summary"
 msgstr "Audit összegzés"
 
-#: usr/local/bin/kiro-audit:1754
+#: usr/local/bin/kiro-audit:1769
 #, sh-format
 msgid ""
 "Audit found $FAIL failure(s); $FIXED fix(es) applied — re-run to confirm"
@@ -292,22 +293,22 @@ msgstr ""
 "Az audit hibákat talált: $FAIL; alkalmazott javítások: $FIXED — futtasd újra "
 "a megerősítéshez"
 
-#: usr/local/bin/kiro-audit:1756
+#: usr/local/bin/kiro-audit:1771
 #, sh-format
 msgid "Audit completed with $FAIL failure(s)"
 msgstr "Audit befejezve, hibák: $FAIL"
 
-#: usr/local/bin/kiro-audit:1760
+#: usr/local/bin/kiro-audit:1775
 #, sh-format
 msgid "Audit completed with $WARN warning(s)"
 msgstr "Audit befejezve, figyelmeztetések: $WARN"
 
-#: usr/local/bin/kiro-audit:1764
+#: usr/local/bin/kiro-audit:1779
 #, sh-format
 msgid "$name — all checks passed"
 msgstr "$name — minden ellenőrzés sikeres"
 
-#: usr/local/bin/kiro-audit:1770
+#: usr/local/bin/kiro-audit:1785
 #, sh-format
 msgid ""
 "You are running on a virtual machine ($vm_type).\n"
@@ -360,18 +361,19 @@ msgid "Continue building $pkgbase anyway? [y/N]"
 msgstr "Mégis folytatod a(z) $pkgbase fordítását? [y/N]"
 
 #: usr/local/bin/kiro-aur-check:200 usr/local/bin/kiro-aur-check-notice:111
-#: usr/local/bin/kiro-calamares-log:177 usr/local/bin/kiro-diag:388
-#: usr/local/bin/kiro-enable-ssh:55 usr/local/bin/kiro-fix-gpg-conf:49
-#: usr/local/bin/kiro-fix-mirrors:49 usr/local/bin/kiro-fix-pacman-conf:51
-#: usr/local/bin/kiro-fix-pacman-keys:49 usr/local/bin/kiro-get-mirrors:49
-#: usr/local/bin/kiro-get-nemesis:51 usr/local/bin/kiro-iso-version:43
-#: usr/local/bin/kiro-keep-kirotux-repo:50 usr/local/bin/kiro-lint:431
-#: usr/local/bin/kiro-paru-aur-check:127 usr/local/bin/kiro-probe:58
-#: usr/local/bin/kiro-probe-report:137 usr/local/bin/kiro-report:347
-#: usr/local/bin/kiro-set-cores:49 usr/local/bin/kiro-set-cores-min1:50
-#: usr/local/bin/kiro-set-cores-min2:50 usr/local/bin/kiro-skell:142
-#: usr/local/bin/kiro-skell-all:143 usr/local/bin/kiro-which-vga:50
-#: usr/local/bin/kiro-xlibre-swap:309 usr/local/bin/kiro-yay-aur-check:129
+#: usr/local/bin/kiro-calamares-log:177 usr/local/bin/kiro-chroot:189
+#: usr/local/bin/kiro-diag:388 usr/local/bin/kiro-enable-ssh:55
+#: usr/local/bin/kiro-fix-gpg-conf:49 usr/local/bin/kiro-fix-mirrors:49
+#: usr/local/bin/kiro-fix-pacman-conf:51 usr/local/bin/kiro-fix-pacman-keys:49
+#: usr/local/bin/kiro-get-mirrors:49 usr/local/bin/kiro-get-nemesis:51
+#: usr/local/bin/kiro-iso-version:43 usr/local/bin/kiro-keep-kirotux-repo:50
+#: usr/local/bin/kiro-lint:431 usr/local/bin/kiro-paru-aur-check:127
+#: usr/local/bin/kiro-probe:58 usr/local/bin/kiro-probe-report:137
+#: usr/local/bin/kiro-report:347 usr/local/bin/kiro-set-cores:49
+#: usr/local/bin/kiro-set-cores-min1:50 usr/local/bin/kiro-set-cores-min2:50
+#: usr/local/bin/kiro-skell:142 usr/local/bin/kiro-skell-all:143
+#: usr/local/bin/kiro-which-vga:50 usr/local/bin/kiro-xlibre-swap:309
+#: usr/local/bin/kiro-yay-aur-check:129
 msgid "Unknown option:"
 msgstr "Ismeretlen kapcsoló:"
 
@@ -448,6 +450,82 @@ msgstr "Figyelmeztetések"
 #: usr/local/bin/kiro-calamares-log:303
 msgid "Errors / tracebacks"
 msgstr "Hibák / hibakövetések"
+
+#: usr/local/bin/kiro-chroot:49
+msgid ""
+"The system is still in use. Close other terminals that work in it, then "
+"restart the computer."
+msgstr ""
+"A rendszer még használatban van. Zárd be a benne futó többi terminált, majd "
+"indítsd újra a számítógépet."
+
+#. Translators: keep [y/N] as it is, only y and n are accepted.
+#: usr/local/bin/kiro-chroot:118
+#, sh-format
+msgid "$device is encrypted. Unlock it? [y/N]"
+msgstr "$device titkosítva van. Feloldod? [y/N]"
+
+#: usr/local/bin/kiro-chroot:126
+msgid "The disk could not be unlocked."
+msgstr "Nem sikerült feloldani a lemezt."
+
+#: usr/local/bin/kiro-chroot:135
+msgid "No installed Arch-based system found."
+msgstr "Nem található telepített Arch-alapú rendszer."
+
+#: usr/local/bin/kiro-chroot:144
+#, sh-format
+msgid "Which system? [1-$count]"
+msgstr "Melyik rendszert választod? [1-$count]"
+
+#: usr/local/bin/kiro-chroot:145
+msgid "That is not one of the numbers."
+msgstr "Ez nem szerepel a számok között."
+
+#: usr/local/bin/kiro-chroot:154
+msgid "The system could not be mounted."
+msgstr "Nem sikerült csatolni a rendszert."
+
+#: usr/local/bin/kiro-chroot:156
+msgid "Not everything in /etc/fstab could be mounted. See the messages above."
+msgstr ""
+"Nem sikerült mindent csatolni az /etc/fstab alapján. Nézd meg a fenti "
+"üzeneteket."
+
+#: usr/local/bin/kiro-chroot:160
+msgid ""
+"The EFI partition of this system could not be mounted. Nothing was changed."
+msgstr "Nem sikerült csatolni a rendszer EFI-partícióját. Semmi sem változott."
+
+#: usr/local/bin/kiro-chroot:165
+msgid "You are now inside your installed system. Type exit to leave it."
+msgstr "Most a telepített rendszeredben vagy. A kilépéshez írd be ezt: exit"
+
+#: usr/local/bin/kiro-chroot:166
+msgid "Update it and put the kernels back:"
+msgstr "Frissítsd a rendszert, és telepítsd újra a kerneleket:"
+
+#: usr/local/bin/kiro-chroot:169
+msgid "More repairs:"
+msgstr "További javítások:"
+
+#: usr/local/bin/kiro-chroot:180
+msgid ""
+"Step into an installed system that no longer starts, from the live USB stick"
+msgstr ""
+"Belépés egy már nem induló telepített rendszerbe az élő USB-meghajtóról"
+
+#: usr/local/bin/kiro-chroot:196
+msgid "Not a disk partition:"
+msgstr "Ez nem lemezpartíció:"
+
+#: usr/local/bin/kiro-chroot:197
+msgid "Another kiro-chroot is still open. Leave that one first."
+msgstr "Már nyitva van egy másik kiro-chroot. Előbb lépj ki abból."
+
+#: usr/local/bin/kiro-chroot:204
+msgid "Looking for installed systems"
+msgstr "Telepített rendszerek keresése"
 
 #: usr/local/bin/kiro-diag:46
 msgid "System"
@@ -1760,13 +1838,3 @@ msgstr "Rendszerjelentés létrehozása: $report_file"
 #, sh-format
 msgid "System report created: $report_file"
 msgstr "Rendszerjelentés létrehozva: $report_file"
-
-#, sh-format
-#~ msgid ""
-#~ "Could not convert $count appstream icons to PNG; pamac shows them blank."
-#~ msgstr ""
-#~ "$count appstream ikont nem sikerült PNG-re alakítani; a pamac üresen "
-#~ "jeleníti meg őket."
-
-#~ msgid "kiro-set-cores"
-#~ msgstr "kiro-set-cores"

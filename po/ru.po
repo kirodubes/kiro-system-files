@@ -1,3 +1,4 @@
+#
 msgid ""
 msgstr ""
 "Project-Id-Version: kiro-system-files\n"
@@ -126,7 +127,7 @@ msgstr "Для $name нужны права root — запрашивается �
 msgid "$name needs root — re-running with sudo..."
 msgstr "Для $name нужны права root — повторный запуск через sudo..."
 
-#: usr/local/bin/kiro-audit:350 usr/local/bin/kiro-audit:1690
+#: usr/local/bin/kiro-audit:350 usr/local/bin/kiro-audit:1705
 #: usr/local/bin/kiro-diag:227
 msgid "Kernel"
 msgstr "Ядро"
@@ -163,129 +164,129 @@ msgstr "Окружения рабочего стола"
 msgid "SDDM"
 msgstr "SDDM"
 
-#: usr/local/bin/kiro-audit:773
+#: usr/local/bin/kiro-audit:775
 msgid "Wayland desktop"
 msgstr "Рабочий стол Wayland"
 
-#: usr/local/bin/kiro-audit:837
+#: usr/local/bin/kiro-audit:839
 msgid "User groups"
 msgstr "Группы пользователей"
 
-#: usr/local/bin/kiro-audit:846
+#: usr/local/bin/kiro-audit:848
 #, sh-format
 msgid "Checking groups for user: $user"
 msgstr "Проверка групп пользователя: $user"
 
-#: usr/local/bin/kiro-audit:856
+#: usr/local/bin/kiro-audit:858
 msgid "Systemd services"
 msgstr "Службы systemd"
 
-#: usr/local/bin/kiro-audit:920
+#: usr/local/bin/kiro-audit:922
 msgid "Key file permissions"
 msgstr "Права ключевых файлов"
 
-#: usr/local/bin/kiro-audit:953
+#: usr/local/bin/kiro-audit:955
 msgid "ISO version"
 msgstr "Версия ISO"
 
-#: usr/local/bin/kiro-audit:964
+#: usr/local/bin/kiro-audit:966
 msgid "NVIDIA"
 msgstr "NVIDIA"
 
-#: usr/local/bin/kiro-audit:987
+#: usr/local/bin/kiro-audit:989
 msgid "chwd driver install"
 msgstr "Установка драйвера chwd"
 
-#: usr/local/bin/kiro-audit:1007
+#: usr/local/bin/kiro-audit:1009
 msgid "Package integrity (pacman -Qk)"
 msgstr "Целостность пакетов (pacman -Qk)"
 
-#: usr/local/bin/kiro-audit:1031
+#: usr/local/bin/kiro-audit:1033
 msgid "Sysctl security baseline"
 msgstr "Базовая безопасность sysctl"
 
-#: usr/local/bin/kiro-audit:1065 usr/local/bin/kiro-verify:202
+#: usr/local/bin/kiro-audit:1067 usr/local/bin/kiro-verify:202
 msgid "ZRAM"
 msgstr "ZRAM"
 
-#: usr/local/bin/kiro-audit:1087
+#: usr/local/bin/kiro-audit:1089
 msgid "Udev rules"
 msgstr "Правила udev"
 
-#: usr/local/bin/kiro-audit:1122
+#: usr/local/bin/kiro-audit:1124
 msgid "Systemd drop-ins"
 msgstr "Drop-in файлы systemd"
 
-#: usr/local/bin/kiro-audit:1138
+#: usr/local/bin/kiro-audit:1140
 msgid "Modprobe & THP tuning"
 msgstr "Modprobe и настройка THP"
 
-#: usr/local/bin/kiro-audit:1152
+#: usr/local/bin/kiro-audit:1154
 msgid "Hardening & tuning (2026-05-28)"
 msgstr "Усиление защиты и настройка (2026-05-28)"
 
-#: usr/local/bin/kiro-audit:1251
+#: usr/local/bin/kiro-audit:1253
 msgid "systemd-resolved configuration"
 msgstr "Конфигурация systemd-resolved"
 
-#: usr/local/bin/kiro-audit:1279
+#: usr/local/bin/kiro-audit:1281
 msgid "tuned-ppd power profile"
 msgstr "Профиль питания tuned-ppd"
 
-#: usr/local/bin/kiro-audit:1319
+#: usr/local/bin/kiro-audit:1321
 msgid "Tumbler / thumbnailing"
 msgstr "Tumbler / миниатюры"
 
-#: usr/local/bin/kiro-audit:1333
+#: usr/local/bin/kiro-audit:1335
 msgid "Failed systemd units"
 msgstr "Сбойные юниты systemd"
 
-#: usr/local/bin/kiro-audit:1351
+#: usr/local/bin/kiro-audit:1353
 msgid "Boot time and updates (info)"
 msgstr "Время загрузки и обновления (инфо)"
 
-#: usr/local/bin/kiro-audit:1367 usr/local/bin/kiro-diag:252
+#: usr/local/bin/kiro-audit:1369 usr/local/bin/kiro-diag:252
 msgid "Bootloader"
 msgstr "Загрузчик"
 
-#: usr/local/bin/kiro-audit:1403
+#: usr/local/bin/kiro-audit:1405
 msgid "Btrfs snapshots"
 msgstr "Снимки Btrfs"
 
-#: usr/local/bin/kiro-audit:1483
+#: usr/local/bin/kiro-audit:1485
 msgid "Disk format & encryption"
 msgstr "Формат и шифрование диска"
 
-#: usr/local/bin/kiro-audit:1586
+#: usr/local/bin/kiro-audit:1595
 msgid "Kiro Plasma theme/config"
 msgstr "Тема/конфигурация Kiro Plasma"
 
-#: usr/local/bin/kiro-audit:1686
+#: usr/local/bin/kiro-audit:1701
 msgid "Kiro ISO — Installed System Audit"
 msgstr "Kiro ISO — аудит установленной системы"
 
-#: usr/local/bin/kiro-audit:1690
+#: usr/local/bin/kiro-audit:1705
 msgid "Date"
 msgstr "Дата"
 
-#: usr/local/bin/kiro-audit:1690
+#: usr/local/bin/kiro-audit:1705
 msgid "Host"
 msgstr "Хост"
 
-#: usr/local/bin/kiro-audit:1690
+#: usr/local/bin/kiro-audit:1705
 msgid "Virt"
 msgstr "Виртуализация"
 
-#: usr/local/bin/kiro-audit:1705
+#: usr/local/bin/kiro-audit:1720
 #, sh-format
 msgid "$vm_type (virtual machine)"
 msgstr "$vm_type (виртуальная машина)"
 
-#: usr/local/bin/kiro-audit:1743
+#: usr/local/bin/kiro-audit:1758
 msgid "Audit Summary"
 msgstr "Итоги аудита"
 
-#: usr/local/bin/kiro-audit:1754
+#: usr/local/bin/kiro-audit:1769
 #, sh-format
 msgid ""
 "Audit found $FAIL failure(s); $FIXED fix(es) applied — re-run to confirm"
@@ -293,22 +294,22 @@ msgstr ""
 "Аудит обнаружил ошибки: $FAIL; применено исправлений: $FIXED — запустите "
 "снова для проверки"
 
-#: usr/local/bin/kiro-audit:1756
+#: usr/local/bin/kiro-audit:1771
 #, sh-format
 msgid "Audit completed with $FAIL failure(s)"
 msgstr "Аудит завершён, ошибок: $FAIL"
 
-#: usr/local/bin/kiro-audit:1760
+#: usr/local/bin/kiro-audit:1775
 #, sh-format
 msgid "Audit completed with $WARN warning(s)"
 msgstr "Аудит завершён, предупреждений: $WARN"
 
-#: usr/local/bin/kiro-audit:1764
+#: usr/local/bin/kiro-audit:1779
 #, sh-format
 msgid "$name — all checks passed"
 msgstr "$name — все проверки пройдены"
 
-#: usr/local/bin/kiro-audit:1770
+#: usr/local/bin/kiro-audit:1785
 #, sh-format
 msgid ""
 "You are running on a virtual machine ($vm_type).\n"
@@ -360,18 +361,19 @@ msgid "Continue building $pkgbase anyway? [y/N]"
 msgstr "Всё равно продолжить сборку $pkgbase? [y/N]"
 
 #: usr/local/bin/kiro-aur-check:200 usr/local/bin/kiro-aur-check-notice:111
-#: usr/local/bin/kiro-calamares-log:177 usr/local/bin/kiro-diag:388
-#: usr/local/bin/kiro-enable-ssh:55 usr/local/bin/kiro-fix-gpg-conf:49
-#: usr/local/bin/kiro-fix-mirrors:49 usr/local/bin/kiro-fix-pacman-conf:51
-#: usr/local/bin/kiro-fix-pacman-keys:49 usr/local/bin/kiro-get-mirrors:49
-#: usr/local/bin/kiro-get-nemesis:51 usr/local/bin/kiro-iso-version:43
-#: usr/local/bin/kiro-keep-kirotux-repo:50 usr/local/bin/kiro-lint:431
-#: usr/local/bin/kiro-paru-aur-check:127 usr/local/bin/kiro-probe:58
-#: usr/local/bin/kiro-probe-report:137 usr/local/bin/kiro-report:347
-#: usr/local/bin/kiro-set-cores:49 usr/local/bin/kiro-set-cores-min1:50
-#: usr/local/bin/kiro-set-cores-min2:50 usr/local/bin/kiro-skell:142
-#: usr/local/bin/kiro-skell-all:143 usr/local/bin/kiro-which-vga:50
-#: usr/local/bin/kiro-xlibre-swap:309 usr/local/bin/kiro-yay-aur-check:129
+#: usr/local/bin/kiro-calamares-log:177 usr/local/bin/kiro-chroot:189
+#: usr/local/bin/kiro-diag:388 usr/local/bin/kiro-enable-ssh:55
+#: usr/local/bin/kiro-fix-gpg-conf:49 usr/local/bin/kiro-fix-mirrors:49
+#: usr/local/bin/kiro-fix-pacman-conf:51 usr/local/bin/kiro-fix-pacman-keys:49
+#: usr/local/bin/kiro-get-mirrors:49 usr/local/bin/kiro-get-nemesis:51
+#: usr/local/bin/kiro-iso-version:43 usr/local/bin/kiro-keep-kirotux-repo:50
+#: usr/local/bin/kiro-lint:431 usr/local/bin/kiro-paru-aur-check:127
+#: usr/local/bin/kiro-probe:58 usr/local/bin/kiro-probe-report:137
+#: usr/local/bin/kiro-report:347 usr/local/bin/kiro-set-cores:49
+#: usr/local/bin/kiro-set-cores-min1:50 usr/local/bin/kiro-set-cores-min2:50
+#: usr/local/bin/kiro-skell:142 usr/local/bin/kiro-skell-all:143
+#: usr/local/bin/kiro-which-vga:50 usr/local/bin/kiro-xlibre-swap:309
+#: usr/local/bin/kiro-yay-aur-check:129
 msgid "Unknown option:"
 msgstr "Неизвестный параметр:"
 
@@ -448,6 +450,83 @@ msgstr "Предупреждения"
 #: usr/local/bin/kiro-calamares-log:303
 msgid "Errors / tracebacks"
 msgstr "Ошибки / трассировки"
+
+#: usr/local/bin/kiro-chroot:49
+msgid ""
+"The system is still in use. Close other terminals that work in it, then "
+"restart the computer."
+msgstr ""
+"Система всё ещё используется. Закройте другие терминалы, работающие в этой "
+"системе, а затем перезагрузите компьютер."
+
+#. Translators: keep [y/N] as it is, only y and n are accepted.
+#: usr/local/bin/kiro-chroot:118
+#, sh-format
+msgid "$device is encrypted. Unlock it? [y/N]"
+msgstr "$device зашифрован. Разблокировать его? [y/N]"
+
+#: usr/local/bin/kiro-chroot:126
+msgid "The disk could not be unlocked."
+msgstr "Не удалось разблокировать диск."
+
+#: usr/local/bin/kiro-chroot:135
+msgid "No installed Arch-based system found."
+msgstr "Установленная система на базе Arch не найдена."
+
+#: usr/local/bin/kiro-chroot:144
+#, sh-format
+msgid "Which system? [1-$count]"
+msgstr "Какую систему выбрать? [1-$count]"
+
+#: usr/local/bin/kiro-chroot:145
+msgid "That is not one of the numbers."
+msgstr "Такого номера нет среди вариантов."
+
+#: usr/local/bin/kiro-chroot:154
+msgid "The system could not be mounted."
+msgstr "Не удалось смонтировать систему."
+
+#: usr/local/bin/kiro-chroot:156
+msgid "Not everything in /etc/fstab could be mounted. See the messages above."
+msgstr ""
+"Не удалось смонтировать все файловые системы из /etc/fstab. См. сообщения "
+"выше."
+
+#: usr/local/bin/kiro-chroot:160
+msgid ""
+"The EFI partition of this system could not be mounted. Nothing was changed."
+msgstr "Не удалось смонтировать EFI-раздел этой системы. Изменения не внесены."
+
+#: usr/local/bin/kiro-chroot:165
+msgid "You are now inside your installed system. Type exit to leave it."
+msgstr "Вы вошли в установленную систему. Введите exit, чтобы выйти из неё."
+
+#: usr/local/bin/kiro-chroot:166
+msgid "Update it and put the kernels back:"
+msgstr "Обновите систему и восстановите ядра:"
+
+#: usr/local/bin/kiro-chroot:169
+msgid "More repairs:"
+msgstr "Другие способы восстановления:"
+
+#: usr/local/bin/kiro-chroot:180
+msgid ""
+"Step into an installed system that no longer starts, from the live USB stick"
+msgstr ""
+"Войти с Live USB-флешки в установленную систему, которая перестала "
+"загружаться"
+
+#: usr/local/bin/kiro-chroot:196
+msgid "Not a disk partition:"
+msgstr "Это не раздел диска:"
+
+#: usr/local/bin/kiro-chroot:197
+msgid "Another kiro-chroot is still open. Leave that one first."
+msgstr "Другой kiro-chroot всё ещё открыт. Сначала выйдите из него."
+
+#: usr/local/bin/kiro-chroot:204
+msgid "Looking for installed systems"
+msgstr "Поиск установленных систем"
 
 #: usr/local/bin/kiro-diag:46
 msgid "System"
@@ -1744,13 +1823,3 @@ msgstr "Создание системного отчёта: $report_file"
 #, sh-format
 msgid "System report created: $report_file"
 msgstr "Системный отчёт создан: $report_file"
-
-#, sh-format
-#~ msgid ""
-#~ "Could not convert $count appstream icons to PNG; pamac shows them blank."
-#~ msgstr ""
-#~ "Не удалось преобразовать $count значков appstream в PNG; pamac показывает "
-#~ "их пустыми."
-
-#~ msgid "kiro-set-cores"
-#~ msgstr "kiro-set-cores"

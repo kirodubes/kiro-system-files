@@ -27,6 +27,7 @@ System-level files for the Kiro distro — kernel parameters, udev rules, system
 | `kiro-calamares-log`   | Summarise the Calamares installer log (timeline, warnings, verdict)  |
 | `kiro-diag`            | Diagnostic dump: ISO version, BIOS/UEFI, mounts, DM, kernels, NVIDIA |
 | `kiro-enable-ssh`      | Enable + start `sshd.service`                                        |
+| `kiro-chroot`          | From the live USB stick: step into an installed system and repair it |
 | `kiro-fix-gpg-conf`    | Reset `/etc/pacman.d/gnupg/` to a clean state                        |
 | `kiro-fix-mirrors`     | Repair `/etc/pacman.d/mirrorlist` from a known-good baseline         |
 | `kiro-fix-pacman-conf` | Restore Kiro's `pacman.conf` defaults                                |
