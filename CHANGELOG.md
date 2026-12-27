@@ -15,7 +15,7 @@
   by `kernel-install` would go nowhere.
 - A repair tool only: no password reset and no way around encryption.
 - Tested in VMs on fresh v27.01.01 installs with deleted kernels and damaged initramfs, repaired and started again: BIOS + ext4 + GRUB, UEFI + btrfs +
-  systemd-boot, the same encrypted, and encrypted + btrfs + GRUB on UEFI.
+  systemd-boot, the same encrypted, and encrypted + btrfs + GRUB on UEFI. KiroTux v26.12.24 with Limine too: btrfs, and encrypted ext4.
 - Messages translated into the 13 languages the other scripts have.
 
 ### Files Modified
