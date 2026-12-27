@@ -3,6 +3,8 @@
 ## 2026.12.27
 
 ### What Changed
+- **`kiro-fix-pacman-conf` no longer switches the CachyOS repository on.** The default `pacman.conf` it restores had `[cachyos]` active, while the
+  installer leaves it off. It is commented out now, as on a fresh install. ATT's reset button uses the same file.
 - **New: `kiro-chroot` gets your own system back when it no longer starts.** Start from the Kiro USB stick and type `kiro-chroot`: it finds the
   installed system, asks for the passphrase of an encrypted disk, mounts everything and steps inside, ready for the repair. Type `exit` and it
   unmounts and locks it all again. The same steps by hand are in the Kiro Wiki, https://kiroproject.be/wiki/arch-chroot.html
@@ -18,6 +20,7 @@
 
 ### Files Modified
 - `usr/local/bin/kiro-chroot`, `usr/share/man/man8/kiro-chroot.8`, `README.md`, `po/`, `usr/share/locale/`
+- `usr/local/share/kiro/pacman.conf`
 
 ## 2026.12.25
 
