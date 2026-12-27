@@ -6,6 +6,7 @@ kiro-skell-all \- copy /etc/skel to the home directory with a full ~/.config bac
 [\fB\-h\fR|\fB\-\-help\fR]
 [\fB\-v\fR|\fB\-\-version\fR]
 [\fB\-d\fR|\fB\-\-dry\-run\fR]
+[\fB\-y\fR|\fB\-\-yes\fR]
 .SH DESCRIPTION
 .B kiro-skell-all
 copies the system skeleton directory
@@ -38,6 +39,14 @@ displayed.
 Useful when a tiling window manager is crashing: run
 .B kiro-skell-all
 in a TTY to restore default configs without needing a graphical session.
+.PP
+Files outside
+.I ~/.config
+that differ from the ones in
+.I /etc/skel
+are copied to the folder
+.I home
+in that backup.
 .SH OPTIONS
 .TP
 .BR \-h ", " \-\-help
@@ -45,6 +54,9 @@ Print a help message and exit.
 .TP
 .BR \-v ", " \-\-version
 Print version information and exit.
+.TP
+.BR \-y ", " \-\-yes
+Do not ask, go ahead.
 .TP
 .BR \-d ", " \-\-dry\-run
 Show what would be executed without making any changes.

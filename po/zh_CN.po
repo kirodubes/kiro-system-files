@@ -373,7 +373,7 @@ msgid "Continue building $pkgbase anyway? [y/N]"
 msgstr "仍要继续构建 $pkgbase 吗？[y/N]"
 
 #: usr/local/bin/kiro-aur-check:200 usr/local/bin/kiro-aur-check-notice:111
-#: usr/local/bin/kiro-calamares-log:177 usr/local/bin/kiro-chroot:370
+#: usr/local/bin/kiro-calamares-log:177 usr/local/bin/kiro-chroot:416
 #: usr/local/bin/kiro-diag:388 usr/local/bin/kiro-enable-ssh:55
 #: usr/local/bin/kiro-fix-gpg-conf:49 usr/local/bin/kiro-fix-mirrors:49
 #: usr/local/bin/kiro-fix-pacman-conf:51 usr/local/bin/kiro-fix-pacman-keys:49
@@ -383,7 +383,7 @@ msgstr "仍要继续构建 $pkgbase 吗？[y/N]"
 #: usr/local/bin/kiro-probe:58 usr/local/bin/kiro-probe-report:137
 #: usr/local/bin/kiro-report:347 usr/local/bin/kiro-set-cores:49
 #: usr/local/bin/kiro-set-cores-min1:50 usr/local/bin/kiro-set-cores-min2:50
-#: usr/local/bin/kiro-skell:142 usr/local/bin/kiro-skell-all:143
+#: usr/local/bin/kiro-skell:147 usr/local/bin/kiro-skell-all:148
 #: usr/local/bin/kiro-which-vga:50 usr/local/bin/kiro-xlibre-swap:309
 #: usr/local/bin/kiro-yay-aur-check:129
 msgid "Unknown option:"
@@ -496,8 +496,8 @@ msgstr "在那里打开终端并输入："
 msgid "Unknown command? First type:"
 msgstr "命令未识别？请先输入："
 
-#: usr/local/bin/kiro-chroot:160 usr/local/bin/kiro-chroot:253
-#: usr/local/bin/kiro-chroot:341
+#: usr/local/bin/kiro-chroot:160 usr/local/bin/kiro-chroot:255
+#: usr/local/bin/kiro-chroot:319 usr/local/bin/kiro-chroot:386
 msgid "Nothing was changed."
 msgstr "没有进行任何更改。"
 
@@ -510,7 +510,8 @@ msgstr "未找到已安装的基于 Arch 的系统。"
 msgid "Which system? [1-$count]"
 msgstr "要选择哪个系统？[1-$count]"
 
-#: usr/local/bin/kiro-chroot:178 usr/local/bin/kiro-chroot:212
+#: usr/local/bin/kiro-chroot:178 usr/local/bin/kiro-chroot:214
+#: usr/local/bin/kiro-chroot:300
 msgid "That is not one of the numbers."
 msgstr "输入的数字不在选项中。"
 
@@ -527,54 +528,59 @@ msgid ""
 "The EFI partition of this system could not be mounted. Nothing was changed."
 msgstr "无法挂载此系统的 EFI 分区。未做任何更改。"
 
-#: usr/local/bin/kiro-chroot:201 usr/local/bin/kiro-chroot:357
+#: usr/local/bin/kiro-chroot:201 usr/local/bin/kiro-chroot:402
 msgid "Repair it for me: update the system and put the kernels back"
 msgstr "帮我修复：更新系统并恢复内核"
 
-#: usr/local/bin/kiro-chroot:202 usr/local/bin/kiro-chroot:358
+#: usr/local/bin/kiro-chroot:202 usr/local/bin/kiro-chroot:403
 msgid "Put the right NVIDIA driver back"
 msgstr "恢复正确的 NVIDIA 驱动程序"
 
-#: usr/local/bin/kiro-chroot:203 usr/local/bin/kiro-chroot:359
+#: usr/local/bin/kiro-chroot:203 usr/local/bin/kiro-chroot:404
+msgid "Put the desktop settings of Kiro back (kiro-skell)"
+msgstr "恢复 Kiro 的桌面设置（kiro-skell）"
+
+#: usr/local/bin/kiro-chroot:204 usr/local/bin/kiro-chroot:405
 msgid "Take me inside, I do the repair myself"
 msgstr "让我进入系统，我自己来修复"
 
-#: usr/local/bin/kiro-chroot:204 usr/local/bin/kiro-chroot:360
+#: usr/local/bin/kiro-chroot:205 usr/local/bin/kiro-chroot:406
 msgid "Only mount it on /mnt, I do the rest"
 msgstr "只把它挂载到 /mnt，剩下的我来处理"
 
-#: usr/local/bin/kiro-chroot:206
-msgid "What do you want? [1-4]"
-msgstr "你想做什么？[1-4]"
+#: usr/local/bin/kiro-chroot:207
+msgid "What do you want? [1-5]"
+msgstr "你想做什么？[1-5]"
 
-#: usr/local/bin/kiro-chroot:221
+#: usr/local/bin/kiro-chroot:223
 msgid ""
-"No installed kernel found to put back. Run kiro-chroot again and choose 3."
-msgstr "没有找到可用于恢复的已安装内核。请再次运行 kiro-chroot 并选择 3。"
+"No installed kernel found to put back. Run kiro-chroot again and choose 4."
+msgstr "没有找到可用于恢复的已安装内核。请再次运行 kiro-chroot 并选择 4。"
 
-#: usr/local/bin/kiro-chroot:228
+#: usr/local/bin/kiro-chroot:230
 msgid "Done. Take out the USB stick and restart."
 msgstr "完成。拔下 USB 闪存盘并重启。"
 
-#: usr/local/bin/kiro-chroot:229
+#: usr/local/bin/kiro-chroot:231
 msgid ""
 "Does it still not start? Then something else is wrong. Run kiro-chroot again "
-"and choose 3."
-msgstr "还是无法启动吗？那说明还有其他问题。请再次运行 kiro-chroot 并选择 3。"
+"and choose 4."
+msgstr "还是无法启动吗？那说明还有其他问题。请再次运行 kiro-chroot 并选择 4。"
 
-#: usr/local/bin/kiro-chroot:235 usr/local/bin/kiro-chroot:258
+#: usr/local/bin/kiro-chroot:237 usr/local/bin/kiro-chroot:260
+#: usr/local/bin/kiro-chroot:326
 msgid ""
 "The repair did not finish. See the messages above, or run kiro-chroot again "
-"and choose 3."
-msgstr "修复尚未完成。请查看上面的消息，或再次运行 kiro-chroot 并选择 3。"
+"and choose 4."
+msgstr "修复尚未完成。请查看上面的消息，或再次运行 kiro-chroot 并选择 4。"
 
-#: usr/local/bin/kiro-chroot:241
+#: usr/local/bin/kiro-chroot:243
 msgid ""
 "That system has no kiro-hwd to choose the driver with. Run kiro-chroot again "
-"and choose 3."
-msgstr "该系统没有可用于选择驱动的 kiro-hwd。请再次运行 kiro-chroot 并选择 3。"
+"and choose 4."
+msgstr "该系统没有可用于选择驱动的 kiro-hwd。请再次运行 kiro-chroot 并选择 4。"
 
-#: usr/local/bin/kiro-chroot:248
+#: usr/local/bin/kiro-chroot:250
 msgid ""
 "There is no separate driver to install for this computer. The drivers for "
 "AMD, Intel and older NVIDIA cards come with the update: run kiro-chroot "
@@ -584,89 +590,134 @@ msgstr ""
 "中：请再次运行 kiro-chroot 并选择 1。"
 
 #. Translators: keep [y/N] as it is, only y and n are accepted.
-#: usr/local/bin/kiro-chroot:252
+#: usr/local/bin/kiro-chroot:254
 msgid "Update the system and install this driver? [y/N]"
 msgstr "要更新系统并安装此驱动程序吗？[y/N]"
 
-#: usr/local/bin/kiro-chroot:266
+#: usr/local/bin/kiro-chroot:268
 msgid "INSIDE YOUR INSTALLED SYSTEM"
 msgstr "进入你已安装的系统"
 
-#: usr/local/bin/kiro-chroot:288
+#: usr/local/bin/kiro-chroot:291 usr/local/bin/kiro-chroot:308
+msgid "That system has no user with a home folder."
+msgstr "该系统没有拥有主目录的用户。"
+
+#: usr/local/bin/kiro-chroot:299
+#, sh-format
+msgid "For which user? [1-$count]"
+msgstr "要为哪个用户操作？[1-$count]"
+
+#: usr/local/bin/kiro-chroot:310
+#, sh-format
+msgid "This puts the default desktop settings of Kiro back for $USER_NAME."
+msgstr "这会为 $USER_NAME 恢复 Kiro 的默认桌面设置。"
+
+#: usr/local/bin/kiro-chroot:312
+#, sh-format
+msgid ""
+"It copies the default settings of Kiro from /etc/skel to $home. They replace "
+"your settings of the same name: panel, keys, theme, terminal."
+msgstr ""
+"这会将 Kiro 的默认设置从 /etc/skel 复制到 $home，并替换同名设置：面板、快捷"
+"键、主题和终端。"
+
+#: usr/local/bin/kiro-chroot:313
+#, sh-format
+msgid ""
+"Backup first: everything it replaces is copied to a new folder in $home. Its "
+"name is .config-backup- with the date and time."
+msgstr ""
+"先备份：所有将被替换的内容都会复制到 $home 中的新文件夹。文件夹名称"
+"以 .config-backup- 开头，后面附上日期和时间。"
+
+#: usr/local/bin/kiro-chroot:314
+msgid "Your documents, pictures and other files are not touched."
+msgstr "不会改动你的文档、图片和其他文件。"
+
+#: usr/local/bin/kiro-chroot:315
+msgid "Do you miss a setting afterwards? Copy it back from that folder."
+msgstr "之后如果发现某项设置缺失，可以从那个文件夹复制回来。"
+
+#. Translators: keep [y/N] as it is, only y and n are accepted.
+#: usr/local/bin/kiro-chroot:318
+msgid "Go ahead? [y/N]"
+msgstr "要继续吗？[y/N]"
+
+#: usr/local/bin/kiro-chroot:333
 msgid "Update it and put the kernels back:"
 msgstr "更新它并重新安装内核："
 
-#: usr/local/bin/kiro-chroot:290
+#: usr/local/bin/kiro-chroot:335
 msgid "Put the right NVIDIA driver back, then also run the line above:"
 msgstr "重新安装正确的 NVIDIA 驱动，然后再运行上面的命令："
 
-#: usr/local/bin/kiro-chroot:303
+#: usr/local/bin/kiro-chroot:348
 msgid ""
 "You are now inside your installed system. Nothing is repaired yet: now it is "
 "your turn."
 msgstr "你现在已进入已安装的系统。尚未进行任何修复，现在该由你来操作了。"
 
-#: usr/local/bin/kiro-chroot:305 usr/local/bin/kiro-chroot:323
+#: usr/local/bin/kiro-chroot:350 usr/local/bin/kiro-chroot:368
 msgid "Repair it, for example (arrow up brings these lines):"
 msgstr "修复它，例如（按向上箭头键可调出这些命令行）："
 
-#: usr/local/bin/kiro-chroot:307 usr/local/bin/kiro-chroot:325
+#: usr/local/bin/kiro-chroot:352 usr/local/bin/kiro-chroot:370
 msgid "Leave:"
 msgstr "退出："
 
-#: usr/local/bin/kiro-chroot:308 usr/local/bin/kiro-chroot:330
+#: usr/local/bin/kiro-chroot:353 usr/local/bin/kiro-chroot:375
 msgid "Restart without the USB stick."
 msgstr "拔下 USB 后重新启动。"
 
-#: usr/local/bin/kiro-chroot:310 usr/local/bin/kiro-chroot:332
+#: usr/local/bin/kiro-chroot:355 usr/local/bin/kiro-chroot:377
 msgid "More help:"
 msgstr "更多帮助："
 
-#: usr/local/bin/kiro-chroot:320
+#: usr/local/bin/kiro-chroot:365
 msgid ""
 "Your system is mounted on /mnt. Nothing is repaired yet: now it is your turn."
 msgstr "你的系统已挂载到 /mnt。尚未进行任何修复，现在该由你来操作了。"
 
-#: usr/local/bin/kiro-chroot:322
+#: usr/local/bin/kiro-chroot:367
 msgid "Step inside:"
 msgstr "进入系统："
 
-#: usr/local/bin/kiro-chroot:326
+#: usr/local/bin/kiro-chroot:371
 msgid "Unmount it:"
 msgstr "卸载："
 
 #. Translators: keep [Y/n] as it is, only y and n are accepted.
-#: usr/local/bin/kiro-chroot:340
+#: usr/local/bin/kiro-chroot:385
 msgid "Something is still mounted on /mnt. Shall I unmount it for you? [Y/n]"
 msgstr "仍有东西挂载在 /mnt 上。要我帮你卸载吗？[Y/n]"
 
-#: usr/local/bin/kiro-chroot:343
+#: usr/local/bin/kiro-chroot:388
 msgid ""
 "It is still in use. Close the other terminals that work in it, then run kiro-"
 "chroot again."
 msgstr "它仍在使用中。请关闭其他正在使用它的终端，然后再次运行 kiro-chroot。"
 
-#: usr/local/bin/kiro-chroot:355
+#: usr/local/bin/kiro-chroot:400
 msgid ""
 "Step into an installed system that no longer starts, from the live USB stick"
 msgstr "从 Live USB 盘进入一个无法启动的已安装系统"
 
-#: usr/local/bin/kiro-chroot:381
+#: usr/local/bin/kiro-chroot:427
 msgid "Not a disk partition:"
 msgstr "不是磁盘分区："
 
-#: usr/local/bin/kiro-chroot:389
+#: usr/local/bin/kiro-chroot:435
 msgid "Looking for installed systems"
 msgstr "正在查找已安装的系统"
 
-#: usr/local/bin/kiro-chroot:394 usr/local/bin/kiro-enable-ssh:52
+#: usr/local/bin/kiro-chroot:440 usr/local/bin/kiro-enable-ssh:52
 #: usr/local/bin/kiro-fix-gpg-conf:46 usr/local/bin/kiro-fix-mirrors:46
 #: usr/local/bin/kiro-fix-pacman-conf:48 usr/local/bin/kiro-fix-pacman-keys:46
 #: usr/local/bin/kiro-get-mirrors:46 usr/local/bin/kiro-get-nemesis:48
 #: usr/local/bin/kiro-pci-latency:49 usr/local/bin/kiro-probe:51
 #: usr/local/bin/kiro-set-cores:46 usr/local/bin/kiro-set-cores-min1:47
-#: usr/local/bin/kiro-set-cores-min2:47 usr/local/bin/kiro-skell:139
-#: usr/local/bin/kiro-skell-all:140 usr/local/bin/kiro-which-vga:47
+#: usr/local/bin/kiro-set-cores-min2:47 usr/local/bin/kiro-skell:144
+#: usr/local/bin/kiro-skell-all:145 usr/local/bin/kiro-which-vga:47
 #: usr/local/bin/kiro-xlibre-swap:297
 msgid "Dry-run mode enabled — no changes will be made"
 msgstr "已启用试运行模式 — 不会进行任何更改"
@@ -1072,28 +1123,28 @@ msgstr ""
 "检测到 $numberofcores 个核心 — 将 MAKEFLAGS 设置为 -j$targetcores（保留 "
 "$RESERVE 个核心空闲）。"
 
-#: usr/local/bin/kiro-skell:110 usr/local/bin/kiro-skell-all:108
+#: usr/local/bin/kiro-skell:112 usr/local/bin/kiro-skell-all:110
 #: usr/local/lib/kiro-common.sh:361
 #, sh-format
 msgid "Would execute: $description"
 msgstr "将执行：$description"
 
-#: usr/local/bin/kiro-skell:111 usr/local/bin/kiro-skell-all:109
+#: usr/local/bin/kiro-skell:113 usr/local/bin/kiro-skell-all:111
 #: usr/local/lib/kiro-common.sh:183 usr/local/lib/kiro-common.sh:362
 msgid "Command:"
 msgstr "命令："
 
-#: usr/local/bin/kiro-skell:121 usr/local/bin/kiro-skell-all:119
+#: usr/local/bin/kiro-skell:123 usr/local/bin/kiro-skell-all:121
 #, sh-format
 msgid "ERROR on line $line: $cmd"
 msgstr "第 $line 行出错：$cmd"
 
-#: usr/local/bin/kiro-skell:148
+#: usr/local/bin/kiro-skell:153
 #, sh-format
 msgid "$NAME — restore default configuration from /etc/skel (fast backup)"
 msgstr "$NAME — 从 /etc/skel 恢复默认配置（快速备份）"
 
-#: usr/local/bin/kiro-skell:149
+#: usr/local/bin/kiro-skell:154
 #, sh-format
 msgid ""
 "$NAME copies /etc/skel to your home directory after backing up only the "
@@ -1102,13 +1153,13 @@ msgstr ""
 "$NAME 只会备份即将被覆盖的配置，然后将 /etc/skel 复制到你的主目录 — 而不是整"
 "个 ~/.config。"
 
-#: usr/local/bin/kiro-skell:151 usr/local/bin/kiro-skell-all:152
+#: usr/local/bin/kiro-skell:156 usr/local/bin/kiro-skell-all:157
 #, sh-format
 msgid ""
 "New configurations often end up in /etc/skel — $NAME brings them into use."
 msgstr "新的配置通常会出现在 /etc/skel 中 — $NAME 会让它们生效。"
 
-#: usr/local/bin/kiro-skell:153
+#: usr/local/bin/kiro-skell:158
 msgid ""
 "It backs up each ~/.config entry that /etc/skel/.config contains (date/time "
 "stamped), then overwrites your configs with everything in /etc/skel."
@@ -1116,11 +1167,11 @@ msgstr ""
 "它会备份 /etc/skel/.config 中包含的每个 ~/.config 条目（带日期/时间戳），然后"
 "用 /etc/skel 中的全部内容覆盖你的配置。"
 
-#: usr/local/bin/kiro-skell:155
+#: usr/local/bin/kiro-skell:160
 msgid "For a full ~/.config backup instead, use kiro-skell-all."
 msgstr "如需完整备份 ~/.config，请改用 kiro-skell-all。"
 
-#: usr/local/bin/kiro-skell:157 usr/local/bin/kiro-skell-all:156
+#: usr/local/bin/kiro-skell:162 usr/local/bin/kiro-skell-all:161
 #, sh-format
 msgid ""
 "Useful when a tiling WM is crashing — run $NAME in a terminal or TTY to "
@@ -1128,51 +1179,61 @@ msgid ""
 msgstr "当平铺式 WM 崩溃时很有用 — 在终端或 TTY 中运行 $NAME 即可恢复。"
 
 #. Translators: keep the answer keys (y/n) as they are; the script only accepts y or Y.
-#: usr/local/bin/kiro-skell:162 usr/local/bin/kiro-skell-all:161
+#: usr/local/bin/kiro-skell:167 usr/local/bin/kiro-skell-all:166
 msgid ""
 "Can we copy/paste the content from /etc/skel to your home directory? (y/n) "
 msgstr "我们可以将 /etc/skel 的内容复制到你的主目录吗？(y/n) "
 
-#: usr/local/bin/kiro-skell:164 usr/local/bin/kiro-skell-all:163
+#: usr/local/bin/kiro-skell:169 usr/local/bin/kiro-skell-all:168
 msgid "Nothing has been changed."
 msgstr "没有进行任何更改。"
 
-#: usr/local/bin/kiro-skell:176
+#: usr/local/bin/kiro-skell:181
 #, sh-format
 msgid "Backing up only the configs /etc/skel overwrites to $backup_dir"
 msgstr "正在仅将 /etc/skel 会覆盖的配置备份到 $backup_dir"
 
-#: usr/local/bin/kiro-skell:182
+#: usr/local/bin/kiro-skell:187
 #, sh-format
 msgid "backing up ~/.config/$name"
 msgstr "正在备份 ~/.config/$name"
 
-#: usr/local/bin/kiro-skell:187
+#: usr/local/bin/kiro-skell:192
 msgid "No /etc/skel/.config found — nothing to back up"
 msgstr "未找到 /etc/skel/.config — 没有需要备份的内容"
 
-#: usr/local/bin/kiro-skell:191 usr/local/bin/kiro-skell-all:175
+#: usr/local/bin/kiro-skell:199 usr/local/bin/kiro-skell-all:184
+#, sh-format
+msgid "backing up ~/$file"
+msgstr "正在备份 ~/$file"
+
+#: usr/local/bin/kiro-skell:206 usr/local/bin/kiro-skell-all:190
 msgid "Copying /etc/skel to home — be patient"
 msgstr "正在将 /etc/skel 复制到主目录 — 请耐心等待"
 
-#: usr/local/bin/kiro-skell:194 usr/local/bin/kiro-skell-all:178
+#: usr/local/bin/kiro-skell:211 usr/local/bin/kiro-skell-all:195
+#, sh-format
+msgid "Your old settings are in $saved"
+msgstr "你的旧设置保存在 $saved"
+
+#: usr/local/bin/kiro-skell:212 usr/local/bin/kiro-skell-all:196
 #, sh-format
 msgid "$NAME done"
 msgstr "$NAME 已完成"
 
-#: usr/local/bin/kiro-skell-all:149
+#: usr/local/bin/kiro-skell-all:154
 #, sh-format
 msgid "$NAME — restore default configuration from /etc/skel"
 msgstr "$NAME — 从 /etc/skel 恢复默认配置"
 
-#: usr/local/bin/kiro-skell-all:150
+#: usr/local/bin/kiro-skell-all:155
 #, sh-format
 msgid ""
 "$NAME copies /etc/skel to your home directory after making a backup of "
 "~/.config."
 msgstr "$NAME 会先备份 ~/.config，然后将 /etc/skel 复制到你的主目录。"
 
-#: usr/local/bin/kiro-skell-all:154
+#: usr/local/bin/kiro-skell-all:159
 msgid ""
 "It will make a backup of ~/.config with a date/time stamp, then overwrite "
 "your configs with what is in /etc/skel."
@@ -1180,7 +1241,7 @@ msgstr ""
 "它会创建带日期/时间戳的 ~/.config 备份，然后用 /etc/skel 中的内容覆盖你的配"
 "置。"
 
-#: usr/local/bin/kiro-skell-all:172
+#: usr/local/bin/kiro-skell-all:177
 #, sh-format
 msgid "Making a backup of ~/.config to ~/.config-backup-$time"
 msgstr "正在将 ~/.config 备份到 ~/.config-backup-$time"

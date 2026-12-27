@@ -379,7 +379,7 @@ msgid "Continue building $pkgbase anyway? [y/N]"
 msgstr "Mimo to kontynuować budowanie $pkgbase? [y/N]"
 
 #: usr/local/bin/kiro-aur-check:200 usr/local/bin/kiro-aur-check-notice:111
-#: usr/local/bin/kiro-calamares-log:177 usr/local/bin/kiro-chroot:370
+#: usr/local/bin/kiro-calamares-log:177 usr/local/bin/kiro-chroot:416
 #: usr/local/bin/kiro-diag:388 usr/local/bin/kiro-enable-ssh:55
 #: usr/local/bin/kiro-fix-gpg-conf:49 usr/local/bin/kiro-fix-mirrors:49
 #: usr/local/bin/kiro-fix-pacman-conf:51 usr/local/bin/kiro-fix-pacman-keys:49
@@ -389,7 +389,7 @@ msgstr "Mimo to kontynuować budowanie $pkgbase? [y/N]"
 #: usr/local/bin/kiro-probe:58 usr/local/bin/kiro-probe-report:137
 #: usr/local/bin/kiro-report:347 usr/local/bin/kiro-set-cores:49
 #: usr/local/bin/kiro-set-cores-min1:50 usr/local/bin/kiro-set-cores-min2:50
-#: usr/local/bin/kiro-skell:142 usr/local/bin/kiro-skell-all:143
+#: usr/local/bin/kiro-skell:147 usr/local/bin/kiro-skell-all:148
 #: usr/local/bin/kiro-which-vga:50 usr/local/bin/kiro-xlibre-swap:309
 #: usr/local/bin/kiro-yay-aur-check:129
 msgid "Unknown option:"
@@ -508,8 +508,8 @@ msgstr "Otwórz tam terminal i wpisz:"
 msgid "Unknown command? First type:"
 msgstr "Nieznane polecenie? Najpierw wpisz:"
 
-#: usr/local/bin/kiro-chroot:160 usr/local/bin/kiro-chroot:253
-#: usr/local/bin/kiro-chroot:341
+#: usr/local/bin/kiro-chroot:160 usr/local/bin/kiro-chroot:255
+#: usr/local/bin/kiro-chroot:319 usr/local/bin/kiro-chroot:386
 msgid "Nothing was changed."
 msgstr "Nic nie zmieniono."
 
@@ -522,7 +522,8 @@ msgstr "Nie znaleziono zainstalowanego systemu opartego na Archu."
 msgid "Which system? [1-$count]"
 msgstr "Który system? [1-$count]"
 
-#: usr/local/bin/kiro-chroot:178 usr/local/bin/kiro-chroot:212
+#: usr/local/bin/kiro-chroot:178 usr/local/bin/kiro-chroot:214
+#: usr/local/bin/kiro-chroot:300
 msgid "That is not one of the numbers."
 msgstr "To nie jest żadna z dostępnych liczb."
 
@@ -542,62 +543,67 @@ msgid ""
 msgstr ""
 "Nie udało się zamontować partycji EFI tego systemu. Niczego nie zmieniono."
 
-#: usr/local/bin/kiro-chroot:201 usr/local/bin/kiro-chroot:357
+#: usr/local/bin/kiro-chroot:201 usr/local/bin/kiro-chroot:402
 msgid "Repair it for me: update the system and put the kernels back"
 msgstr "Napraw go za mnie: zaktualizuj system i przywróć jądra"
 
-#: usr/local/bin/kiro-chroot:202 usr/local/bin/kiro-chroot:358
+#: usr/local/bin/kiro-chroot:202 usr/local/bin/kiro-chroot:403
 msgid "Put the right NVIDIA driver back"
 msgstr "Przywróć właściwy sterownik NVIDIA"
 
-#: usr/local/bin/kiro-chroot:203 usr/local/bin/kiro-chroot:359
+#: usr/local/bin/kiro-chroot:203 usr/local/bin/kiro-chroot:404
+msgid "Put the desktop settings of Kiro back (kiro-skell)"
+msgstr "Przywróć ustawienia pulpitu Kiro (kiro-skell)"
+
+#: usr/local/bin/kiro-chroot:204 usr/local/bin/kiro-chroot:405
 msgid "Take me inside, I do the repair myself"
 msgstr "Wejdź do systemu, naprawię go samodzielnie"
 
-#: usr/local/bin/kiro-chroot:204 usr/local/bin/kiro-chroot:360
+#: usr/local/bin/kiro-chroot:205 usr/local/bin/kiro-chroot:406
 msgid "Only mount it on /mnt, I do the rest"
 msgstr "Tylko zamontuj go w /mnt, resztę zrobię samodzielnie"
 
-#: usr/local/bin/kiro-chroot:206
-msgid "What do you want? [1-4]"
-msgstr "Co chcesz zrobić? [1-4]"
+#: usr/local/bin/kiro-chroot:207
+msgid "What do you want? [1-5]"
+msgstr "Co chcesz zrobić? [1-5]"
 
-#: usr/local/bin/kiro-chroot:221
+#: usr/local/bin/kiro-chroot:223
 msgid ""
-"No installed kernel found to put back. Run kiro-chroot again and choose 3."
+"No installed kernel found to put back. Run kiro-chroot again and choose 4."
 msgstr ""
 "Nie znaleziono zainstalowanego jądra do przywrócenia. Uruchom ponownie kiro-"
-"chroot i wybierz 3."
+"chroot i wybierz 4."
 
-#: usr/local/bin/kiro-chroot:228
+#: usr/local/bin/kiro-chroot:230
 msgid "Done. Take out the USB stick and restart."
 msgstr "Gotowe. Wyjmij USB i uruchom ponownie."
 
-#: usr/local/bin/kiro-chroot:229
+#: usr/local/bin/kiro-chroot:231
 msgid ""
 "Does it still not start? Then something else is wrong. Run kiro-chroot again "
-"and choose 3."
+"and choose 4."
 msgstr ""
 "Nadal się nie uruchamia? W takim razie problem leży gdzie indziej. Uruchom "
-"ponownie kiro-chroot i wybierz 3."
+"ponownie kiro-chroot i wybierz 4."
 
-#: usr/local/bin/kiro-chroot:235 usr/local/bin/kiro-chroot:258
+#: usr/local/bin/kiro-chroot:237 usr/local/bin/kiro-chroot:260
+#: usr/local/bin/kiro-chroot:326
 msgid ""
 "The repair did not finish. See the messages above, or run kiro-chroot again "
-"and choose 3."
+"and choose 4."
 msgstr ""
 "Naprawa nie została ukończona. Sprawdź komunikaty powyżej albo uruchom "
-"ponownie kiro-chroot i wybierz 3."
+"ponownie kiro-chroot i wybierz 4."
 
-#: usr/local/bin/kiro-chroot:241
+#: usr/local/bin/kiro-chroot:243
 msgid ""
 "That system has no kiro-hwd to choose the driver with. Run kiro-chroot again "
-"and choose 3."
+"and choose 4."
 msgstr ""
 "W tym systemie nie ma programu kiro-hwd do wyboru sterownika. Uruchom "
-"ponownie kiro-chroot i wybierz 3."
+"ponownie kiro-chroot i wybierz 4."
 
-#: usr/local/bin/kiro-chroot:248
+#: usr/local/bin/kiro-chroot:250
 msgid ""
 "There is no separate driver to install for this computer. The drivers for "
 "AMD, Intel and older NVIDIA cards come with the update: run kiro-chroot "
@@ -608,24 +614,72 @@ msgstr ""
 "kiro-chroot i wybierz 1."
 
 #. Translators: keep [y/N] as it is, only y and n are accepted.
-#: usr/local/bin/kiro-chroot:252
+#: usr/local/bin/kiro-chroot:254
 msgid "Update the system and install this driver? [y/N]"
 msgstr "Zaktualizować system i zainstalować ten sterownik? [y/N]"
 
-#: usr/local/bin/kiro-chroot:266
+#: usr/local/bin/kiro-chroot:268
 msgid "INSIDE YOUR INSTALLED SYSTEM"
 msgstr "W ZAINSTALOWANYM SYSTEMIE"
 
-#: usr/local/bin/kiro-chroot:288
+#: usr/local/bin/kiro-chroot:291 usr/local/bin/kiro-chroot:308
+msgid "That system has no user with a home folder."
+msgstr "Ten system nie ma użytkownika z katalogiem domowym."
+
+#: usr/local/bin/kiro-chroot:299
+#, sh-format
+msgid "For which user? [1-$count]"
+msgstr "Dla którego użytkownika? [1-$count]"
+
+#: usr/local/bin/kiro-chroot:310
+#, sh-format
+msgid "This puts the default desktop settings of Kiro back for $USER_NAME."
+msgstr "Przywraca domyślne ustawienia pulpitu Kiro dla $USER_NAME."
+
+#: usr/local/bin/kiro-chroot:312
+#, sh-format
+msgid ""
+"It copies the default settings of Kiro from /etc/skel to $home. They replace "
+"your settings of the same name: panel, keys, theme, terminal."
+msgstr ""
+"Kopiuje domyślne ustawienia Kiro z /etc/skel do $home. Zastępują one "
+"ustawienia o tych samych nazwach: panel, klawisze, motyw, terminal."
+
+#: usr/local/bin/kiro-chroot:313
+#, sh-format
+msgid ""
+"Backup first: everything it replaces is copied to a new folder in $home. Its "
+"name is .config-backup- with the date and time."
+msgstr ""
+"Najpierw powstaje kopia zapasowa: wszystko, co zostanie zastąpione, zostanie "
+"skopiowane do nowego folderu w $home. Nazwa folderu zaczyna się od .config-"
+"backup- i zawiera datę oraz godzinę."
+
+#: usr/local/bin/kiro-chroot:314
+msgid "Your documents, pictures and other files are not touched."
+msgstr "Twoje dokumenty, zdjęcia i inne pliki pozostaną bez zmian."
+
+#: usr/local/bin/kiro-chroot:315
+msgid "Do you miss a setting afterwards? Copy it back from that folder."
+msgstr ""
+"Jeśli później zabraknie Ci jakiegoś ustawienia, skopiuj je z powrotem z tego "
+"folderu."
+
+#. Translators: keep [y/N] as it is, only y and n are accepted.
+#: usr/local/bin/kiro-chroot:318
+msgid "Go ahead? [y/N]"
+msgstr "Kontynuować? [y/N]"
+
+#: usr/local/bin/kiro-chroot:333
 msgid "Update it and put the kernels back:"
 msgstr "Zaktualizuj to i przywróć jądra:"
 
-#: usr/local/bin/kiro-chroot:290
+#: usr/local/bin/kiro-chroot:335
 msgid "Put the right NVIDIA driver back, then also run the line above:"
 msgstr ""
 "Przywróć właściwy sterownik NVIDIA, a potem uruchom też polecenie powyżej:"
 
-#: usr/local/bin/kiro-chroot:303
+#: usr/local/bin/kiro-chroot:348
 msgid ""
 "You are now inside your installed system. Nothing is repaired yet: now it is "
 "your turn."
@@ -633,44 +687,44 @@ msgstr ""
 "Znajdujesz się teraz w swoim zainstalowanym systemie. Nic nie zostało "
 "jeszcze naprawione: teraz twoja kolej."
 
-#: usr/local/bin/kiro-chroot:305 usr/local/bin/kiro-chroot:323
+#: usr/local/bin/kiro-chroot:350 usr/local/bin/kiro-chroot:368
 msgid "Repair it, for example (arrow up brings these lines):"
 msgstr ""
 "Napraw to, na przykład (naciśnij strzałkę w górę, aby przywołać te linie):"
 
-#: usr/local/bin/kiro-chroot:307 usr/local/bin/kiro-chroot:325
+#: usr/local/bin/kiro-chroot:352 usr/local/bin/kiro-chroot:370
 msgid "Leave:"
 msgstr "Wyjdź:"
 
-#: usr/local/bin/kiro-chroot:308 usr/local/bin/kiro-chroot:330
+#: usr/local/bin/kiro-chroot:353 usr/local/bin/kiro-chroot:375
 msgid "Restart without the USB stick."
 msgstr "Uruchom ponownie system bez pamięci USB."
 
-#: usr/local/bin/kiro-chroot:310 usr/local/bin/kiro-chroot:332
+#: usr/local/bin/kiro-chroot:355 usr/local/bin/kiro-chroot:377
 msgid "More help:"
 msgstr "Więcej pomocy:"
 
-#: usr/local/bin/kiro-chroot:320
+#: usr/local/bin/kiro-chroot:365
 msgid ""
 "Your system is mounted on /mnt. Nothing is repaired yet: now it is your turn."
 msgstr ""
 "Twój system jest zamontowany w /mnt. Nic nie zostało jeszcze naprawione: "
 "teraz twoja kolej."
 
-#: usr/local/bin/kiro-chroot:322
+#: usr/local/bin/kiro-chroot:367
 msgid "Step inside:"
 msgstr "Wejdź do systemu:"
 
-#: usr/local/bin/kiro-chroot:326
+#: usr/local/bin/kiro-chroot:371
 msgid "Unmount it:"
 msgstr "Odmontuj go:"
 
 #. Translators: keep [Y/n] as it is, only y and n are accepted.
-#: usr/local/bin/kiro-chroot:340
+#: usr/local/bin/kiro-chroot:385
 msgid "Something is still mounted on /mnt. Shall I unmount it for you? [Y/n]"
 msgstr "Coś nadal jest zamontowane w /mnt. Mam to odmontować? [Y/n]"
 
-#: usr/local/bin/kiro-chroot:343
+#: usr/local/bin/kiro-chroot:388
 msgid ""
 "It is still in use. Close the other terminals that work in it, then run kiro-"
 "chroot again."
@@ -678,29 +732,29 @@ msgstr ""
 "Nadal jest używane. Zamknij pozostałe terminale, które z niego korzystają, a "
 "potem ponownie uruchom kiro-chroot."
 
-#: usr/local/bin/kiro-chroot:355
+#: usr/local/bin/kiro-chroot:400
 msgid ""
 "Step into an installed system that no longer starts, from the live USB stick"
 msgstr ""
 "Wejdź z poziomu live USB do zainstalowanego systemu, który przestał się "
 "uruchamiać"
 
-#: usr/local/bin/kiro-chroot:381
+#: usr/local/bin/kiro-chroot:427
 msgid "Not a disk partition:"
 msgstr "To nie jest partycja dysku:"
 
-#: usr/local/bin/kiro-chroot:389
+#: usr/local/bin/kiro-chroot:435
 msgid "Looking for installed systems"
 msgstr "Wyszukiwanie zainstalowanych systemów"
 
-#: usr/local/bin/kiro-chroot:394 usr/local/bin/kiro-enable-ssh:52
+#: usr/local/bin/kiro-chroot:440 usr/local/bin/kiro-enable-ssh:52
 #: usr/local/bin/kiro-fix-gpg-conf:46 usr/local/bin/kiro-fix-mirrors:46
 #: usr/local/bin/kiro-fix-pacman-conf:48 usr/local/bin/kiro-fix-pacman-keys:46
 #: usr/local/bin/kiro-get-mirrors:46 usr/local/bin/kiro-get-nemesis:48
 #: usr/local/bin/kiro-pci-latency:49 usr/local/bin/kiro-probe:51
 #: usr/local/bin/kiro-set-cores:46 usr/local/bin/kiro-set-cores-min1:47
-#: usr/local/bin/kiro-set-cores-min2:47 usr/local/bin/kiro-skell:139
-#: usr/local/bin/kiro-skell-all:140 usr/local/bin/kiro-which-vga:47
+#: usr/local/bin/kiro-set-cores-min2:47 usr/local/bin/kiro-skell:144
+#: usr/local/bin/kiro-skell-all:145 usr/local/bin/kiro-which-vga:47
 #: usr/local/bin/kiro-xlibre-swap:297
 msgid "Dry-run mode enabled — no changes will be made"
 msgstr "Tryb dry-run włączony — nic nie zostanie zmienione"
@@ -1109,29 +1163,29 @@ msgstr ""
 "Wykryto rdzeni: $numberofcores — ustawianie MAKEFLAGS na -j$targetcores "
 "(wolnych rdzeni: $RESERVE)."
 
-#: usr/local/bin/kiro-skell:110 usr/local/bin/kiro-skell-all:108
+#: usr/local/bin/kiro-skell:112 usr/local/bin/kiro-skell-all:110
 #: usr/local/lib/kiro-common.sh:361
 #, sh-format
 msgid "Would execute: $description"
 msgstr "Zostałoby wykonane: $description"
 
-#: usr/local/bin/kiro-skell:111 usr/local/bin/kiro-skell-all:109
+#: usr/local/bin/kiro-skell:113 usr/local/bin/kiro-skell-all:111
 #: usr/local/lib/kiro-common.sh:183 usr/local/lib/kiro-common.sh:362
 msgid "Command:"
 msgstr "Polecenie:"
 
-#: usr/local/bin/kiro-skell:121 usr/local/bin/kiro-skell-all:119
+#: usr/local/bin/kiro-skell:123 usr/local/bin/kiro-skell-all:121
 #, sh-format
 msgid "ERROR on line $line: $cmd"
 msgstr "BŁĄD w linii $line: $cmd"
 
-#: usr/local/bin/kiro-skell:148
+#: usr/local/bin/kiro-skell:153
 #, sh-format
 msgid "$NAME — restore default configuration from /etc/skel (fast backup)"
 msgstr ""
 "$NAME — przywraca domyślną konfigurację z /etc/skel (szybka kopia zapasowa)"
 
-#: usr/local/bin/kiro-skell:149
+#: usr/local/bin/kiro-skell:154
 #, sh-format
 msgid ""
 "$NAME copies /etc/skel to your home directory after backing up only the "
@@ -1141,14 +1195,14 @@ msgstr ""
 "zapasową tylko tych konfiguracji, które zostaną nadpisane — nie całego "
 "~/.config."
 
-#: usr/local/bin/kiro-skell:151 usr/local/bin/kiro-skell-all:152
+#: usr/local/bin/kiro-skell:156 usr/local/bin/kiro-skell-all:157
 #, sh-format
 msgid ""
 "New configurations often end up in /etc/skel — $NAME brings them into use."
 msgstr ""
 "Nowe konfiguracje często trafiają do /etc/skel — $NAME wprowadza je w życie."
 
-#: usr/local/bin/kiro-skell:153
+#: usr/local/bin/kiro-skell:158
 msgid ""
 "It backs up each ~/.config entry that /etc/skel/.config contains (date/time "
 "stamped), then overwrites your configs with everything in /etc/skel."
@@ -1157,12 +1211,12 @@ msgstr ""
 "skel/.config (z datą i godziną), a następnie nadpisuje konfiguracje "
 "wszystkim, co jest w /etc/skel."
 
-#: usr/local/bin/kiro-skell:155
+#: usr/local/bin/kiro-skell:160
 msgid "For a full ~/.config backup instead, use kiro-skell-all."
 msgstr ""
 "Aby wykonać pełną kopię zapasową ~/.config, użyj zamiast tego kiro-skell-all."
 
-#: usr/local/bin/kiro-skell:157 usr/local/bin/kiro-skell-all:156
+#: usr/local/bin/kiro-skell:162 usr/local/bin/kiro-skell-all:161
 #, sh-format
 msgid ""
 "Useful when a tiling WM is crashing — run $NAME in a terminal or TTY to "
@@ -1172,46 +1226,56 @@ msgstr ""
 "lub TTY, aby odzyskać sprawność."
 
 #. Translators: keep the answer keys (y/n) as they are; the script only accepts y or Y.
-#: usr/local/bin/kiro-skell:162 usr/local/bin/kiro-skell-all:161
+#: usr/local/bin/kiro-skell:167 usr/local/bin/kiro-skell-all:166
 msgid ""
 "Can we copy/paste the content from /etc/skel to your home directory? (y/n) "
 msgstr "Czy skopiować zawartość /etc/skel do katalogu domowego? (y/n) "
 
-#: usr/local/bin/kiro-skell:164 usr/local/bin/kiro-skell-all:163
+#: usr/local/bin/kiro-skell:169 usr/local/bin/kiro-skell-all:168
 msgid "Nothing has been changed."
 msgstr "Nic nie zostało zmienione."
 
-#: usr/local/bin/kiro-skell:176
+#: usr/local/bin/kiro-skell:181
 #, sh-format
 msgid "Backing up only the configs /etc/skel overwrites to $backup_dir"
 msgstr ""
 "Tworzenie kopii zapasowej tylko konfiguracji nadpisywanych przez /etc/skel w "
 "$backup_dir"
 
-#: usr/local/bin/kiro-skell:182
+#: usr/local/bin/kiro-skell:187
 #, sh-format
 msgid "backing up ~/.config/$name"
 msgstr "tworzenie kopii zapasowej ~/.config/$name"
 
-#: usr/local/bin/kiro-skell:187
+#: usr/local/bin/kiro-skell:192
 msgid "No /etc/skel/.config found — nothing to back up"
 msgstr "Nie znaleziono /etc/skel/.config — nic do objęcia kopią zapasową"
 
-#: usr/local/bin/kiro-skell:191 usr/local/bin/kiro-skell-all:175
+#: usr/local/bin/kiro-skell:199 usr/local/bin/kiro-skell-all:184
+#, sh-format
+msgid "backing up ~/$file"
+msgstr "tworzenie kopii zapasowej ~/$file"
+
+#: usr/local/bin/kiro-skell:206 usr/local/bin/kiro-skell-all:190
 msgid "Copying /etc/skel to home — be patient"
 msgstr "Kopiowanie /etc/skel do katalogu domowego — to potrwa chwilę"
 
-#: usr/local/bin/kiro-skell:194 usr/local/bin/kiro-skell-all:178
+#: usr/local/bin/kiro-skell:211 usr/local/bin/kiro-skell-all:195
+#, sh-format
+msgid "Your old settings are in $saved"
+msgstr "Twoje stare ustawienia znajdziesz w $saved"
+
+#: usr/local/bin/kiro-skell:212 usr/local/bin/kiro-skell-all:196
 #, sh-format
 msgid "$NAME done"
 msgstr "$NAME zakończono"
 
-#: usr/local/bin/kiro-skell-all:149
+#: usr/local/bin/kiro-skell-all:154
 #, sh-format
 msgid "$NAME — restore default configuration from /etc/skel"
 msgstr "$NAME — przywraca domyślną konfigurację z /etc/skel"
 
-#: usr/local/bin/kiro-skell-all:150
+#: usr/local/bin/kiro-skell-all:155
 #, sh-format
 msgid ""
 "$NAME copies /etc/skel to your home directory after making a backup of "
@@ -1220,7 +1284,7 @@ msgstr ""
 "$NAME kopiuje /etc/skel do katalogu domowego, wcześniej tworząc kopię "
 "zapasową ~/.config."
 
-#: usr/local/bin/kiro-skell-all:154
+#: usr/local/bin/kiro-skell-all:159
 msgid ""
 "It will make a backup of ~/.config with a date/time stamp, then overwrite "
 "your configs with what is in /etc/skel."
@@ -1228,7 +1292,7 @@ msgstr ""
 "Utworzy kopię zapasową ~/.config z datą i godziną, a następnie nadpisze "
 "konfiguracje zawartością /etc/skel."
 
-#: usr/local/bin/kiro-skell-all:172
+#: usr/local/bin/kiro-skell-all:177
 #, sh-format
 msgid "Making a backup of ~/.config to ~/.config-backup-$time"
 msgstr "Tworzenie kopii zapasowej ~/.config w ~/.config-backup-$time"

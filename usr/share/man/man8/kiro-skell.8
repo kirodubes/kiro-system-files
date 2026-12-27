@@ -6,6 +6,7 @@ kiro-skell \- copy /etc/skel to the home directory, backing up only the configs 
 [\fB\-h\fR|\fB\-\-help\fR]
 [\fB\-v\fR|\fB\-\-version\fR]
 [\fB\-d\fR|\fB\-\-dry\-run\fR]
+[\fB\-y\fR|\fB\-\-yes\fR]
 .SH DESCRIPTION
 .B kiro-skell
 copies the system skeleton directory
@@ -31,6 +32,14 @@ the fast default; for a complete
 backup, see
 .BR kiro-skell-all (8).
 .PP
+Files outside
+.I ~/.config
+that differ from the ones in
+.IR /etc/skel ,
+such as
+.IR ~/.bashrc ,
+are copied to the same folder.
+.PP
 The
 .I /etc/skel
 copy step itself is unchanged \(em it still overwrites everything.
@@ -53,6 +62,9 @@ Print a help message and exit.
 .TP
 .BR \-v ", " \-\-version
 Print version information and exit.
+.TP
+.BR \-y ", " \-\-yes
+Do not ask, go ahead.
 .TP
 .BR \-d ", " \-\-dry\-run
 Show what would be executed without making any changes.

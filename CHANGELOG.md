@@ -5,11 +5,13 @@
 ### What Changed
 - **New: `kiro-chroot`, also as "Kiro Chroot" in the Kiro Apps menu.** Your Kiro no longer starts? Start from the USB stick and open it. It finds your
   system, asks for the passphrase of an encrypted disk, and lets you choose (Erik): 1 repair it for me (update + kernels), 2 put the right NVIDIA driver
-  back, 3 take me inside, 4 only mount it on `/mnt`. It shows every command it runs, so you learn the way by hand.
+  back, 3 put the desktop settings of Kiro back (kiro-skell), 4 take me inside, 5 only mount it on `/mnt`. It shows every command it runs, so you learn the way by hand.
 - **You see where you are.** Inside your installed system the terminal has a dark purple background and its own prompt; after `exit` your colours return.
 - **Easier to run again.** Something still mounted on `/mnt`? It asks "Shall I unmount it for you?", Enter is enough. Arrow up brings the command back.
-  With 3 and 4 it lists the steps, and inside your system arrow up brings the long repair line and `kiro-hwd install`, so you don't type them. Encrypted disks are shown with their size: a swap partition is not needed for a repair, answer `n` there.
+  With 4 and 5 it lists the steps, and inside your system arrow up brings the long repair line and `kiro-hwd install`, so you don't type them. Encrypted disks are shown with their size: a swap partition is not needed for a repair, answer `n` there.
 - **It runs only from a USB stick.** On an installed system it explains what to do and stops: no password, no search, nothing changed.
+- **`kiro-skell` and `kiro-skell-all` make a complete backup.** They replaced files outside `~/.config`, such as `.bashrc`, without a copy. Every file they
+  replace is copied first now, and they say where the old settings are. New: `--yes` goes ahead without the question.
 - **`kiro-fix-pacman-conf` no longer switches the CachyOS repository on.** The default `pacman.conf` it restores had `[cachyos]` active, while the
   installer leaves it off. It is commented out now, as on a fresh install. ATT's reset button uses the same file.
 
@@ -17,6 +19,8 @@
 - Looks read-only (ext4 `noload`, xfs `norecovery`), btrfs subvolume `@` first; skips partitions in use. LUKS opens as `luks-<UUID>`, the name in the
   installed crypttab and fstab, so `mount -a` inside the chroot finds the rest. Stops when fstab has `/boot/efi` and it did not mount: kernels copied
   by `kernel-install` would go nowhere.
+- Choice 3 explains itself and asks first. It runs the `kiro-skell` of the USB stick as the chosen user, on the `/etc/skel` of the installed system: the
+  one installed there may be an older one with the smaller backup.
 - A repair tool only: no password reset and no way around encryption.
 - Tested in VMs on fresh v27.01.01 installs with deleted kernels and damaged initramfs, repaired and started again: BIOS + ext4 + GRUB, UEFI + btrfs +
   systemd-boot, the same encrypted, and encrypted + btrfs + GRUB on UEFI. KiroTux v26.12.24 with Limine too: btrfs, and encrypted ext4.

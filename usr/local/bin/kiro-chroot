@@ -200,15 +200,17 @@ choose_action() {
     echo
     echo "  ${BOLD}1${RESET}  $(_t "Repair it for me: update the system and put the kernels back")"
     echo "  ${BOLD}2${RESET}  $(_t "Put the right NVIDIA driver back")"
-    echo "  ${BOLD}3${RESET}  $(_t "Take me inside, I do the repair myself")"
-    echo "  ${BOLD}4${RESET}  $(_t "Only mount it on /mnt, I do the rest")"
+    echo "  ${BOLD}3${RESET}  $(_t "Put the desktop settings of Kiro back (kiro-skell)")"
+    echo "  ${BOLD}4${RESET}  $(_t "Take me inside, I do the repair myself")"
+    echo "  ${BOLD}5${RESET}  $(_t "Only mount it on /mnt, I do the rest")"
     echo
-    read -rp "$(_t "What do you want? [1-4]") " answer || answer=""
+    read -rp "$(_t "What do you want? [1-5]") " answer || answer=""
     case "${answer}" in
         1) ACTION=repair ;;
         2) ACTION=driver ;;
-        3) ACTION=inside ;;
-        4) ACTION=mount ;;
+        3) ACTION=skell ;;
+        4) ACTION=inside ;;
+        5) ACTION=mount ;;
         *) die "$(_t "That is not one of the numbers.")" ;;
     esac
     echo
@@ -218,7 +220,7 @@ choose_action() {
 # from an update that was cut off.
 prepare_pacman() {
     mapfile -t KERNELS < <(arch-chroot "${TARGET}" bash -c 'pacman -Qqo /usr/lib/modules/*/pkgbase' 2>/dev/null)
-    ((${#KERNELS[@]} > 0)) || die "$(_t "No installed kernel found to put back. Run kiro-chroot again and choose 3.")"
+    ((${#KERNELS[@]} > 0)) || die "$(_t "No installed kernel found to put back. Run kiro-chroot again and choose 4.")"
     [[ -e "${TARGET}/var/lib/pacman/db.lck" ]] && run rm "${TARGET}/var/lib/pacman/db.lck"
     return 0
 }
@@ -226,19 +228,19 @@ prepare_pacman() {
 finished() {
     sync
     log_success "$(_t "Done. Take out the USB stick and restart.")"
-    log_info "$(_t "Does it still not start? Then something else is wrong. Run kiro-chroot again and choose 3.")"
+    log_info "$(_t "Does it still not start? Then something else is wrong. Run kiro-chroot again and choose 4.")"
 }
 
 repair() {
     prepare_pacman
     run arch-chroot "${TARGET}" pacman -Syu "${KERNELS[@]}" \
-        || die "$(_t "The repair did not finish. See the messages above, or run kiro-chroot again and choose 3.")"
+        || die "$(_t "The repair did not finish. See the messages above, or run kiro-chroot again and choose 4.")"
     finished
 }
 
 repair_driver() {
     local found answer
-    [[ -x "${TARGET}/usr/bin/kiro-hwd" ]] || die "$(_t "That system has no kiro-hwd to choose the driver with. Run kiro-chroot again and choose 3.")"
+    [[ -x "${TARGET}/usr/bin/kiro-hwd" ]] || die "$(_t "That system has no kiro-hwd to choose the driver with. Run kiro-chroot again and choose 4.")"
     echo "${CYAN}  \$ arch-chroot ${TARGET} kiro-hwd detect${RESET}"
     found="$(LC_ALL=C arch-chroot "${TARGET}" kiro-hwd detect)" || found=""
     echo "${found}"
@@ -255,7 +257,7 @@ repair_driver() {
     # The kernels go in once more at the end: that makes the start-up files again, with every boot loader.
     run arch-chroot "${TARGET}" kiro-hwd install \
         && run arch-chroot "${TARGET}" pacman -S --noconfirm "${KERNELS[@]}" \
-        || die "$(_t "The repair did not finish. See the messages above, or run kiro-chroot again and choose 3.")"
+        || die "$(_t "The repair did not finish. See the messages above, or run kiro-chroot again and choose 4.")"
     finished
 }
 
@@ -280,6 +282,49 @@ enter_marked() {
 unmark() {
     [[ "${MARKED}" == true ]] && printf '\e]111\a'
     MARKED=false
+}
+
+choose_user() {
+    local users=() count i answer
+    mapfile -t users < <(awk -F: '$3 >= 1000 && $3 < 60000 && $7 !~ /(nologin|false)$/ {print $1}' "${TARGET}/etc/passwd")
+    count=${#users[@]}
+    ((count > 0)) || die "$(_t "That system has no user with a home folder.")"
+    USER_NAME="${users[0]}"
+    ((count == 1)) && return 0
+    echo
+    for i in "${!users[@]}"; do
+        echo "  ${BOLD}$((i + 1))${RESET}  ${users[i]}"
+    done
+    echo
+    read -rp "$(_tf 'For which user? [1-$count]') " answer || answer=""
+    [[ "${answer}" =~ ^[0-9]+$ ]] && ((answer >= 1 && answer <= count)) || die "$(_t "That is not one of the numbers.")"
+    USER_NAME="${users[answer - 1]}"
+}
+
+repair_desktop() {
+    local home answer skell=/usr/local/bin/kiro-skell
+    choose_user
+    home="$(awk -F: -v u="${USER_NAME}" '$1 == u {print $6}' "${TARGET}/etc/passwd")"
+    [[ -d "${TARGET}${home}" ]] || die "$(_t "That system has no user with a home folder.")"
+    echo
+    echo "${BOLD}$(_tf 'This puts the default desktop settings of Kiro back for $USER_NAME.')${RESET}"
+    echo
+    echo "  - $(_tf 'It copies the default settings of Kiro from /etc/skel to $home. They replace your settings of the same name: panel, keys, theme, terminal.')"
+    echo "  - $(_tf 'Backup first: everything it replaces is copied to a new folder in $home. Its name is .config-backup- with the date and time.')"
+    echo "  - $(_t "Your documents, pictures and other files are not touched.")"
+    echo "  - $(_t "Do you miss a setting afterwards? Copy it back from that folder.")"
+    echo
+    # Translators: keep [y/N] as it is, only y and n are accepted.
+    read -rp "$(_t "Go ahead? [y/N]") " answer || answer=n
+    [[ "${answer}" =~ ^[yY]$ ]] || die "$(_t "Nothing was changed.")"
+    # The kiro-skell of this USB stick, on their /etc/skel: the one in that system may be old and make a smaller backup.
+    echo "${CYAN}  \$ arch-chroot -u ${USER_NAME} ${TARGET} kiro-skell${RESET}"
+    if arch-chroot -u "${USER_NAME}" "${TARGET}" env HOME="${home}" USER="${USER_NAME}" LOGNAME="${USER_NAME}" \
+        bash -c "$(<"${skell}")" kiro-skell --yes; then
+        finished
+    else
+        die "$(_t "The repair did not finish. See the messages above, or run kiro-chroot again and choose 4.")"
+    fi
 }
 
 # The two repairs that solve most cases, shown as examples. The driver needs the first line after it: that one makes
@@ -353,9 +398,10 @@ main() {
         case "$1" in
             -h | --help)
                 show_help "$(basename "$0")" "$(_t "Step into an installed system that no longer starts, from the live USB stick")" \
-                    "[--help] [--version] [--repair | --driver | --inside | --mount] [/dev/sdXn]" \
+                    "[--help] [--version] [--repair | --driver | --skell | --inside | --mount] [/dev/sdXn]" \
                     "--repair             $(_t "Repair it for me: update the system and put the kernels back")
     --driver             $(_t "Put the right NVIDIA driver back")
+    --skell              $(_t "Put the desktop settings of Kiro back (kiro-skell)")
     --inside             $(_t "Take me inside, I do the repair myself")
     --mount              $(_t "Only mount it on /mnt, I do the rest")"
                 exit 0
@@ -365,7 +411,7 @@ main() {
                 exit 0
                 ;;
             -d | --dry-run) ACTION=dry-run ;;
-            --repair | --driver | --mount | --inside) ACTION="${1#--}" ;;
+            --repair | --driver | --skell | --mount | --inside) ACTION="${1#--}" ;;
             /dev/*) ROOT_DEVICE="$1" ;;
             *) die "$(_t "Unknown option:") $1" ;;
         esac
@@ -399,6 +445,7 @@ main() {
     case "${ACTION}" in
         repair) repair ;;
         driver) repair_driver ;;
+        skell) repair_desktop ;;
         mount) leave_mounted ;;
         *) step_inside ;;
     esac

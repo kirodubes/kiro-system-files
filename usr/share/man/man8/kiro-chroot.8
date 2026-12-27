@@ -6,7 +6,7 @@ kiro-chroot \- repair an installed system that no longer starts, from the live U
 [\fB\-h\fR|\fB\-\-help\fR]
 [\fB\-v\fR|\fB\-\-version\fR]
 [\fB\-d\fR|\fB\-\-dry\-run\fR]
-[\fB\-\-repair\fR|\fB\-\-driver\fR|\fB\-\-inside\fR|\fB\-\-mount\fR]
+[\fB\-\-repair\fR|\fB\-\-driver\fR|\fB\-\-skell\fR|\fB\-\-inside\fR|\fB\-\-mount\fR]
 [\fIPARTITION\fR]
 .SH DESCRIPTION
 .B kiro-chroot
@@ -22,19 +22,25 @@ Put the right NVIDIA driver back: shows the card and the driver
 .B kiro-hwd
 would choose, and asks before it updates the system and installs that driver.
 .IP 3. 4
+Put the desktop settings of Kiro back: for the user you choose, with
+.BR kiro-skell .
+It explains what it does, asks first, and copies everything it replaces to
+.I ~/.config-backup-<date>
+in that home folder.
+.IP 4. 4
 Take me inside: mounts it and gives you a shell in that system with
 .BR arch-chroot (8).
 Type
 .B exit
 to leave.
-.IP 4. 4
+.IP 5. 4
 Only mount it on
 .IR /mnt :
 everything in its
 .I /etc/fstab
 is mounted, such as the btrfs subvolumes and the EFI partition, and you do the rest.
 .PP
-After 1, 2 and 3 everything is unmounted and locked again. Every command that mounts, unlocks or repairs is shown.
+After 1 to 4 everything is unmounted and locked again. Every command that mounts, unlocks or repairs is shown.
 .PP
 Looking for systems is done read-only. Partitions that are in use are skipped.
 An encrypted partition opens only with its passphrase.
@@ -54,8 +60,8 @@ Print version information and exit.
 .BR \-d ", " \-\-dry\-run
 Only look for installed systems and list them.
 .TP
-.BR \-\-repair ", " \-\-driver ", " \-\-inside ", " \-\-mount
-Choose 1, 2, 3 or 4 beforehand, without the question.
+.BR \-\-repair ", " \-\-driver ", " \-\-skell ", " \-\-inside ", " \-\-mount
+Choose 1, 2, 3, 4 or 5 beforehand, without the question.
 .SH EXAMPLES
 Update the installed system and put its kernels back:
 .PP
