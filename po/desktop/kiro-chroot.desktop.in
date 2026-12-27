@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=Kiro Chroot
+GenericName=System Rescue
+Comment=Repair an installed system that no longer starts, from the USB stick
+Exec=alacritty --title "Kiro Chroot" -e bash -c "echo '\\$ kiro-chroot'; kiro-chroot; tail -n 1 ~/.bash_history 2>/dev/null | grep -qx kiro-chroot || echo kiro-chroot >> ~/.bash_history; exec bash"
+TryExec=kiro-chroot
+Icon=kiro
+Terminal=false
+Categories=System;X-Kiro-Apps;
+Keywords=kiro;chroot;rescue;repair;boot;kernel;

@@ -3,16 +3,13 @@
 ## 2026.12.27
 
 ### What Changed
+- **New: `kiro-chroot`, also as "Kiro Chroot" in the Kiro Apps menu.** Your Kiro no longer starts? Start from the USB stick and open it. It finds your
+  system, asks for the passphrase of an encrypted disk, and lets you choose (Erik): 1 repair it for me (update + kernels), 2 put the right NVIDIA driver
+  back, 3 take me inside, 4 only mount it on `/mnt`. It shows every command it runs, so you learn the way by hand.
+- **You see where you are.** Inside your installed system the terminal has a dark purple background and its own prompt; after `exit` your colours return.
+- **It runs only from a USB stick.** On an installed system it explains what to do and stops: no password, no search, nothing changed.
 - **`kiro-fix-pacman-conf` no longer switches the CachyOS repository on.** The default `pacman.conf` it restores had `[cachyos]` active, while the
   installer leaves it off. It is commented out now, as on a fresh install. ATT's reset button uses the same file.
-- **`kiro-chroot` lets you choose** (Erik): 1 repair it for me (update + kernels), 2 only mount it on `/mnt`, 3 take me inside. There is more that can be
-  wrong than kernels, so 2 and 3 leave the repair to you. It shows every command it runs, so you learn the way by hand. New: `--dry-run`, and `--repair`,
-  `--mount`, `--inside` to skip the question. It mounts on `/mnt` now, as in every guide.
-- **`kiro-chroot` explains itself on a running system.** It skips the system in use and then only said that it found nothing. Now it says to start from
-  the USB stick.
-- **New: `kiro-chroot` gets your own system back when it no longer starts.** Start from the Kiro USB stick and type `kiro-chroot`: it finds the
-  installed system, asks for the passphrase of an encrypted disk, mounts everything and steps inside, ready for the repair. Type `exit` and it
-  unmounts and locks it all again. The Kiro Wiki page for this moment: https://kiroproject.be/wiki/system-wont-boot.html
 
 ### Technical Details
 - Looks read-only (ext4 `noload`, xfs `norecovery`), btrfs subvolume `@` first; skips partitions in use. LUKS opens as `luks-<UUID>`, the name in the
@@ -24,7 +21,7 @@
 - Messages translated into the 13 languages the other scripts have.
 
 ### Files Modified
-- `usr/local/bin/kiro-chroot`, `usr/share/man/man8/kiro-chroot.8`, `README.md`, `po/`, `usr/share/locale/`
+- `usr/local/bin/kiro-chroot`, `po/desktop/kiro-chroot.desktop.in`, `usr/share/applications/kiro-chroot.desktop`, `usr/share/man/man8/kiro-chroot.8`, `README.md`, `po/`, `usr/share/locale/`
 - `usr/local/share/kiro/pacman.conf`
 
 ## 2026.12.25
