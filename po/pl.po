@@ -379,7 +379,7 @@ msgid "Continue building $pkgbase anyway? [y/N]"
 msgstr "Mimo to kontynuować budowanie $pkgbase? [y/N]"
 
 #: usr/local/bin/kiro-aur-check:200 usr/local/bin/kiro-aur-check-notice:111
-#: usr/local/bin/kiro-calamares-log:177 usr/local/bin/kiro-chroot:909
+#: usr/local/bin/kiro-calamares-log:177 usr/local/bin/kiro-chroot:959
 #: usr/local/bin/kiro-diag:388 usr/local/bin/kiro-enable-ssh:55
 #: usr/local/bin/kiro-fix-gpg-conf:49 usr/local/bin/kiro-fix-mirrors:49
 #: usr/local/bin/kiro-fix-pacman-conf:51 usr/local/bin/kiro-fix-pacman-keys:49
@@ -508,8 +508,8 @@ msgstr "Otwórz tam terminal i wpisz:"
 msgid "Unknown command? First type:"
 msgstr "Nieznane polecenie? Najpierw wpisz:"
 
-#: usr/local/bin/kiro-chroot:171 usr/local/bin/kiro-chroot:708
-#: usr/local/bin/kiro-chroot:775 usr/local/bin/kiro-chroot:879
+#: usr/local/bin/kiro-chroot:171 usr/local/bin/kiro-chroot:758
+#: usr/local/bin/kiro-chroot:825 usr/local/bin/kiro-chroot:929
 msgid "Nothing was changed."
 msgstr "Nic nie zmieniono."
 
@@ -522,8 +522,8 @@ msgstr "Nie znaleziono zainstalowanego systemu opartego na Archu."
 msgid "Which system? [1-$count]"
 msgstr "Który system? [1-$count]"
 
-#: usr/local/bin/kiro-chroot:189 usr/local/bin/kiro-chroot:242
-#: usr/local/bin/kiro-chroot:756
+#: usr/local/bin/kiro-chroot:189 usr/local/bin/kiro-chroot:243
+#: usr/local/bin/kiro-chroot:806
 msgid "That is not one of the numbers."
 msgstr "To nie jest żadna z dostępnych liczb."
 
@@ -543,89 +543,121 @@ msgid ""
 msgstr ""
 "Nie udało się zamontować partycji EFI tego systemu. Niczego nie zmieniono."
 
-#: usr/local/bin/kiro-chroot:229 usr/local/bin/kiro-chroot:895
+#: usr/local/bin/kiro-chroot:229 usr/local/bin/kiro-chroot:945
 msgid ""
 "Repair it for me: update the system, put the kernels and the boot loader back"
 msgstr ""
 "Napraw to za mnie: zaktualizuj system, przywróć jądra i program rozruchowy"
 
-#: usr/local/bin/kiro-chroot:230 usr/local/bin/kiro-chroot:896
+#: usr/local/bin/kiro-chroot:230
+msgid ""
+"Also checks: disk space, damaged packages, package keys, fstab, login "
+"screen, start order"
+msgstr ""
+"Sprawdza też: ilość wolnego miejsca na dysku, uszkodzone pakiety, klucze "
+"pakietów, fstab, ekran logowania, kolejność uruchamiania"
+
+#: usr/local/bin/kiro-chroot:231 usr/local/bin/kiro-chroot:946
 msgid "Put the right NVIDIA driver back"
 msgstr "Przywróć właściwy sterownik NVIDIA"
 
-#: usr/local/bin/kiro-chroot:231 usr/local/bin/kiro-chroot:897
+#: usr/local/bin/kiro-chroot:232 usr/local/bin/kiro-chroot:947
 msgid "Put the desktop settings of Kiro back (kiro-skell)"
 msgstr "Przywróć ustawienia pulpitu Kiro (kiro-skell)"
 
-#: usr/local/bin/kiro-chroot:232 usr/local/bin/kiro-chroot:898
+#: usr/local/bin/kiro-chroot:233 usr/local/bin/kiro-chroot:948
 msgid "Take me inside, I do the repair myself"
 msgstr "Wejdź do systemu, naprawię go samodzielnie"
 
-#: usr/local/bin/kiro-chroot:233 usr/local/bin/kiro-chroot:899
+#: usr/local/bin/kiro-chroot:234 usr/local/bin/kiro-chroot:949
 msgid "Only mount it on /mnt, I do the rest"
 msgstr "Tylko zamontuj go w /mnt, resztę zrobię samodzielnie"
 
-#: usr/local/bin/kiro-chroot:235
+#: usr/local/bin/kiro-chroot:236
 msgid "What do you want? [1-5]"
 msgstr "Co chcesz zrobić? [1-5]"
 
-#: usr/local/bin/kiro-chroot:273
+#: usr/local/bin/kiro-chroot:274
 msgid ""
 "No installed kernel found to put back. Run kiro-chroot again and choose 4."
 msgstr ""
 "Nie znaleziono zainstalowanego jądra do przywrócenia. Uruchom ponownie kiro-"
 "chroot i wybierz 4."
 
-#: usr/local/bin/kiro-chroot:338
+#: usr/local/bin/kiro-chroot:289
+msgid "Removed what interrupted downloads left behind"
+msgstr "Usunięto pozostałości po przerwanych pobraniach"
+
+#: usr/local/bin/kiro-chroot:301
+msgid "Damaged package lists, they are downloaded again:"
+msgstr "Uszkodzone listy pakietów są pobierane ponownie:"
+
+#: usr/local/bin/kiro-chroot:308
+msgid "Downloaded damaged package lists again"
+msgstr "Ponownie pobrano uszkodzone listy pakietów"
+
+#: usr/local/bin/kiro-chroot:323
+msgid ""
+"A downloaded package was damaged and is removed. Once more, with a new "
+"download."
+msgstr ""
+"Pobrany pakiet był uszkodzony i został usunięty. Ponawiamy próbę, pobierając "
+"go na nowo."
+
+#: usr/local/bin/kiro-chroot:325
+msgid "Downloaded a damaged package again"
+msgstr "Ponownie pobrano uszkodzony pakiet"
+
+#: usr/local/bin/kiro-chroot:388
 msgid "The boot loader is gone. Putting it back."
 msgstr "Brakuje programu rozruchowego. Przywracam go."
 
-#: usr/local/bin/kiro-chroot:389
+#: usr/local/bin/kiro-chroot:439
 msgid "MISSING"
 msgstr "BRAK"
 
-#: usr/local/bin/kiro-chroot:393
+#: usr/local/bin/kiro-chroot:443
 msgid "Summary"
 msgstr "Podsumowanie"
 
-#: usr/local/bin/kiro-chroot:394
+#: usr/local/bin/kiro-chroot:444
 msgid "System:"
 msgstr "System:"
 
-#: usr/local/bin/kiro-chroot:397 usr/local/bin/kiro-chroot:400
-#: usr/local/bin/kiro-chroot:402
+#: usr/local/bin/kiro-chroot:447 usr/local/bin/kiro-chroot:450
+#: usr/local/bin/kiro-chroot:452
 msgid "Boot loader:"
 msgstr "Program rozruchowy:"
 
-#: usr/local/bin/kiro-chroot:400 usr/local/bin/kiro-chroot:416
+#: usr/local/bin/kiro-chroot:450 usr/local/bin/kiro-chroot:466
 msgid "put back"
 msgstr "przywrócony"
 
-#: usr/local/bin/kiro-chroot:402 usr/local/bin/kiro-chroot:408
+#: usr/local/bin/kiro-chroot:452 usr/local/bin/kiro-chroot:458
 msgid "in place"
 msgstr "na miejscu"
 
-#: usr/local/bin/kiro-chroot:408 usr/local/bin/kiro-chroot:410
+#: usr/local/bin/kiro-chroot:458 usr/local/bin/kiro-chroot:460
 msgid "Kernel:"
 msgstr "Jądro:"
 
-#: usr/local/bin/kiro-chroot:416 usr/local/bin/kiro-chroot:418
+#: usr/local/bin/kiro-chroot:466 usr/local/bin/kiro-chroot:468
 msgid "Driver:"
 msgstr "Sterownik:"
 
-#: usr/local/bin/kiro-chroot:423
+#: usr/local/bin/kiro-chroot:473
 msgid "Desktop settings:"
 msgstr "Ustawienia pulpitu:"
 
-#: usr/local/bin/kiro-chroot:424
+#: usr/local/bin/kiro-chroot:474
 msgid "Your old settings:"
 msgstr "Twoje stare ustawienia:"
 
-#: usr/local/bin/kiro-chroot:428
+#: usr/local/bin/kiro-chroot:478
 msgid "Updated packages:"
 msgstr "Zaktualizowane pakiety:"
 
-#: usr/local/bin/kiro-chroot:449
+#: usr/local/bin/kiro-chroot:499
 msgid ""
 "Not everything is in place yet. See the messages above, or run kiro-chroot "
 "again and choose 4."
@@ -633,16 +665,16 @@ msgstr ""
 "Nie wszystko jest jeszcze na miejscu. Zobacz komunikaty powyżej albo "
 "ponownie uruchom kiro-chroot i wybierz 4."
 
-#: usr/local/bin/kiro-chroot:451
+#: usr/local/bin/kiro-chroot:501
 msgid "Not everything is in place yet. Run kiro-chroot again and choose 1."
 msgstr ""
 "Nie wszystko jest jeszcze gotowe. Uruchom ponownie kiro-chroot i wybierz 1."
 
-#: usr/local/bin/kiro-chroot:457
+#: usr/local/bin/kiro-chroot:507
 msgid "Done. Take out the USB stick and restart."
 msgstr "Gotowe. Wyjmij USB i uruchom ponownie."
 
-#: usr/local/bin/kiro-chroot:458
+#: usr/local/bin/kiro-chroot:508
 msgid ""
 "Does it still not start? Then something else is wrong. Run kiro-chroot again "
 "and choose 4."
@@ -650,7 +682,7 @@ msgstr ""
 "Nadal się nie uruchamia? W takim razie problem leży gdzie indziej. Uruchom "
 "ponownie kiro-chroot i wybierz 4."
 
-#: usr/local/bin/kiro-chroot:463
+#: usr/local/bin/kiro-chroot:513
 msgid ""
 "The repair did not finish. See the messages above, or run kiro-chroot again "
 "and choose 4."
@@ -658,11 +690,11 @@ msgstr ""
 "Naprawa nie została ukończona. Sprawdź komunikaty powyżej albo uruchom "
 "ponownie kiro-chroot i wybierz 4."
 
-#: usr/local/bin/kiro-chroot:473
+#: usr/local/bin/kiro-chroot:523
 msgid "Shall I repair it? [Y/n]"
 msgstr "Naprawić to? [Y/n]"
 
-#: usr/local/bin/kiro-chroot:485
+#: usr/local/bin/kiro-chroot:535
 #, sh-format
 msgid ""
 "The file system on $device has errors. Copy your files to another disk "
@@ -671,14 +703,14 @@ msgstr ""
 "System plików na $device zawiera błędy. Najpierw skopiuj pliki na inny dysk, "
 "a potem uruchom: e2fsck -f $device"
 
-#: usr/local/bin/kiro-chroot:488
+#: usr/local/bin/kiro-chroot:538
 #, sh-format
 msgid ""
 "The disk $disk reports that it is failing. Copy your files to another disk "
 "now."
 msgstr "Dysk $disk zgłasza, że ulega awarii. Skopiuj teraz pliki na inny dysk."
 
-#: usr/local/bin/kiro-chroot:496
+#: usr/local/bin/kiro-chroot:546
 msgid ""
 "The btrfs file system has counted disk errors. Copy your files to another "
 "disk first, then run: btrfs scrub start -B /"
@@ -686,16 +718,16 @@ msgstr ""
 "System plików btrfs wykrył błędy dysku. Najpierw skopiuj pliki na inny dysk, "
 "a potem uruchom: btrfs scrub start -B /"
 
-#: usr/local/bin/kiro-chroot:514
+#: usr/local/bin/kiro-chroot:564
 msgid "/etc/fstab has a line for a partition that is not there:"
 msgstr ""
 "W pliku /etc/fstab znajduje się wpis dotyczący nieistniejącej partycji:"
 
-#: usr/local/bin/kiro-chroot:525
+#: usr/local/bin/kiro-chroot:575
 msgid "Shall I switch this line off? [Y/n]"
 msgstr "Wyłączyć ten wpis? [Y/n]"
 
-#: usr/local/bin/kiro-chroot:555
+#: usr/local/bin/kiro-chroot:605
 #, sh-format
 msgid ""
 "The disk is almost full. Downloaded packages that are no longer needed take "
@@ -704,15 +736,15 @@ msgstr ""
 "Na dysku prawie nie ma już miejsca. Pobrane, niepotrzebne już pakiety "
 "zajmują $size."
 
-#: usr/local/bin/kiro-chroot:556 usr/local/bin/kiro-chroot:573
+#: usr/local/bin/kiro-chroot:606 usr/local/bin/kiro-chroot:623
 msgid "Shall I remove them? [Y/n]"
 msgstr "Usunąć je? [Y/n]"
 
-#: usr/local/bin/kiro-chroot:558
+#: usr/local/bin/kiro-chroot:608
 msgid "Emptied the pacman cache"
 msgstr "Wyczyszczono pamięć podręczną pacmana"
 
-#: usr/local/bin/kiro-chroot:561
+#: usr/local/bin/kiro-chroot:611
 msgid ""
 "The disk is still almost full. Remove or move large files, or the update may "
 "not fit."
@@ -720,18 +752,18 @@ msgstr ""
 "Na dysku nadal prawie nie ma miejsca. Usuń lub przenieś duże pliki, bo "
 "aktualizacja może się nie zmieścić."
 
-#: usr/local/bin/kiro-chroot:572
+#: usr/local/bin/kiro-chroot:622
 msgid ""
 "The EFI partition is almost full. These old kernels are no longer installed:"
 msgstr ""
 "Na partycji EFI prawie nie ma już miejsca. Te stare jądra nie są już "
 "zainstalowane:"
 
-#: usr/local/bin/kiro-chroot:578
+#: usr/local/bin/kiro-chroot:628
 msgid "Removed old kernels from the EFI partition"
 msgstr "Usunięto stare jądra z partycji EFI"
 
-#: usr/local/bin/kiro-chroot:586
+#: usr/local/bin/kiro-chroot:636
 msgid ""
 "The keys that prove packages are genuine are old or missing. They are "
 "renewed first."
@@ -739,48 +771,48 @@ msgstr ""
 "Klucze potwierdzające autentyczność pakietów są nieaktualne lub ich brakuje. "
 "Najpierw zostaną odnowione."
 
-#: usr/local/bin/kiro-chroot:591
+#: usr/local/bin/kiro-chroot:641
 msgid "Renewed the package keys"
 msgstr "Odnowiono klucze pakietów"
 
-#: usr/local/bin/kiro-chroot:597
+#: usr/local/bin/kiro-chroot:647
 msgid "Looking for damaged packages..."
 msgstr "Wyszukiwanie uszkodzonych pakietów..."
 
-#: usr/local/bin/kiro-chroot:600
+#: usr/local/bin/kiro-chroot:650
 msgid "Damaged packages:"
 msgstr "Uszkodzone pakiety:"
 
-#: usr/local/bin/kiro-chroot:631
+#: usr/local/bin/kiro-chroot:681
 msgid "Damaged, but in no repository, so install them again yourself:"
 msgstr ""
 "Uszkodzone pakiety, których nie ma w żadnym repozytorium — zainstaluj je "
 "ponownie ręcznie:"
 
-#: usr/local/bin/kiro-chroot:640
+#: usr/local/bin/kiro-chroot:690
 msgid "Installed damaged packages again:"
 msgstr "Ponownie zainstalowane uszkodzone pakiety:"
 
-#: usr/local/bin/kiro-chroot:653
+#: usr/local/bin/kiro-chroot:703
 msgid "No login screen is switched on, so only text appears after the start."
 msgstr ""
 "Ekran logowania nie jest włączony, więc po uruchomieniu systemu zobaczysz "
 "tylko tekst."
 
-#: usr/local/bin/kiro-chroot:656
+#: usr/local/bin/kiro-chroot:706
 msgid "Login screen:"
 msgstr "Ekran logowania:"
 
-#: usr/local/bin/kiro-chroot:672
+#: usr/local/bin/kiro-chroot:722
 msgid "Windows has put itself first, so this computer starts Windows."
 msgstr ""
 "Windows przestawił się na pierwsze miejsce, więc komputer uruchamia Windows."
 
-#: usr/local/bin/kiro-chroot:676
+#: usr/local/bin/kiro-chroot:726
 msgid "This system starts first again, before Windows"
 msgstr "Ten system znów uruchamia się jako pierwszy, przed Windowsem"
 
-#: usr/local/bin/kiro-chroot:695
+#: usr/local/bin/kiro-chroot:745
 msgid ""
 "That system has no kiro-hwd to choose the driver with. Run kiro-chroot again "
 "and choose 4."
@@ -788,7 +820,7 @@ msgstr ""
 "W tym systemie nie ma programu kiro-hwd do wyboru sterownika. Uruchom "
 "ponownie kiro-chroot i wybierz 4."
 
-#: usr/local/bin/kiro-chroot:702
+#: usr/local/bin/kiro-chroot:752
 msgid ""
 "There is no separate driver to install for this computer. The drivers for "
 "AMD, Intel and older NVIDIA cards come with the update: run kiro-chroot "
@@ -799,29 +831,29 @@ msgstr ""
 "kiro-chroot i wybierz 1."
 
 #. Translators: keep [y/N] as it is, only y and n are accepted.
-#: usr/local/bin/kiro-chroot:707
+#: usr/local/bin/kiro-chroot:757
 msgid "Update the system and install this driver? [y/N]"
 msgstr "Zaktualizować system i zainstalować ten sterownik? [y/N]"
 
-#: usr/local/bin/kiro-chroot:724
+#: usr/local/bin/kiro-chroot:774
 msgid "INSIDE YOUR INSTALLED SYSTEM"
 msgstr "W ZAINSTALOWANYM SYSTEMIE"
 
-#: usr/local/bin/kiro-chroot:747 usr/local/bin/kiro-chroot:764
+#: usr/local/bin/kiro-chroot:797 usr/local/bin/kiro-chroot:814
 msgid "That system has no user with a home folder."
 msgstr "Ten system nie ma użytkownika z katalogiem domowym."
 
-#: usr/local/bin/kiro-chroot:755
+#: usr/local/bin/kiro-chroot:805
 #, sh-format
 msgid "For which user? [1-$count]"
 msgstr "Dla którego użytkownika? [1-$count]"
 
-#: usr/local/bin/kiro-chroot:766
+#: usr/local/bin/kiro-chroot:816
 #, sh-format
 msgid "This puts the default desktop settings of Kiro back for $USER_NAME."
 msgstr "Przywraca domyślne ustawienia pulpitu Kiro dla $USER_NAME."
 
-#: usr/local/bin/kiro-chroot:768
+#: usr/local/bin/kiro-chroot:818
 #, sh-format
 msgid ""
 "It copies the default settings of Kiro from /etc/skel to $home. They replace "
@@ -830,7 +862,7 @@ msgstr ""
 "Kopiuje domyślne ustawienia Kiro z /etc/skel do $home. Zastępują one "
 "ustawienia o tych samych nazwach: panel, klawisze, motyw, terminal."
 
-#: usr/local/bin/kiro-chroot:769
+#: usr/local/bin/kiro-chroot:819
 #, sh-format
 msgid ""
 "Backup first: everything it replaces is copied to a new folder in $home. Its "
@@ -840,39 +872,39 @@ msgstr ""
 "skopiowane do nowego folderu w $home. Nazwa folderu zaczyna się od .config-"
 "backup- i zawiera datę oraz godzinę."
 
-#: usr/local/bin/kiro-chroot:770
+#: usr/local/bin/kiro-chroot:820
 msgid "Your documents, pictures and other files are not touched."
 msgstr "Twoje dokumenty, zdjęcia i inne pliki pozostaną bez zmian."
 
-#: usr/local/bin/kiro-chroot:771
+#: usr/local/bin/kiro-chroot:821
 msgid "Do you miss a setting afterwards? Copy it back from that folder."
 msgstr ""
 "Jeśli później zabraknie Ci jakiegoś ustawienia, skopiuj je z powrotem z tego "
 "folderu."
 
 #. Translators: keep [y/N] as it is, only y and n are accepted.
-#: usr/local/bin/kiro-chroot:774
+#: usr/local/bin/kiro-chroot:824
 msgid "Go ahead? [y/N]"
 msgstr "Kontynuować? [y/N]"
 
-#: usr/local/bin/kiro-chroot:791
+#: usr/local/bin/kiro-chroot:841
 msgid "Put the boot loader back first:"
 msgstr "Najpierw przywróć program rozruchowy:"
 
-#: usr/local/bin/kiro-chroot:792
+#: usr/local/bin/kiro-chroot:842
 msgid "Update it and put the kernels back:"
 msgstr "Zaktualizuj to i przywróć jądra:"
 
-#: usr/local/bin/kiro-chroot:794
+#: usr/local/bin/kiro-chroot:844
 msgid "Put the right NVIDIA driver back, then also run the line above:"
 msgstr ""
 "Przywróć właściwy sterownik NVIDIA, a potem uruchom też polecenie powyżej:"
 
-#: usr/local/bin/kiro-chroot:797
+#: usr/local/bin/kiro-chroot:847
 msgid "Put the boot loader back:"
 msgstr "Przywróć program rozruchowy:"
 
-#: usr/local/bin/kiro-chroot:833
+#: usr/local/bin/kiro-chroot:883
 msgid ""
 "You are now inside your installed system. Nothing is repaired yet: now it is "
 "your turn."
@@ -880,48 +912,48 @@ msgstr ""
 "Znajdujesz się teraz w swoim zainstalowanym systemie. Nic nie zostało "
 "jeszcze naprawione: teraz twoja kolej."
 
-#: usr/local/bin/kiro-chroot:835 usr/local/bin/kiro-chroot:861
+#: usr/local/bin/kiro-chroot:885 usr/local/bin/kiro-chroot:911
 msgid "Repair it, for example (arrow up brings these lines):"
 msgstr ""
 "Napraw to, na przykład (naciśnij strzałkę w górę, aby przywołać te linie):"
 
-#: usr/local/bin/kiro-chroot:837 usr/local/bin/kiro-chroot:863
+#: usr/local/bin/kiro-chroot:887 usr/local/bin/kiro-chroot:913
 msgid "Leave:"
 msgstr "Wyjdź:"
 
-#: usr/local/bin/kiro-chroot:838 usr/local/bin/kiro-chroot:868
+#: usr/local/bin/kiro-chroot:888 usr/local/bin/kiro-chroot:918
 msgid "Restart without the USB stick."
 msgstr "Uruchom ponownie system bez pamięci USB."
 
-#: usr/local/bin/kiro-chroot:840 usr/local/bin/kiro-chroot:870
+#: usr/local/bin/kiro-chroot:890 usr/local/bin/kiro-chroot:920
 msgid "More help:"
 msgstr "Więcej pomocy:"
 
-#: usr/local/bin/kiro-chroot:850
+#: usr/local/bin/kiro-chroot:900
 msgid "Take out the USB stick and restart."
 msgstr "Wyjmij pamięć USB i uruchom ponownie."
 
-#: usr/local/bin/kiro-chroot:858
+#: usr/local/bin/kiro-chroot:908
 msgid ""
 "Your system is mounted on /mnt. Nothing is repaired yet: now it is your turn."
 msgstr ""
 "Twój system jest zamontowany w /mnt. Nic nie zostało jeszcze naprawione: "
 "teraz twoja kolej."
 
-#: usr/local/bin/kiro-chroot:860
+#: usr/local/bin/kiro-chroot:910
 msgid "Step inside:"
 msgstr "Wejdź do systemu:"
 
-#: usr/local/bin/kiro-chroot:864
+#: usr/local/bin/kiro-chroot:914
 msgid "Unmount it:"
 msgstr "Odmontuj go:"
 
 #. Translators: keep [Y/n] as it is, only y and n are accepted.
-#: usr/local/bin/kiro-chroot:878
+#: usr/local/bin/kiro-chroot:928
 msgid "Something is still mounted on /mnt. Shall I unmount it for you? [Y/n]"
 msgstr "Coś nadal jest zamontowane w /mnt. Mam to odmontować? [Y/n]"
 
-#: usr/local/bin/kiro-chroot:881
+#: usr/local/bin/kiro-chroot:931
 msgid ""
 "It is still in use. Close the other terminals that work in it, then run kiro-"
 "chroot again."
@@ -929,22 +961,22 @@ msgstr ""
 "Nadal jest używane. Zamknij pozostałe terminale, które z niego korzystają, a "
 "potem ponownie uruchom kiro-chroot."
 
-#: usr/local/bin/kiro-chroot:893
+#: usr/local/bin/kiro-chroot:943
 msgid ""
 "Step into an installed system that no longer starts, from the live USB stick"
 msgstr ""
 "Wejdź z poziomu live USB do zainstalowanego systemu, który przestał się "
 "uruchamiać"
 
-#: usr/local/bin/kiro-chroot:920
+#: usr/local/bin/kiro-chroot:970
 msgid "Not a disk partition:"
 msgstr "To nie jest partycja dysku:"
 
-#: usr/local/bin/kiro-chroot:928
+#: usr/local/bin/kiro-chroot:978
 msgid "Looking for installed systems"
 msgstr "Wyszukiwanie zainstalowanych systemów"
 
-#: usr/local/bin/kiro-chroot:933 usr/local/bin/kiro-enable-ssh:52
+#: usr/local/bin/kiro-chroot:983 usr/local/bin/kiro-enable-ssh:52
 #: usr/local/bin/kiro-fix-gpg-conf:46 usr/local/bin/kiro-fix-mirrors:46
 #: usr/local/bin/kiro-fix-pacman-conf:48 usr/local/bin/kiro-fix-pacman-keys:46
 #: usr/local/bin/kiro-get-mirrors:46 usr/local/bin/kiro-get-nemesis:48

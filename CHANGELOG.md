@@ -14,8 +14,13 @@
   replace is copied first now, and they say where the old settings are. New: `--yes` goes ahead without the question.
 - **`kiro-fix-pacman-conf` no longer switches the CachyOS repository on.** The default `pacman.conf` it restores had `[cachyos]` active, while the
   installer leaves it off. It is commented out now, as on a fresh install. ATT's reset button uses the same file.
+- **`kiro-chroot` also repairs what a broken download left behind** (Erik). It removes the `download-…` folders in pacman's cache, downloads damaged package lists again,
+  and when a downloaded package is damaged it goes on by itself: pacman deletes that file and stops, so the step runs once more.
 
 ### Technical Details
+- Damaged downloads: the second try only comes when a package left the cache during the first one, so any other error is not tried twice; answer `n` and it stops. A list is
+  damaged when `bsdtar` can't read it or it is empty; pacman itself keeps such a list until the server has a newer one. Only `download-??????` folders are removed.
+  Tested on a small separate Arch system: each fault made on purpose, questions answered in a real terminal, and a system whose own pacman no longer runs.
 - Looks read-only (ext4 `noload`, xfs `norecovery`), btrfs subvolume `@` first; skips partitions in use. LUKS opens as `luks-<UUID>`, the name in the
   installed crypttab and fstab, so `mount -a` inside the chroot finds the rest. Stops when fstab has `/boot/efi` and it did not mount: kernels copied
   by `kernel-install` would go nowhere.
@@ -24,6 +29,7 @@
 - Also with all of `/boot` emptied, on computers without UEFI (GRUB goes back on the disk), and from a USB stick that started the old way: GRUB then gets
   `--no-nvram`, or it stops half way. The processor updates (`intel-ucode`, `amd-ucode`) go in again when their file is gone.
 - Tested in VMs, each one repaired with choice 1 and started again: systemd-boot, Limine (btrfs), GRUB with UEFI, GRUB without UEFI.
+- The menu has a second line under choice 1 that says what else it checks (Erik).
 - Choice 1 looks at everything first and asks before each repair (Erik: "all of them sound good"): disk or EFI partition full (pacman cache, kernels
   that are no longer installed), damaged packages after a power cut, old or missing package keys, `/etc/fstab` lines for partitions that are gone,
   login screen switched off, Windows first in the start order. Errors on the disk are only reported: repairing a file system can lose files.
