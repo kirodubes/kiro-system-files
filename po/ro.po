@@ -380,7 +380,7 @@ msgid "Continue building $pkgbase anyway? [y/N]"
 msgstr "Continui totuși compilarea $pkgbase? [y/N]"
 
 #: usr/local/bin/kiro-aur-check:200 usr/local/bin/kiro-aur-check-notice:111
-#: usr/local/bin/kiro-calamares-log:177 usr/local/bin/kiro-chroot:660
+#: usr/local/bin/kiro-calamares-log:177 usr/local/bin/kiro-chroot:909
 #: usr/local/bin/kiro-diag:388 usr/local/bin/kiro-enable-ssh:55
 #: usr/local/bin/kiro-fix-gpg-conf:49 usr/local/bin/kiro-fix-mirrors:49
 #: usr/local/bin/kiro-fix-pacman-conf:51 usr/local/bin/kiro-fix-pacman-keys:49
@@ -470,7 +470,7 @@ msgstr "Avertismente"
 msgid "Errors / tracebacks"
 msgstr "Erori / traceback-uri"
 
-#: usr/local/bin/kiro-chroot:73
+#: usr/local/bin/kiro-chroot:76
 msgid ""
 "The system is still in use. Close other terminals that work in it, then "
 "restart the computer."
@@ -479,157 +479,157 @@ msgstr ""
 "sistemul, apoi repornește calculatorul."
 
 #. Translators: keep [y/N] as it is, only y and n are accepted.
-#: usr/local/bin/kiro-chroot:143
+#: usr/local/bin/kiro-chroot:146
 #, sh-format
 msgid "$label is encrypted. Unlock it? [y/N]"
 msgstr "$label este criptat. Deblochezi? [y/N]"
 
-#: usr/local/bin/kiro-chroot:151
+#: usr/local/bin/kiro-chroot:154
 msgid "The disk could not be unlocked."
 msgstr "Discul nu a putut fi deblocat."
 
-#: usr/local/bin/kiro-chroot:160
+#: usr/local/bin/kiro-chroot:163
 msgid "You are in your own running system: there is nothing to rescue here."
 msgstr ""
 "Ești în propriul sistem, care funcționează: nu ai nimic de recuperat aici."
 
-#: usr/local/bin/kiro-chroot:162
+#: usr/local/bin/kiro-chroot:165
 msgid "kiro-chroot is for a computer that no longer starts. When that happens:"
 msgstr ""
 "kiro-chroot este destinat unui calculator care nu mai pornește. Când se "
 "întâmplă asta:"
 
-#: usr/local/bin/kiro-chroot:164
+#: usr/local/bin/kiro-chroot:167
 msgid "Start the computer from your Kiro USB stick."
 msgstr "Pornește calculatorul de pe stickul tău USB Kiro."
 
-#: usr/local/bin/kiro-chroot:165
+#: usr/local/bin/kiro-chroot:168
 msgid "Open a terminal there and type:"
 msgstr "Acolo, deschide un terminal și tastează:"
 
-#: usr/local/bin/kiro-chroot:166
+#: usr/local/bin/kiro-chroot:169
 msgid "Unknown command? First type:"
 msgstr "Comandă necunoscută? Tastează mai întâi:"
 
-#: usr/local/bin/kiro-chroot:168 usr/local/bin/kiro-chroot:459
-#: usr/local/bin/kiro-chroot:526 usr/local/bin/kiro-chroot:630
+#: usr/local/bin/kiro-chroot:171 usr/local/bin/kiro-chroot:708
+#: usr/local/bin/kiro-chroot:775 usr/local/bin/kiro-chroot:879
 msgid "Nothing was changed."
 msgstr "Nu s-a schimbat nimic."
 
-#: usr/local/bin/kiro-chroot:174
+#: usr/local/bin/kiro-chroot:177
 msgid "No installed Arch-based system found."
 msgstr "Nu a fost găsit niciun sistem bazat pe Arch instalat."
 
-#: usr/local/bin/kiro-chroot:185
+#: usr/local/bin/kiro-chroot:188
 #, sh-format
 msgid "Which system? [1-$count]"
 msgstr "Care sistem? [1-$count]"
 
-#: usr/local/bin/kiro-chroot:186 usr/local/bin/kiro-chroot:226
-#: usr/local/bin/kiro-chroot:507
+#: usr/local/bin/kiro-chroot:189 usr/local/bin/kiro-chroot:242
+#: usr/local/bin/kiro-chroot:756
 msgid "That is not one of the numbers."
 msgstr "Nu ai introdus unul dintre numere."
 
-#: usr/local/bin/kiro-chroot:195
+#: usr/local/bin/kiro-chroot:207
 msgid "The system could not be mounted."
 msgstr "Sistemul nu a putut fi montat."
 
-#: usr/local/bin/kiro-chroot:201
+#: usr/local/bin/kiro-chroot:217
 msgid "Not everything in /etc/fstab could be mounted. See the messages above."
 msgstr ""
 "Nu s-au putut monta toate elementele din /etc/fstab. Vezi mesajele de mai "
 "sus."
 
-#: usr/local/bin/kiro-chroot:205
+#: usr/local/bin/kiro-chroot:221
 msgid ""
 "The EFI partition of this system could not be mounted. Nothing was changed."
 msgstr ""
 "Partiția EFI a acestui sistem nu a putut fi montată. Nu s-a modificat nimic."
 
-#: usr/local/bin/kiro-chroot:213 usr/local/bin/kiro-chroot:646
+#: usr/local/bin/kiro-chroot:229 usr/local/bin/kiro-chroot:895
 msgid ""
 "Repair it for me: update the system, put the kernels and the boot loader back"
 msgstr ""
 "Repară-mi sistemul: actualizează-l, reinstalează nucleele și încărcătorul de "
 "pornire"
 
-#: usr/local/bin/kiro-chroot:214 usr/local/bin/kiro-chroot:647
+#: usr/local/bin/kiro-chroot:230 usr/local/bin/kiro-chroot:896
 msgid "Put the right NVIDIA driver back"
 msgstr "Pune la loc driverul NVIDIA potrivit"
 
-#: usr/local/bin/kiro-chroot:215 usr/local/bin/kiro-chroot:648
+#: usr/local/bin/kiro-chroot:231 usr/local/bin/kiro-chroot:897
 msgid "Put the desktop settings of Kiro back (kiro-skell)"
 msgstr "Restaurează setările desktopului Kiro (kiro-skell)"
 
-#: usr/local/bin/kiro-chroot:216 usr/local/bin/kiro-chroot:649
+#: usr/local/bin/kiro-chroot:232 usr/local/bin/kiro-chroot:898
 msgid "Take me inside, I do the repair myself"
 msgstr "Du-mă în sistem, mă ocup eu de reparație"
 
-#: usr/local/bin/kiro-chroot:217 usr/local/bin/kiro-chroot:650
+#: usr/local/bin/kiro-chroot:233 usr/local/bin/kiro-chroot:899
 msgid "Only mount it on /mnt, I do the rest"
 msgstr "Doar montează-l în /mnt, de rest mă ocup eu"
 
-#: usr/local/bin/kiro-chroot:219
+#: usr/local/bin/kiro-chroot:235
 msgid "What do you want? [1-5]"
 msgstr "Ce vrei să faci? [1-5]"
 
-#: usr/local/bin/kiro-chroot:249
+#: usr/local/bin/kiro-chroot:273
 msgid ""
 "No installed kernel found to put back. Run kiro-chroot again and choose 4."
 msgstr ""
 "Nu am găsit niciun nucleu instalat pe care să-l restaurez. Rulează din nou "
 "kiro-chroot și alege 4."
 
-#: usr/local/bin/kiro-chroot:314
+#: usr/local/bin/kiro-chroot:338
 msgid "The boot loader is gone. Putting it back."
 msgstr "Încărcătorul de pornire lipsește. Îl reinstalez."
 
-#: usr/local/bin/kiro-chroot:365
+#: usr/local/bin/kiro-chroot:389
 msgid "MISSING"
 msgstr "LIPSEȘTE"
 
-#: usr/local/bin/kiro-chroot:369
+#: usr/local/bin/kiro-chroot:393
 msgid "Summary"
 msgstr "Rezumat"
 
-#: usr/local/bin/kiro-chroot:370
+#: usr/local/bin/kiro-chroot:394
 msgid "System:"
 msgstr "Sistem:"
 
-#: usr/local/bin/kiro-chroot:373 usr/local/bin/kiro-chroot:376
-#: usr/local/bin/kiro-chroot:378
+#: usr/local/bin/kiro-chroot:397 usr/local/bin/kiro-chroot:400
+#: usr/local/bin/kiro-chroot:402
 msgid "Boot loader:"
 msgstr "Încărcător de pornire:"
 
-#: usr/local/bin/kiro-chroot:376 usr/local/bin/kiro-chroot:392
+#: usr/local/bin/kiro-chroot:400 usr/local/bin/kiro-chroot:416
 msgid "put back"
 msgstr "reinstalat"
 
-#: usr/local/bin/kiro-chroot:378 usr/local/bin/kiro-chroot:384
+#: usr/local/bin/kiro-chroot:402 usr/local/bin/kiro-chroot:408
 msgid "in place"
 msgstr "la locul lui"
 
-#: usr/local/bin/kiro-chroot:384 usr/local/bin/kiro-chroot:386
+#: usr/local/bin/kiro-chroot:408 usr/local/bin/kiro-chroot:410
 msgid "Kernel:"
 msgstr "Nucleu:"
 
-#: usr/local/bin/kiro-chroot:392 usr/local/bin/kiro-chroot:394
+#: usr/local/bin/kiro-chroot:416 usr/local/bin/kiro-chroot:418
 msgid "Driver:"
 msgstr "Driver:"
 
-#: usr/local/bin/kiro-chroot:399
+#: usr/local/bin/kiro-chroot:423
 msgid "Desktop settings:"
 msgstr "Setări desktop:"
 
-#: usr/local/bin/kiro-chroot:400
+#: usr/local/bin/kiro-chroot:424
 msgid "Your old settings:"
 msgstr "Setările tale vechi:"
 
-#: usr/local/bin/kiro-chroot:404
+#: usr/local/bin/kiro-chroot:428
 msgid "Updated packages:"
 msgstr "Pachete actualizate:"
 
-#: usr/local/bin/kiro-chroot:419
+#: usr/local/bin/kiro-chroot:449
 msgid ""
 "Not everything is in place yet. See the messages above, or run kiro-chroot "
 "again and choose 4."
@@ -637,15 +637,15 @@ msgstr ""
 "Nu este încă totul la locul lui. Vezi mesajele de mai sus sau rulează din "
 "nou kiro-chroot și alege 4."
 
-#: usr/local/bin/kiro-chroot:421
+#: usr/local/bin/kiro-chroot:451
 msgid "Not everything is in place yet. Run kiro-chroot again and choose 1."
 msgstr "Nu este încă totul pregătit. Rulează din nou kiro-chroot și alege 1."
 
-#: usr/local/bin/kiro-chroot:427
+#: usr/local/bin/kiro-chroot:457
 msgid "Done. Take out the USB stick and restart."
 msgstr "Gata. Scoate stickul USB și repornește."
 
-#: usr/local/bin/kiro-chroot:428
+#: usr/local/bin/kiro-chroot:458
 msgid ""
 "Does it still not start? Then something else is wrong. Run kiro-chroot again "
 "and choose 4."
@@ -653,7 +653,7 @@ msgstr ""
 "Tot nu pornește? Atunci problema e în altă parte. Rulează din nou kiro-"
 "chroot și alege 4."
 
-#: usr/local/bin/kiro-chroot:433
+#: usr/local/bin/kiro-chroot:463
 msgid ""
 "The repair did not finish. See the messages above, or run kiro-chroot again "
 "and choose 4."
@@ -661,7 +661,128 @@ msgstr ""
 "Repararea nu s-a încheiat. Vezi mesajele de mai sus sau rulează din nou kiro-"
 "chroot și alege 4."
 
-#: usr/local/bin/kiro-chroot:446
+#: usr/local/bin/kiro-chroot:473
+msgid "Shall I repair it? [Y/n]"
+msgstr "Vrei să-l repar? [Y/n]"
+
+#: usr/local/bin/kiro-chroot:485
+#, sh-format
+msgid ""
+"The file system on $device has errors. Copy your files to another disk "
+"first, then run: e2fsck -f $device"
+msgstr ""
+"Sistemul de fișiere de pe $device are erori. Copiază-ți mai întâi fișierele "
+"pe alt disc, apoi rulează: e2fsck -f $device"
+
+#: usr/local/bin/kiro-chroot:488
+#, sh-format
+msgid ""
+"The disk $disk reports that it is failing. Copy your files to another disk "
+"now."
+msgstr ""
+"Discul $disk semnalează că este pe cale să se defecteze. Copiază-ți "
+"fișierele pe alt disc acum."
+
+#: usr/local/bin/kiro-chroot:496
+msgid ""
+"The btrfs file system has counted disk errors. Copy your files to another "
+"disk first, then run: btrfs scrub start -B /"
+msgstr ""
+"Sistemul de fișiere btrfs a înregistrat erori de disc. Copiază-ți mai întâi "
+"fișierele pe alt disc, apoi rulează: btrfs scrub start -B /"
+
+#: usr/local/bin/kiro-chroot:514
+msgid "/etc/fstab has a line for a partition that is not there:"
+msgstr "/etc/fstab conține o linie pentru o partiție care nu există:"
+
+#: usr/local/bin/kiro-chroot:525
+msgid "Shall I switch this line off? [Y/n]"
+msgstr "Vrei să dezactivez această linie? [Y/n]"
+
+#: usr/local/bin/kiro-chroot:555
+#, sh-format
+msgid ""
+"The disk is almost full. Downloaded packages that are no longer needed take "
+"$size."
+msgstr ""
+"Discul este aproape plin. Pachetele descărcate de care nu mai ai nevoie "
+"ocupă $size."
+
+#: usr/local/bin/kiro-chroot:556 usr/local/bin/kiro-chroot:573
+msgid "Shall I remove them? [Y/n]"
+msgstr "Vrei să le șterg? [Y/n]"
+
+#: usr/local/bin/kiro-chroot:558
+msgid "Emptied the pacman cache"
+msgstr "Am golit memoria cache pacman"
+
+#: usr/local/bin/kiro-chroot:561
+msgid ""
+"The disk is still almost full. Remove or move large files, or the update may "
+"not fit."
+msgstr ""
+"Discul este în continuare aproape plin. Șterge sau mută fișierele mari, "
+"altfel este posibil să nu încapă actualizarea."
+
+#: usr/local/bin/kiro-chroot:572
+msgid ""
+"The EFI partition is almost full. These old kernels are no longer installed:"
+msgstr ""
+"Partiția EFI este aproape plină. Aceste nuclee vechi nu mai sunt instalate:"
+
+#: usr/local/bin/kiro-chroot:578
+msgid "Removed old kernels from the EFI partition"
+msgstr "Am șters nucleele vechi de pe partiția EFI"
+
+#: usr/local/bin/kiro-chroot:586
+msgid ""
+"The keys that prove packages are genuine are old or missing. They are "
+"renewed first."
+msgstr ""
+"Cheile care confirmă autenticitatea pachetelor sunt vechi sau lipsesc. Mai "
+"întâi le reînnoiesc."
+
+#: usr/local/bin/kiro-chroot:591
+msgid "Renewed the package keys"
+msgstr "Am reînnoit cheile pachetelor"
+
+#: usr/local/bin/kiro-chroot:597
+msgid "Looking for damaged packages..."
+msgstr "Caut pachete deteriorate..."
+
+#: usr/local/bin/kiro-chroot:600
+msgid "Damaged packages:"
+msgstr "Pachete deteriorate:"
+
+#: usr/local/bin/kiro-chroot:631
+msgid "Damaged, but in no repository, so install them again yourself:"
+msgstr ""
+"Deteriorate, dar nu se găsesc în niciun depozit, așa că reinstalează-le "
+"manual:"
+
+#: usr/local/bin/kiro-chroot:640
+msgid "Installed damaged packages again:"
+msgstr "Am reinstalat pachetele deteriorate:"
+
+#: usr/local/bin/kiro-chroot:653
+msgid "No login screen is switched on, so only text appears after the start."
+msgstr ""
+"Nu este activat niciun ecran de autentificare, așa că după pornire apare "
+"doar text."
+
+#: usr/local/bin/kiro-chroot:656
+msgid "Login screen:"
+msgstr "Ecran de autentificare:"
+
+#: usr/local/bin/kiro-chroot:672
+msgid "Windows has put itself first, so this computer starts Windows."
+msgstr "Windows s-a pus pe primul loc, așa că acest computer pornește Windows."
+
+#: usr/local/bin/kiro-chroot:676
+msgid "This system starts first again, before Windows"
+msgstr "Acest sistem pornește din nou primul, înaintea Windows"
+
+#: usr/local/bin/kiro-chroot:695
 msgid ""
 "That system has no kiro-hwd to choose the driver with. Run kiro-chroot again "
 "and choose 4."
@@ -669,7 +790,7 @@ msgstr ""
 "Sistemul respectiv nu are kiro-hwd pentru a alege driverul. Rulează din nou "
 "kiro-chroot și alege 4."
 
-#: usr/local/bin/kiro-chroot:453
+#: usr/local/bin/kiro-chroot:702
 msgid ""
 "There is no separate driver to install for this computer. The drivers for "
 "AMD, Intel and older NVIDIA cards come with the update: run kiro-chroot "
@@ -680,31 +801,31 @@ msgstr ""
 "rulează din nou kiro-chroot și alege 1."
 
 #. Translators: keep [y/N] as it is, only y and n are accepted.
-#: usr/local/bin/kiro-chroot:458
+#: usr/local/bin/kiro-chroot:707
 msgid "Update the system and install this driver? [y/N]"
 msgstr "Actualizezi sistemul și instalezi acest driver? [y/N]"
 
-#: usr/local/bin/kiro-chroot:475
+#: usr/local/bin/kiro-chroot:724
 msgid "INSIDE YOUR INSTALLED SYSTEM"
 msgstr "ÎN SISTEMUL TĂU INSTALAT"
 
-#: usr/local/bin/kiro-chroot:498 usr/local/bin/kiro-chroot:515
+#: usr/local/bin/kiro-chroot:747 usr/local/bin/kiro-chroot:764
 msgid "That system has no user with a home folder."
 msgstr "Sistemul nu are niciun utilizator cu un folder personal."
 
-#: usr/local/bin/kiro-chroot:506
+#: usr/local/bin/kiro-chroot:755
 #, sh-format
 msgid "For which user? [1-$count]"
 msgstr "Pentru ce utilizator? [1-$count]"
 
-#: usr/local/bin/kiro-chroot:517
+#: usr/local/bin/kiro-chroot:766
 #, sh-format
 msgid "This puts the default desktop settings of Kiro back for $USER_NAME."
 msgstr ""
 "Aceasta restaurează setările implicite ale desktopului Kiro pentru "
 "$USER_NAME."
 
-#: usr/local/bin/kiro-chroot:519
+#: usr/local/bin/kiro-chroot:768
 #, sh-format
 msgid ""
 "It copies the default settings of Kiro from /etc/skel to $home. They replace "
@@ -714,7 +835,7 @@ msgstr ""
 "Acestea înlocuiesc setările tale cu același nume: panou, taste, temă, "
 "terminal."
 
-#: usr/local/bin/kiro-chroot:520
+#: usr/local/bin/kiro-chroot:769
 #, sh-format
 msgid ""
 "Backup first: everything it replaces is copied to a new folder in $home. Its "
@@ -724,86 +845,86 @@ msgstr ""
 "folder nou din $home. Folderul se numește .config-backup- urmat de dată și "
 "oră."
 
-#: usr/local/bin/kiro-chroot:521
+#: usr/local/bin/kiro-chroot:770
 msgid "Your documents, pictures and other files are not touched."
 msgstr ""
 "Documentele, fotografiile și celelalte fișiere ale tale nu sunt afectate."
 
-#: usr/local/bin/kiro-chroot:522
+#: usr/local/bin/kiro-chroot:771
 msgid "Do you miss a setting afterwards? Copy it back from that folder."
 msgstr "Îți lipsește vreo setare după aceea? Copiaz-o înapoi din acel folder."
 
 #. Translators: keep [y/N] as it is, only y and n are accepted.
-#: usr/local/bin/kiro-chroot:525
+#: usr/local/bin/kiro-chroot:774
 msgid "Go ahead? [y/N]"
 msgstr "Continui? [y/N]"
 
-#: usr/local/bin/kiro-chroot:542
+#: usr/local/bin/kiro-chroot:791
 msgid "Put the boot loader back first:"
 msgstr "Reinstalează mai întâi încărcătorul de pornire:"
 
-#: usr/local/bin/kiro-chroot:543
+#: usr/local/bin/kiro-chroot:792
 msgid "Update it and put the kernels back:"
 msgstr "Actualizează-l și pune kernelurile la loc:"
 
-#: usr/local/bin/kiro-chroot:545
+#: usr/local/bin/kiro-chroot:794
 msgid "Put the right NVIDIA driver back, then also run the line above:"
 msgstr ""
 "Instalează din nou driverul NVIDIA potrivit, apoi rulează și comanda de mai "
 "sus:"
 
-#: usr/local/bin/kiro-chroot:548
+#: usr/local/bin/kiro-chroot:797
 msgid "Put the boot loader back:"
 msgstr "Restaurează încărcătorul de pornire:"
 
-#: usr/local/bin/kiro-chroot:584
+#: usr/local/bin/kiro-chroot:833
 msgid ""
 "You are now inside your installed system. Nothing is repaired yet: now it is "
 "your turn."
 msgstr ""
 "Acum ești în sistemul instalat. Încă nu s-a reparat nimic: acum e rândul tău."
 
-#: usr/local/bin/kiro-chroot:586 usr/local/bin/kiro-chroot:612
+#: usr/local/bin/kiro-chroot:835 usr/local/bin/kiro-chroot:861
 msgid "Repair it, for example (arrow up brings these lines):"
 msgstr "Repară-l, de exemplu (tasta săgeată în sus readuce aceste linii):"
 
-#: usr/local/bin/kiro-chroot:588 usr/local/bin/kiro-chroot:614
+#: usr/local/bin/kiro-chroot:837 usr/local/bin/kiro-chroot:863
 msgid "Leave:"
 msgstr "Ieși:"
 
-#: usr/local/bin/kiro-chroot:589 usr/local/bin/kiro-chroot:619
+#: usr/local/bin/kiro-chroot:838 usr/local/bin/kiro-chroot:868
 msgid "Restart without the USB stick."
 msgstr "Repornește fără stickul USB."
 
-#: usr/local/bin/kiro-chroot:591 usr/local/bin/kiro-chroot:621
+#: usr/local/bin/kiro-chroot:840 usr/local/bin/kiro-chroot:870
 msgid "More help:"
 msgstr "Pentru mai mult ajutor:"
 
-#: usr/local/bin/kiro-chroot:601
+#: usr/local/bin/kiro-chroot:850
 msgid "Take out the USB stick and restart."
 msgstr "Scoate stickul USB și repornește."
 
-#: usr/local/bin/kiro-chroot:609
+#: usr/local/bin/kiro-chroot:858
 msgid ""
 "Your system is mounted on /mnt. Nothing is repaired yet: now it is your turn."
 msgstr ""
 "Sistemul tău este montat în /mnt. Încă nu s-a reparat nimic: acum e rândul "
 "tău."
 
-#: usr/local/bin/kiro-chroot:611
+#: usr/local/bin/kiro-chroot:860
 msgid "Step inside:"
 msgstr "Intră în sistem:"
 
-#: usr/local/bin/kiro-chroot:615
+#: usr/local/bin/kiro-chroot:864
 msgid "Unmount it:"
 msgstr "Demontează-l:"
 
 #. Translators: keep [Y/n] as it is, only y and n are accepted.
-#: usr/local/bin/kiro-chroot:629
+#: usr/local/bin/kiro-chroot:878
 msgid "Something is still mounted on /mnt. Shall I unmount it for you? [Y/n]"
 msgstr "Ceva este încă montat pe /mnt. Vrei să-l demontez? [Y/n]"
 
-#: usr/local/bin/kiro-chroot:632
+#: usr/local/bin/kiro-chroot:881
 msgid ""
 "It is still in use. Close the other terminals that work in it, then run kiro-"
 "chroot again."
@@ -811,21 +932,21 @@ msgstr ""
 "Este încă folosit. Închide celelalte terminale care îl folosesc, apoi "
 "rulează din nou kiro-chroot."
 
-#: usr/local/bin/kiro-chroot:644
+#: usr/local/bin/kiro-chroot:893
 msgid ""
 "Step into an installed system that no longer starts, from the live USB stick"
 msgstr ""
 "Intră într-un sistem instalat care nu mai pornește, folosind stickul USB live"
 
-#: usr/local/bin/kiro-chroot:671
+#: usr/local/bin/kiro-chroot:920
 msgid "Not a disk partition:"
 msgstr "Nu este o partiție de disc:"
 
-#: usr/local/bin/kiro-chroot:679
+#: usr/local/bin/kiro-chroot:928
 msgid "Looking for installed systems"
 msgstr "Se caută sistemele instalate"
 
-#: usr/local/bin/kiro-chroot:684 usr/local/bin/kiro-enable-ssh:52
+#: usr/local/bin/kiro-chroot:933 usr/local/bin/kiro-enable-ssh:52
 #: usr/local/bin/kiro-fix-gpg-conf:46 usr/local/bin/kiro-fix-mirrors:46
 #: usr/local/bin/kiro-fix-pacman-conf:48 usr/local/bin/kiro-fix-pacman-keys:46
 #: usr/local/bin/kiro-get-mirrors:46 usr/local/bin/kiro-get-nemesis:48

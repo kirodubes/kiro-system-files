@@ -24,6 +24,12 @@
 - Also with all of `/boot` emptied, on computers without UEFI (GRUB goes back on the disk), and from a USB stick that started the old way: GRUB then gets
   `--no-nvram`, or it stops half way. The processor updates (`intel-ucode`, `amd-ucode`) go in again when their file is gone.
 - Tested in VMs, each one repaired with choice 1 and started again: systemd-boot, Limine (btrfs), GRUB with UEFI, GRUB without UEFI.
+- Choice 1 looks at everything first and asks before each repair (Erik: "all of them sound good"): disk or EFI partition full (pacman cache, kernels
+  that are no longer installed), damaged packages after a power cut, old or missing package keys, `/etc/fstab` lines for partitions that are gone,
+  login screen switched off, Windows first in the start order. Errors on the disk are only reported: repairing a file system can lose files.
+- The damage check compares only packages with a missing or an empty file (15 seconds on a very large system instead of minutes). When a system
+  library is damaged and nothing runs in there, `pacstrap` from the USB stick puts it back.
+- Tested in VMs: all of them broken at once, an empty `glibc`, and an encrypted system with all of `/boot` emptied: each one repaired and started again.
 - Every choice ends with a summary that is checked on the disk (kernel and initramfs over 2 MB, boot loader files, NVIDIA module per kernel); something
   missing gets a red cross and no "Done". Choices 4 and 5 also show the boot loader command when it is needed.
 - Choice 3 explains itself and asks first. It runs the `kiro-skell` of the USB stick as the chosen user, on the `/etc/skel` of the installed system: the

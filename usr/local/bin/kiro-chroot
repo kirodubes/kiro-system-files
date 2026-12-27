@@ -43,6 +43,9 @@ DRIVER=""
 BACKUP=""       # folder with the old desktop settings
 LOADER_STEPS=()
 MICROCODE=()
+FIXED=()        # what choice 1 repaired besides kernels and boot loader
+ADVICE=()       # what only the user can solve
+DAMAGED=()
 GRUB_MENU="grub-mkconfig -o /boot/grub/grub.cfg"
 MARKED=false    # true: the terminal has the purple background
 KEEP=false      # true: leave everything mounted when the script ends
@@ -189,15 +192,28 @@ choose_system() {
 
 # ── Working in the chosen system ─────────────────────────────────────────────
 
+mount_fstab() {
+    if [[ "${ACTION}" != repair ]] || works_inside; then
+        run arch-chroot "${TARGET}" mount -a
+    else
+        run mount --all --fstab "${TARGET}/etc/fstab" --target-prefix "${TARGET}"
+    fi
+}
+
 mount_system() {
     local device subvol name
     IFS='|' read -r device subvol name <<<"${SYSTEMS[CHOICE]}"
+    [[ "${ACTION}" == repair ]] && check_disk "${device}"
     run mount ${subvol:+-o "subvol=${subvol}"} "${device}" "${TARGET}" || die "$(_t "The system could not be mounted.")"
     # With all of /boot emptied its folder is gone too, and then nothing can be mounted on it.
     if grep -qE '^[^#]+[[:space:]]/boot/efi[[:space:]]' "${TARGET}/etc/fstab" && [[ ! -d "${TARGET}/boot/efi" ]]; then
         run mkdir -p "${TARGET}/boot/efi"
     fi
-    if ! run arch-chroot "${TARGET}" mount -a; then
+    if [[ "${ACTION}" == repair ]]; then
+        check_btrfs_errors
+        check_fstab
+    fi
+    if ! mount_fstab; then
         log_warn "$(_t "Not everything in /etc/fstab could be mounted. See the messages above.")"
     fi
     # Kernels are copied to the EFI partition: without it a repair would go nowhere.
@@ -230,19 +246,27 @@ choose_action() {
 
 # The kernel packages of that system in KERNELS. That system is not running, so a pacman lock in it is left over
 # from an update that was cut off.
+# Asks the package list of that system with the pacman of the USB stick: the one in there may be damaged.
+pacman_outside() {
+    LC_ALL=C pacman --root "${TARGET}" --config "${TARGET}/etc/pacman.conf" "$@"
+}
+
 # What is installed there, before anything is changed: the kernels, the boot loader, and where its pacman.log ends.
 look_around() {
     local name
-    mapfile -t KERNELS < <(arch-chroot "${TARGET}" bash -c 'pacman -Qqo /usr/lib/modules/*/pkgbase' 2>/dev/null)
-    # The processor updates live in /boot as well: only when their file is gone.
+    mapfile -t KERNELS < <(printf '%s\n' "${TARGET}"/usr/lib/modules/*/pkgbase | pacman_outside -Qqo - 2>/dev/null | sort -u)
+    LOG_START="$(wc -l <"${TARGET}/var/log/pacman.log" 2>/dev/null)" || LOG_START=0
+    which_loader
+    loader_steps
+    # The processor updates live in /boot as well: only when their file is gone. systemd-boot has them inside
+    # the initramfs.
     MICROCODE=()
+    [[ "${LOADER}" == systemd-boot ]] && return 0
     for name in intel-ucode amd-ucode; do
         [[ -d "$(printf '%s\n' "${TARGET}/var/lib/pacman/local/${name}"-[0-9]* | tail -n 1)" && ! -f "${TARGET}/boot/${name}.img" ]] \
             && MICROCODE+=("${name}")
     done
-    LOG_START="$(wc -l <"${TARGET}/var/log/pacman.log" 2>/dev/null)" || LOG_START=0
-    which_loader
-    loader_steps
+    return 0
 }
 
 prepare_pacman() {
@@ -403,6 +427,12 @@ summary() {
         updated="$(tail -n "+$((LOG_START + 1))" "${TARGET}/var/log/pacman.log" 2>/dev/null | grep -c '\[ALPM\] upgraded ')" || updated=0
         echo "  $(_t "Updated packages:") ${updated}"
     fi
+    for name in "${FIXED[@]}"; do
+        echo "  ${ok} ${name}"
+    done
+    for name in "${ADVICE[@]}"; do
+        echo "  ${YELLOW}!${RESET} ${name}"
+    done
     echo
     [[ "${good}" == true ]]
 }
@@ -433,11 +463,230 @@ not_finished() {
     die "$(_t "The repair did not finish. See the messages above, or run kiro-chroot again and choose 4.")"
 }
 
+# ── Choice 1 looks at everything first ───────────────────────────────────────
+# Each check says what it found and asks before it changes something. What was repaired goes in FIXED, what only the
+# user can solve in ADVICE; the summary shows both.
+
+# Translators: keep [Y/n] as it is in these questions, only y and n are accepted.
+agree() {
+    local answer question
+    question="${1:-$(_t "Shall I repair it? [Y/n]")}"
+    read -rp "  ${question} " answer || answer=n
+    [[ ! "${answer}" =~ ^[nN] ]]
+}
+
+# Read only, before anything is mounted: repairing a file system can lose files, so that stays with the user.
+check_disk() {
+    # shellcheck disable=SC2034  # device and disk are read by _tf (eval_gettext)
+    local device="$1" disk
+    disk="$(lsblk -srnpo NAME,TYPE "${device}" | awk '$2 == "disk" {print $1; exit}')"
+    if [[ "$(lsblk -dnro FSTYPE "${device}")" == ext4 ]] \
+        && grep -q '^Filesystem state:.*error' <<<"$(LC_ALL=C dumpe2fs -h "${device}" 2>/dev/null)"; then
+        ADVICE+=("$(_tf 'The file system on $device has errors. Copy your files to another disk first, then run: e2fsck -f $device')")
+    fi
+    if command -v smartctl >/dev/null && grep -qE 'result: FAILED|Status: FAILED' <<<"$(LC_ALL=C smartctl -H "${disk}" 2>/dev/null)"; then
+        ADVICE+=("$(_tf 'The disk $disk reports that it is failing. Copy your files to another disk now.')")
+    fi
+    ((${#ADVICE[@]} == 0)) || log_warn "${ADVICE[-1]}"
+}
+
+check_btrfs_errors() {
+    [[ "$(findmnt -no FSTYPE "${TARGET}")" == btrfs ]] || return 0
+    LC_ALL=C btrfs device stats "${TARGET}" 2>/dev/null | awk '$NF > 0 {found = 1} END {exit !found}' || return 0
+    ADVICE+=("$(_t "The btrfs file system has counted disk errors. Copy your files to another disk first, then run: btrfs scrub start -B /")")
+    log_warn "${ADVICE[-1]}"
+}
+
+# A line in /etc/fstab for a partition that is gone stops the start-up in "emergency mode". Skipped when a locked disk
+# is left: its partitions can't be seen, so they are not gone.
+check_fstab() {
+    local file="${TARGET}/etc/fstab" number=0 line what where type options real lines
+    while read -r line; do
+        grep -q '^crypt$' <<<"$(lsblk -rno TYPE "${line}")" || return 0
+    done < <(lsblk -rnpo NAME,FSTYPE | awk '$2 == "crypto_LUKS" {print $1}')
+    mapfile -t lines <"${file}"
+    for line in "${lines[@]}"; do
+        number=$((number + 1))
+        read -r what where type options _ <<<"${line}"
+        [[ "${what}" =~ ^(UUID=|LABEL=|PARTUUID=|PARTLABEL=|/dev/) && "${what}" != /dev/mapper/* ]] || continue
+        [[ ",${options}," == *,nofail,* || ",${options}," == *,noauto,* ]] && continue
+        findfs "${what//\"/}" >/dev/null 2>&1 && continue
+        log_warn "$(_t "/etc/fstab has a line for a partition that is not there:")"
+        echo "    ${line}"
+        # Formatted again, the EFI and the root partition only have a new number; any other line is switched off.
+        real=""
+        case "${where}" in
+            /) real="$(blkid -s UUID -o value "$(findmnt -nvo SOURCE "${TARGET}")")" ;;
+            /boot/efi) real="$(only_efi_partition)" ;;
+        esac
+        if [[ -n "${real}" ]]; then
+            agree || continue
+        else
+            agree "$(_t "Shall I switch this line off? [Y/n]")" || continue
+        fi
+        [[ -e "${file}.kiro-backup" ]] || run cp -a "${file}" "${file}.kiro-backup"
+        if [[ -n "${real}" ]]; then
+            run sed -i "${number}s|^[^[:space:]]*|UUID=${real}|" "${file}"
+        else
+            run sed -i "${number}s|^|# kiro-chroot: |" "${file}"
+        fi
+        FIXED+=("/etc/fstab: ${where} ${type}")
+    done
+}
+
+# The EFI partition on the disk of the system, when there is exactly one: with two it would be a guess.
+only_efi_partition() {
+    local disk found
+    disk="$(lsblk -srnpo NAME,TYPE "$(findmnt -nvo SOURCE "${TARGET}")" | awk '$2 == "disk" {print $1; exit}')"
+    mapfile -t found < <(lsblk -rnpo NAME,PARTTYPE,FSTYPE "${disk}" | awk '$2 == "c12a7328-f81f-11d2-ba4b-00a0c93ec93b" && $3 == "vfat" {print $1}')
+    ((${#found[@]} == 1)) && blkid -s UUID -o value "${found[0]}"
+    return 0
+}
+
+free_mb() {
+    df --output=avail -m "$1" | tail -n 1 | tr -d ' '
+}
+
+check_space() {
+    local cache="${TARGET}/var/cache/pacman/pkg" esp="${TARGET}/boot/efi" dir release size old=()
+    if (($(free_mb "${TARGET}") < 3000)); then
+        # shellcheck disable=SC2034  # size is read by _tf (eval_gettext)
+        size="$(du -sm "${cache}" 2>/dev/null | cut -f1) MB"
+        log_warn "$(_tf 'The disk is almost full. Downloaded packages that are no longer needed take $size.')"
+        if (($(du -sm "${cache}" 2>/dev/null | cut -f1) > 50)) && agree "$(_t "Shall I remove them? [Y/n]")"; then
+            run find "${cache}" -mindepth 1 -delete
+            FIXED+=("$(_t "Emptied the pacman cache")")
+        fi
+        if (($(free_mb "${TARGET}") < 1000)); then
+            ADVICE+=("$(_t "The disk is still almost full. Remove or move large files, or the update may not fit.")")
+            log_warn "${ADVICE[-1]}"
+        fi
+    fi
+    # systemd-boot keeps a folder per kernel version; one without its modules is a leftover that starts nothing.
+    [[ "${LOADER}" == systemd-boot ]] && (($(free_mb "${esp}") < 200)) || return 0
+    for dir in "${esp}/$(<"${TARGET}/etc/machine-id")"/*/; do
+        release="$(basename "${dir}")"
+        [[ -f "${dir}linux" && ! -d "${TARGET}/usr/lib/modules/${release}" ]] && old+=("${release}")
+    done
+    ((${#old[@]} > 0)) || return 0
+    log_warn "$(_t "The EFI partition is almost full. These old kernels are no longer installed:") ${old[*]}"
+    agree "$(_t "Shall I remove them? [Y/n]")" || return 0
+    for release in "${old[@]}"; do
+        run rm -r "${esp}/$(<"${TARGET}/etc/machine-id")/${release}"
+        run rm -f "${esp}/loader/entries/$(<"${TARGET}/etc/machine-id")-${release}.conf"
+    done
+    FIXED+=("$(_t "Removed old kernels from the EFI partition")")
+}
+
+# Signatures of the last months are only trusted with a new keyring, so that one goes first. The update follows at once.
+check_keyring() {
+    local built
+    built="$(stat -c %Y "${TARGET}/usr/share/pacman/keyrings/archlinux.gpg" 2>/dev/null)" || built=0
+    (($(date +%s) - built > 60 * 86400)) || [[ ! -s "${TARGET}/etc/pacman.d/gnupg/pubring.gpg" ]] || return 0
+    log_warn "$(_t "The keys that prove packages are genuine are old or missing. They are renewed first.")"
+    if [[ ! -s "${TARGET}/etc/pacman.d/gnupg/pubring.gpg" ]]; then
+        run arch-chroot "${TARGET}" pacman-key --init && run arch-chroot "${TARGET}" pacman-key --populate || return 1
+    fi
+    run arch-chroot "${TARGET}" pacman -Sy --noconfirm archlinux-keyring || return 1
+    FIXED+=("$(_t "Renewed the package keys")")
+}
+
+# After a power cut files can be empty or gone while pacman believes they are fine. Only programs and libraries in /usr
+# count: a changed setting in /etc is yours. The pacman of the USB stick does it, the one in that system may be damaged.
+check_packages() {
+    log_info "$(_t "Looking for damaged packages...")"
+    mapfile -t DAMAGED < <({ missing_files; empty_files; } | sort -u)
+    ((${#DAMAGED[@]} > 0)) || return 0
+    log_warn "$(_t "Damaged packages:") ${DAMAGED[*]}"
+    agree || DAMAGED=()
+}
+
+missing_files() {
+    pacman_outside -Qk 2>&1 >/dev/null \
+        | sed -nE 's#^warning: ([^:]+): .*/usr/(bin|lib)/.* \(No such file or directory\)$#\1#p'
+}
+
+# Comparing every file with its package takes minutes, so only the packages that own an empty file are compared: some
+# files are meant to be empty.
+empty_files() {
+    local owners owner file
+    mapfile -t owners < <(find "${TARGET}/usr/bin" "${TARGET}/usr/lib" -type f -size 0 \
+        | pacman_outside -Qqo - 2>/dev/null | sort -u)
+    ((${#owners[@]} > 0)) || return 0
+    pacman_outside -Qkk "${owners[@]}" 2>&1 >/dev/null \
+        | sed -nE 's#^warning: ([^:]+): (.*/usr/(bin|lib)/.*) \(Size mismatch\)$#\1 \2#p' \
+        | while read -r owner file; do
+            [[ -s "${TARGET}/${file#"${TARGET}"}" ]] || echo "${owner}"
+        done
+}
+
+# Packages that are in no repository can't be downloaded: those are named, so the user can build them again.
+repair_packages() {
+    local name known=() unknown=()
+    ((${#DAMAGED[@]} > 0)) || return 0
+    for name in "${DAMAGED[@]}"; do
+        if pacman_outside -Si "${name}" >/dev/null 2>&1; then known+=("${name}"); else unknown+=("${name}"); fi
+    done
+    if ((${#unknown[@]} > 0)); then
+        ADVICE+=("$(_t "Damaged, but in no repository, so install them again yourself:") ${unknown[*]}")
+        log_warn "${ADVICE[-1]}"
+    fi
+    ((${#known[@]} > 0)) || return 0
+    if works_inside; then
+        run arch-chroot "${TARGET}" pacman -Sy --noconfirm --overwrite '*' "${known[@]}" || return 1
+    else
+        run pacstrap -C "${TARGET}/etc/pacman.conf" -G -M "${TARGET}" "${known[@]}" || return 1
+    fi
+    FIXED+=("$(_t "Installed damaged packages again:") ${known[*]}")
+}
+
+# With a damaged system library no program starts in there, so the USB stick has to do it from outside.
+works_inside() {
+    arch-chroot "${TARGET}" /usr/bin/pacman -V >/dev/null 2>&1
+}
+
+check_login_screen() {
+    local name
+    [[ -e "${TARGET}/etc/systemd/system/display-manager.service" || -L "${TARGET}/etc/systemd/system/display-manager.service" ]] && return 0
+    for name in sddm plasmalogin lightdm gdm ly lxdm; do
+        [[ -f "${TARGET}/usr/lib/systemd/system/${name}.service" ]] || continue
+        log_warn "$(_t "No login screen is switched on, so only text appears after the start.")"
+        agree || return 0
+        run arch-chroot "${TARGET}" systemctl enable "${name}.service" || return 1
+        FIXED+=("$(_t "Login screen:") ${name}")
+        return 0
+    done
+}
+
+# Only when Windows is first and this system has an entry of its own on its EFI partition.
+check_boot_order() {
+    local list order first part own
+    [[ -d /sys/firmware/efi ]] && mountpoint -q "${TARGET}/boot/efi" || return 0
+    list="$(LC_ALL=C efibootmgr -v 2>/dev/null)" || return 0
+    order="$(sed -n 's/^BootOrder: //p' <<<"${list}")"
+    first="${order%%,*}"
+    grep -q "^Boot${first}.*Windows Boot Manager" <<<"${list}" || return 0
+    part="$(lsblk -dnro PARTUUID "$(findmnt -nvo SOURCE "${TARGET}/boot/efi")")"
+    own="$(grep -i "${part:-none}" <<<"${list}" | grep -v 'Windows Boot Manager' | sed -n 's/^Boot\([0-9A-F]\{4\}\).*/\1/p' | head -n 1)"
+    [[ -n "${own}" ]] || return 0
+    log_warn "$(_t "Windows has put itself first, so this computer starts Windows.")"
+    agree || return 0
+    order="$(tr ',' '\n' <<<"${order}" | grep -v "^${own}$" | paste -sd,)"
+    run efibootmgr -q -o "${own}${order:+,${order}}" || return 1
+    FIXED+=("$(_t "This system starts first again, before Windows")")
+}
+
 repair() {
     prepare_pacman
+    check_space
+    check_keyring || not_finished
+    check_packages
+    repair_packages || not_finished
     restore_bootloader || not_finished
     run arch-chroot "${TARGET}" pacman -Syu "${KERNELS[@]}" "${MICROCODE[@]}" || not_finished
     refresh_grub_menu || not_finished
+    check_login_screen || not_finished
+    check_boot_order || not_finished
     finished
 }
 

@@ -16,7 +16,13 @@ and asks which system to use when there is more than one.
 Then it asks what you want:
 .IP 1. 4
 Repair it for me: updates the system and puts its kernels back, and the boot loader (systemd-boot, GRUB or Limine)
-when it is gone. This solves an update that was cut off, missing kernels and an emptied EFI partition. pacman still asks before it changes anything.
+when it is gone. This solves an update that was cut off, missing kernels and an emptied EFI partition.
+It looks at the rest first and asks before each repair: a full disk or EFI partition, damaged packages after a power
+cut, old package keys, lines in
+.I /etc/fstab
+for partitions that are gone (the old file stays as
+.IR /etc/fstab.kiro-backup ),
+a login screen that is switched off, and Windows that starts first. Errors on the disk are only reported. pacman still asks before it changes anything.
 .IP 2. 4
 Put the right NVIDIA driver back: shows the card and the driver
 .B kiro-hwd
