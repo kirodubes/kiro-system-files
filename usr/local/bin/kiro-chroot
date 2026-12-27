@@ -139,9 +139,26 @@ unlock_disks() {
     return 0
 }
 
+# Not started from a live stick: the system in use is skipped, so finding nothing is normal. Many try it like that first.
+explain_live_stick() {
+    echo "${BOLD}${YELLOW}$(_t "You are in your own running system: there is nothing to rescue here.")${RESET}"
+    echo
+    printf '%s\n' "$(_t "kiro-chroot is for a computer that no longer starts. When that happens:")"
+    echo
+    echo "  1. $(_t "Start the computer from your Kiro USB stick.")"
+    echo "  2. $(_t "Open a terminal there and type:") ${BOLD}kiro-chroot${RESET}"
+    echo "     $(_t "Unknown command? First type:") ${BOLD}sudo pacman -Sy kiro-system-files${RESET}"
+    echo
+    printf '%s\n' "$(_t "Nothing was changed.")"
+    exit 0
+}
+
 choose_system() {
     local count=${#SYSTEMS[@]} i device subvol name answer
-    ((count > 0)) || die "$(_t "No installed Arch-based system found.")"
+    if ((count == 0)); then
+        [[ -d /run/archiso ]] || explain_live_stick
+        die "$(_t "No installed Arch-based system found.")"
+    fi
     echo
     for i in "${!SYSTEMS[@]}"; do
         IFS='|' read -r device subvol name <<<"${SYSTEMS[i]}"

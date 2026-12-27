@@ -8,6 +8,8 @@
 - **`kiro-chroot` lets you choose** (Erik): 1 repair it for me (update + kernels), 2 only mount it on `/mnt`, 3 take me inside. There is more that can be
   wrong than kernels, so 2 and 3 leave the repair to you. It shows every command it runs, so you learn the way by hand. New: `--dry-run`, and `--repair`,
   `--mount`, `--inside` to skip the question. It mounts on `/mnt` now, as in every guide.
+- **`kiro-chroot` explains itself on a running system.** It skips the system in use and then only said that it found nothing. Now it says to start from
+  the USB stick.
 - **New: `kiro-chroot` gets your own system back when it no longer starts.** Start from the Kiro USB stick and type `kiro-chroot`: it finds the
   installed system, asks for the passphrase of an encrypted disk, mounts everything and steps inside, ready for the repair. Type `exit` and it
   unmounts and locks it all again. The Kiro Wiki page for this moment: https://kiroproject.be/wiki/system-wont-boot.html
