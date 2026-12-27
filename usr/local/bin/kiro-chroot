@@ -14,7 +14,7 @@ set -Euo pipefail
 #
 #   Why: by hand this takes the right partition, the btrfs subvolume, the LUKS name from crypttab and
 #   the EFI partition. One of them wrong, and a repaired kernel lands in the wrong place.
-#   Same steps by hand: https://kiroproject.be/wiki/arch-chroot.html
+#   Users find it from: https://kiroproject.be/wiki/system-wont-boot.html
 #
 #   A repair tool, nothing else (Erik, 2026-12-27): no password reset, no way around encryption.
 #
@@ -166,7 +166,7 @@ step_inside() {
     log_info "$(_t "Update it and put the kernels back:")"
     # shellcheck disable=SC2016  # shown to the user, not run here
     echo '    pacman -Syu $(pacman -Qqo /usr/lib/modules/*/pkgbase)'
-    log_info "$(_t "More repairs:") https://kiroproject.be/wiki/arch-chroot.html"
+    log_info "$(_t "More repairs:") https://kiroproject.be/wiki/system-wont-boot.html"
     echo
     arch-chroot "${TARGET}" || true
 }

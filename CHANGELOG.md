@@ -7,7 +7,7 @@
   installer leaves it off. It is commented out now, as on a fresh install. ATT's reset button uses the same file.
 - **New: `kiro-chroot` gets your own system back when it no longer starts.** Start from the Kiro USB stick and type `kiro-chroot`: it finds the
   installed system, asks for the passphrase of an encrypted disk, mounts everything and steps inside, ready for the repair. Type `exit` and it
-  unmounts and locks it all again. The same steps by hand are in the Kiro Wiki, https://kiroproject.be/wiki/arch-chroot.html
+  unmounts and locks it all again. The Kiro Wiki page for this moment: https://kiroproject.be/wiki/system-wont-boot.html
 
 ### Technical Details
 - Looks read-only (ext4 `noload`, xfs `norecovery`), btrfs subvolume `@` first; skips partitions in use. LUKS opens as `luks-<UUID>`, the name in the
