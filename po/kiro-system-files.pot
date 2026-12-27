@@ -355,7 +355,7 @@ msgid "Continue building $pkgbase anyway? [y/N]"
 msgstr ""
 
 #: usr/local/bin/kiro-aur-check:200 usr/local/bin/kiro-aur-check-notice:111
-#: usr/local/bin/kiro-calamares-log:177 usr/local/bin/kiro-chroot:189
+#: usr/local/bin/kiro-calamares-log:177 usr/local/bin/kiro-chroot:249
 #: usr/local/bin/kiro-diag:388 usr/local/bin/kiro-enable-ssh:55
 #: usr/local/bin/kiro-fix-gpg-conf:49 usr/local/bin/kiro-fix-mirrors:49
 #: usr/local/bin/kiro-fix-pacman-conf:51 usr/local/bin/kiro-fix-pacman-keys:49
@@ -438,75 +438,132 @@ msgstr ""
 msgid "Errors / tracebacks"
 msgstr ""
 
-#: usr/local/bin/kiro-chroot:49
+#: usr/local/bin/kiro-chroot:59
 msgid ""
 "The system is still in use. Close other terminals that work in it, then "
 "restart the computer."
 msgstr ""
 
 #. Translators: keep [y/N] as it is, only y and n are accepted.
-#: usr/local/bin/kiro-chroot:118
+#: usr/local/bin/kiro-chroot:127
 #, sh-format
 msgid "$device is encrypted. Unlock it? [y/N]"
 msgstr ""
 
-#: usr/local/bin/kiro-chroot:126
+#: usr/local/bin/kiro-chroot:135
 msgid "The disk could not be unlocked."
 msgstr ""
 
-#: usr/local/bin/kiro-chroot:135
+#: usr/local/bin/kiro-chroot:144
 msgid "No installed Arch-based system found."
 msgstr ""
 
-#: usr/local/bin/kiro-chroot:144
+#: usr/local/bin/kiro-chroot:153
 #, sh-format
 msgid "Which system? [1-$count]"
 msgstr ""
 
-#: usr/local/bin/kiro-chroot:145
+#: usr/local/bin/kiro-chroot:154 usr/local/bin/kiro-chroot:186
 msgid "That is not one of the numbers."
 msgstr ""
 
-#: usr/local/bin/kiro-chroot:154
+#: usr/local/bin/kiro-chroot:163
 msgid "The system could not be mounted."
 msgstr ""
 
-#: usr/local/bin/kiro-chroot:156
+#: usr/local/bin/kiro-chroot:165
 msgid "Not everything in /etc/fstab could be mounted. See the messages above."
 msgstr ""
 
-#: usr/local/bin/kiro-chroot:160
+#: usr/local/bin/kiro-chroot:169
 msgid ""
 "The EFI partition of this system could not be mounted. Nothing was changed."
 msgstr ""
 
-#: usr/local/bin/kiro-chroot:165
+#: usr/local/bin/kiro-chroot:177 usr/local/bin/kiro-chroot:237
+msgid "Repair it for me: update the system and put the kernels back"
+msgstr ""
+
+#: usr/local/bin/kiro-chroot:178 usr/local/bin/kiro-chroot:238
+msgid "Only mount it on /mnt, I do the rest"
+msgstr ""
+
+#: usr/local/bin/kiro-chroot:179 usr/local/bin/kiro-chroot:239
+msgid "Take me inside, I do the repair myself"
+msgstr ""
+
+#: usr/local/bin/kiro-chroot:181
+msgid "What do you want? [1-3]"
+msgstr ""
+
+#: usr/local/bin/kiro-chroot:194
+msgid "No installed kernel found to put back. Start again and choose 3."
+msgstr ""
+
+#: usr/local/bin/kiro-chroot:199
+msgid "Done. Take out the USB stick and restart."
+msgstr ""
+
+#: usr/local/bin/kiro-chroot:200
+msgid ""
+"Does it still not start? Then something else is wrong. Start again and "
+"choose 3."
+msgstr ""
+
+#: usr/local/bin/kiro-chroot:202
+msgid ""
+"The repair did not finish. See the messages above, or start again and choose "
+"3."
+msgstr ""
+
+#: usr/local/bin/kiro-chroot:207
 msgid "You are now inside your installed system. Type exit to leave it."
 msgstr ""
 
-#: usr/local/bin/kiro-chroot:166
+#: usr/local/bin/kiro-chroot:208
 msgid "Update it and put the kernels back:"
 msgstr ""
 
-#: usr/local/bin/kiro-chroot:169
-msgid "More repairs:"
+#: usr/local/bin/kiro-chroot:211
+msgid "More help:"
 msgstr ""
 
-#: usr/local/bin/kiro-chroot:180
+#: usr/local/bin/kiro-chroot:219
+msgid "Your system is mounted on /mnt. Step inside with:"
+msgstr ""
+
+#: usr/local/bin/kiro-chroot:221
+msgid "When you are done, type exit and then:"
+msgstr ""
+
+#: usr/local/bin/kiro-chroot:235
 msgid ""
 "Step into an installed system that no longer starts, from the live USB stick"
 msgstr ""
 
-#: usr/local/bin/kiro-chroot:196
+#: usr/local/bin/kiro-chroot:256
 msgid "Not a disk partition:"
 msgstr ""
 
-#: usr/local/bin/kiro-chroot:197
-msgid "Another kiro-chroot is still open. Leave that one first."
+#: usr/local/bin/kiro-chroot:257
+msgid ""
+"Something is mounted on /mnt already. Unmount it first: sudo umount -R /mnt"
 msgstr ""
 
-#: usr/local/bin/kiro-chroot:204
+#: usr/local/bin/kiro-chroot:264
 msgid "Looking for installed systems"
+msgstr ""
+
+#: usr/local/bin/kiro-chroot:269 usr/local/bin/kiro-enable-ssh:52
+#: usr/local/bin/kiro-fix-gpg-conf:46 usr/local/bin/kiro-fix-mirrors:46
+#: usr/local/bin/kiro-fix-pacman-conf:48 usr/local/bin/kiro-fix-pacman-keys:46
+#: usr/local/bin/kiro-get-mirrors:46 usr/local/bin/kiro-get-nemesis:48
+#: usr/local/bin/kiro-pci-latency:49 usr/local/bin/kiro-probe:51
+#: usr/local/bin/kiro-set-cores:46 usr/local/bin/kiro-set-cores-min1:47
+#: usr/local/bin/kiro-set-cores-min2:47 usr/local/bin/kiro-skell:139
+#: usr/local/bin/kiro-skell-all:140 usr/local/bin/kiro-which-vga:47
+#: usr/local/bin/kiro-xlibre-swap:297
+msgid "Dry-run mode enabled — no changes will be made"
 msgstr ""
 
 #: usr/local/bin/kiro-diag:46
@@ -565,17 +622,6 @@ msgstr ""
 #: usr/local/bin/kiro-which-vga:85 usr/local/bin/kiro-xlibre-swap:346
 #, sh-format
 msgid "$SCRIPT_NAME done"
-msgstr ""
-
-#: usr/local/bin/kiro-enable-ssh:52 usr/local/bin/kiro-fix-gpg-conf:46
-#: usr/local/bin/kiro-fix-mirrors:46 usr/local/bin/kiro-fix-pacman-conf:48
-#: usr/local/bin/kiro-fix-pacman-keys:46 usr/local/bin/kiro-get-mirrors:46
-#: usr/local/bin/kiro-get-nemesis:48 usr/local/bin/kiro-pci-latency:49
-#: usr/local/bin/kiro-probe:51 usr/local/bin/kiro-set-cores:46
-#: usr/local/bin/kiro-set-cores-min1:47 usr/local/bin/kiro-set-cores-min2:47
-#: usr/local/bin/kiro-skell:139 usr/local/bin/kiro-skell-all:140
-#: usr/local/bin/kiro-which-vga:47 usr/local/bin/kiro-xlibre-swap:297
-msgid "Dry-run mode enabled — no changes will be made"
 msgstr ""
 
 #: usr/local/bin/kiro-enable-ssh:63

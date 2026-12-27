@@ -5,20 +5,32 @@ kiro-chroot \- repair an installed system that no longer starts, from the live U
 .B kiro-chroot
 [\fB\-h\fR|\fB\-\-help\fR]
 [\fB\-v\fR|\fB\-\-version\fR]
+[\fB\-d\fR|\fB\-\-dry\-run\fR]
+[\fB\-\-repair\fR|\fB\-\-mount\fR|\fB\-\-inside\fR]
 [\fIPARTITION\fR]
 .SH DESCRIPTION
 .B kiro-chroot
 looks for installed Arch-based systems on the disks of the computer, offers to unlock encrypted partitions,
 and asks which system to use when there is more than one.
-It mounts that system on
-.IR /run/kiro-chroot ,
-with everything in its
+.PP
+Then it asks what you want:
+.IP 1. 4
+Repair it for me: updates the system and puts its kernels back. This solves an update that was cut off and missing
+kernels. pacman still asks before it changes anything.
+.IP 2. 4
+Only mount it on
+.IR /mnt :
+everything in its
 .I /etc/fstab
-such as the btrfs subvolumes and the EFI partition, and opens a shell in it with
+is mounted, such as the btrfs subvolumes and the EFI partition, and you do the rest.
+.IP 3. 4
+Take me inside: the same, and a shell in that system with
 .BR arch-chroot (8).
 Type
 .B exit
-to leave: everything is unmounted and locked again.
+to leave.
+.PP
+After 1 and 3 everything is unmounted and locked again. Every command that mounts, unlocks or repairs is shown.
 .PP
 Looking for systems is done read-only. Partitions that are in use are skipped.
 An encrypted partition opens only with its passphrase.
@@ -34,6 +46,12 @@ Print a help message and exit.
 .TP
 .BR \-v ", " \-\-version
 Print version information and exit.
+.TP
+.BR \-d ", " \-\-dry\-run
+Only look for installed systems and list them.
+.TP
+.BR \-\-repair ", " \-\-mount ", " \-\-inside
+Choose 1, 2 or 3 beforehand, without the question.
 .SH EXAMPLES
 Update the installed system and put its kernels back:
 .PP
