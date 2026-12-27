@@ -4,7 +4,7 @@
 
 ### What Changed
 - **New: `kiro-chroot`, also as "Kiro Chroot" in the Kiro Apps menu.** Your Kiro no longer starts? Start from the USB stick and open it. It finds your
-  system, asks for the passphrase of an encrypted disk, and lets you choose (Erik): 1 repair it for me (update + kernels), 2 put the right NVIDIA driver
+  system, asks for the passphrase of an encrypted disk, and lets you choose (Erik): 1 repair it for me (update + kernels + boot loader), 2 put the right NVIDIA driver
   back, 3 put the desktop settings of Kiro back (kiro-skell), 4 take me inside, 5 only mount it on `/mnt`. It shows every command it runs, so you learn the way by hand.
 - **You see where you are.** Inside your installed system the terminal has a dark purple background and its own prompt; after `exit` your colours return.
 - **Easier to run again.** Something still mounted on `/mnt`? It asks "Shall I unmount it for you?", Enter is enough. Arrow up brings the command back.
@@ -19,6 +19,13 @@
 - Looks read-only (ext4 `noload`, xfs `norecovery`), btrfs subvolume `@` first; skips partitions in use. LUKS opens as `luks-<UUID>`, the name in the
   installed crypttab and fstab, so `mount -a` inside the chroot finds the rest. Stops when fstab has `/boot/efi` and it did not mount: kernels copied
   by `kernel-install` would go nowhere.
+- An emptied EFI partition (found by Erik's own test): choice 1 puts systemd-boot, GRUB or Limine back, with the name and the settings of the installer.
+  GRUB's menu is made once more after the kernels, because it lists the ones it finds.
+- Also with all of `/boot` emptied, on computers without UEFI (GRUB goes back on the disk), and from a USB stick that started the old way: GRUB then gets
+  `--no-nvram`, or it stops half way. The processor updates (`intel-ucode`, `amd-ucode`) go in again when their file is gone.
+- Tested in VMs, each one repaired with choice 1 and started again: systemd-boot, Limine (btrfs), GRUB with UEFI, GRUB without UEFI.
+- Every choice ends with a summary that is checked on the disk (kernel and initramfs over 2 MB, boot loader files, NVIDIA module per kernel); something
+  missing gets a red cross and no "Done". Choices 4 and 5 also show the boot loader command when it is needed.
 - Choice 3 explains itself and asks first. It runs the `kiro-skell` of the USB stick as the chosen user, on the `/etc/skel` of the installed system: the
   one installed there may be an older one with the smaller backup.
 - A repair tool only: no password reset and no way around encryption.

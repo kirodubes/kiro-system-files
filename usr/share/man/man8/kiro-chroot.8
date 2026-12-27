@@ -15,8 +15,8 @@ and asks which system to use when there is more than one.
 .PP
 Then it asks what you want:
 .IP 1. 4
-Repair it for me: updates the system and puts its kernels back. This solves an update that was cut off and missing
-kernels. pacman still asks before it changes anything.
+Repair it for me: updates the system and puts its kernels back, and the boot loader (systemd-boot, GRUB or Limine)
+when it is gone. This solves an update that was cut off, missing kernels and an emptied EFI partition. pacman still asks before it changes anything.
 .IP 2. 4
 Put the right NVIDIA driver back: shows the card and the driver
 .B kiro-hwd
@@ -39,6 +39,9 @@ Only mount it on
 everything in its
 .I /etc/fstab
 is mounted, such as the btrfs subvolumes and the EFI partition, and you do the rest.
+.PP
+Every choice ends with a summary, checked on the disk: boot loader, kernels, and what was done. With 5 it shows how the
+system is now.
 .PP
 After 1 to 4 everything is unmounted and locked again. Every command that mounts, unlocks or repairs is shown.
 .PP

@@ -36,6 +36,14 @@ REPAIR_LINE='pacman -Syu $(pacman -Qqo /usr/lib/modules/*/pkgbase)'
 DRIVER_LINE='kiro-hwd install'
 UNLOCKED=()     # LUKS names opened by this run, locked again at the end
 KERNELS=()      # kernel packages of the chosen system
+LOADER=""       # boot loader of the chosen system
+LOADER_BACK=false
+LOG_START=0     # lines in its pacman.log before the repair, to count the updates
+DRIVER=""
+BACKUP=""       # folder with the old desktop settings
+LOADER_STEPS=()
+MICROCODE=()
+GRUB_MENU="grub-mkconfig -o /boot/grub/grub.cfg"
 MARKED=false    # true: the terminal has the purple background
 KEEP=false      # true: leave everything mounted when the script ends
 SYSTEMS=()      # "device|subvolume|name" of every installed system found
@@ -185,6 +193,10 @@ mount_system() {
     local device subvol name
     IFS='|' read -r device subvol name <<<"${SYSTEMS[CHOICE]}"
     run mount ${subvol:+-o "subvol=${subvol}"} "${device}" "${TARGET}" || die "$(_t "The system could not be mounted.")"
+    # With all of /boot emptied its folder is gone too, and then nothing can be mounted on it.
+    if grep -qE '^[^#]+[[:space:]]/boot/efi[[:space:]]' "${TARGET}/etc/fstab" && [[ ! -d "${TARGET}/boot/efi" ]]; then
+        run mkdir -p "${TARGET}/boot/efi"
+    fi
     if ! run arch-chroot "${TARGET}" mount -a; then
         log_warn "$(_t "Not everything in /etc/fstab could be mounted. See the messages above.")"
     fi
@@ -198,7 +210,7 @@ choose_action() {
     local answer
     [[ -n "${ACTION}" ]] && return 0
     echo
-    echo "  ${BOLD}1${RESET}  $(_t "Repair it for me: update the system and put the kernels back")"
+    echo "  ${BOLD}1${RESET}  $(_t "Repair it for me: update the system, put the kernels and the boot loader back")"
     echo "  ${BOLD}2${RESET}  $(_t "Put the right NVIDIA driver back")"
     echo "  ${BOLD}3${RESET}  $(_t "Put the desktop settings of Kiro back (kiro-skell)")"
     echo "  ${BOLD}4${RESET}  $(_t "Take me inside, I do the repair myself")"
@@ -218,23 +230,214 @@ choose_action() {
 
 # The kernel packages of that system in KERNELS. That system is not running, so a pacman lock in it is left over
 # from an update that was cut off.
-prepare_pacman() {
+# What is installed there, before anything is changed: the kernels, the boot loader, and where its pacman.log ends.
+look_around() {
+    local name
     mapfile -t KERNELS < <(arch-chroot "${TARGET}" bash -c 'pacman -Qqo /usr/lib/modules/*/pkgbase' 2>/dev/null)
+    # The processor updates live in /boot as well: only when their file is gone.
+    MICROCODE=()
+    for name in intel-ucode amd-ucode; do
+        [[ -d "$(printf '%s\n' "${TARGET}/var/lib/pacman/local/${name}"-[0-9]* | tail -n 1)" && ! -f "${TARGET}/boot/${name}.img" ]] \
+            && MICROCODE+=("${name}")
+    done
+    LOG_START="$(wc -l <"${TARGET}/var/log/pacman.log" 2>/dev/null)" || LOG_START=0
+    which_loader
+    loader_steps
+}
+
+prepare_pacman() {
     ((${#KERNELS[@]} > 0)) || die "$(_t "No installed kernel found to put back. Run kiro-chroot again and choose 4.")"
     [[ -e "${TARGET}/var/lib/pacman/db.lck" ]] && run rm "${TARGET}/var/lib/pacman/db.lck"
     return 0
 }
 
-finished() {
+# Limine writes /etc/default/limine; GRUB has its menu on the system itself, or only its package when all of /boot was
+# emptied (Kiro installs no grub package next to another boot loader); else it is systemd-boot. No EFI
+# partition on /boot/efi: an older computer with GRUB, or an own setup we know nothing about (LOADER stays empty).
+which_loader() {
+    LOADER=""
+    if [[ -f "${TARGET}/etc/default/limine" && -x "${TARGET}/usr/bin/limine-install" ]]; then
+        LOADER=Limine
+    elif [[ -d "${TARGET}/boot/grub" ]] \
+        || [[ -x "${TARGET}/usr/bin/grub-install" && ! -d "${TARGET}/boot/efi/EFI/systemd" ]]; then
+        LOADER=GRUB
+    elif mountpoint -q "${TARGET}/boot/efi"; then
+        LOADER=systemd-boot
+    fi
+}
+
+# The commands that put this boot loader back. GRUB gets the name the installer gave it, and the file every computer
+# looks for (--removable) only when no other system has put one there.
+loader_steps() {
+    local esp="${TARGET}/boot/efi" id disk nvram=""
+    LOADER_STEPS=()
+    case "${LOADER}" in
+        Limine) LOADER_STEPS=("limine-install" "limine-update") ;;
+        systemd-boot) LOADER_STEPS=("bootctl install") ;;
+        GRUB)
+            if mountpoint -q "${esp}"; then
+                id="$(sed -n 's/^GRUB_DISTRIBUTOR=//p' "${TARGET}/etc/default/grub" 2>/dev/null | tail -n 1 | tr -cd '[:alnum:]_-')"
+                # A USB stick that started the old way (no UEFI) can't register it in the computer, and GRUB stops on that.
+                [[ -d /sys/firmware/efi ]] || nvram=" --no-nvram"
+                LOADER_STEPS=("grub-install --target=x86_64-efi --efi-directory=/boot/efi --bootloader-id=${id:-kiro}${nvram}")
+                [[ -e "${esp}/EFI/BOOT/BOOTX64.EFI" ]] \
+                    || LOADER_STEPS+=("grub-install --target=x86_64-efi --efi-directory=/boot/efi --removable")
+            else
+                disk="$(lsblk -srnpo NAME,TYPE "$(findmnt -nvo SOURCE "${TARGET}")" | awk '$2 == "disk" {print $1; exit}')"
+                LOADER_STEPS=("grub-install --target=i386-pc ${disk}")
+            fi
+            LOADER_STEPS+=("${GRUB_MENU}")
+            ;;
+    esac
+}
+
+loader_present() {
+    local esp="${TARGET}/boot/efi"
+    case "${LOADER}" in
+        Limine) [[ -n "$(find "${esp}/EFI" -iname '*limine*.efi' 2>/dev/null)" && -f "${esp}/limine.conf" ]] ;;
+        GRUB)
+            grep -qs vmlinuz "${TARGET}/boot/grub/grub.cfg" || return 1
+            if mountpoint -q "${esp}"; then
+                [[ -n "$(find "${esp}/EFI" -iname 'grubx64.efi' 2>/dev/null)" ]]
+            else
+                [[ -f "${TARGET}/boot/grub/i386-pc/core.img" ]]
+            fi
+            ;;
+        systemd-boot) [[ -f "${esp}/EFI/systemd/systemd-bootx64.efi" && -d "${esp}/loader/entries" ]] ;;
+    esac
+}
+
+# The EFI partition can be empty (another system, a wrong click), and then the kernels alone start nothing.
+restore_bootloader() {
+    local step words
+    loader_present && return 0
+    log_info "$(_t "The boot loader is gone. Putting it back.")"
+    for step in "${LOADER_STEPS[@]}"; do
+        read -ra words <<<"${step}"
+        run arch-chroot "${TARGET}" "${words[@]}" || return 1
+    done
+    LOADER_BACK=true
+    [[ "${LOADER}" == systemd-boot ]] && restore_loader_conf
+    return 0
+}
+
+# GRUB's menu lists the kernels it finds, so it is made once more when they are back.
+refresh_grub_menu() {
+    local words
+    [[ "${LOADER}" == GRUB && "${LOADER_BACK}" == true ]] || return 0
+    read -ra words <<<"${GRUB_MENU}"
+    run arch-chroot "${TARGET}" "${words[@]}"
+}
+
+kernel_release() {
+    local dir
+    for dir in "${TARGET}"/usr/lib/modules/*/; do
+        [[ "$(cat "${dir}pkgbase" 2>/dev/null)" == "$1" ]] && basename "${dir}"
+    done | tail -n 1
+}
+
+# Kernel and initramfs both there, where this boot loader reads them, and not cut off half way.
+kernel_present() {
+    local kernel="$1" esp="${TARGET}/boot/efi" release places=()
+    release="$(kernel_release "${kernel}")"
+    case "${LOADER}" in
+        Limine) places=("${esp}"/*/"${kernel}"/vmlinuz* "${esp}"/*/"${kernel}"/initramfs*) ;;
+        systemd-boot) places=("${esp}"/*/"${release:-none}"/linux "${esp}"/*/"${release:-none}"/initrd) ;;
+        *) places=("${TARGET}/boot/vmlinuz-${kernel}" "${TARGET}/boot/initramfs-${kernel}.img") ;;
+    esac
+    # A pattern without a match leaves nothing here (nullglob), and find without a place would search the current folder.
+    ((${#places[@]} >= 2)) && [[ "$(find "${places[@]}" -size +2M 2>/dev/null | wc -l)" -ge 2 ]]
+}
+
+# The NVIDIA module is there for every kernel.
+driver_present() {
+    local kernel release
+    for kernel in "${KERNELS[@]}"; do
+        release="$(kernel_release "${kernel}")"
+        [[ -n "$(find "${TARGET}/usr/lib/modules/${release:-none}" -name 'nvidia.ko*' 2>/dev/null)" ]] || return 1
+    done
+}
+
+# How the system is now, checked on the disk, after every choice. Returns 1 when something is missing.
+summary() {
+    local device subvol name kernel version good=true updated
+    local ok="${GREEN}✓${RESET}" bad
+    bad="${RED}✗ $(_t "MISSING")${RESET}"
+    IFS='|' read -r device subvol name <<<"${SYSTEMS[CHOICE]}"
     sync
+    echo
+    echo "${BOLD}$(_t "Summary")${RESET}"
+    echo "  $(_t "System:") ${name}  ${device}${subvol:+  btrfs ${subvol}}"
+    if [[ -n "${LOADER}" ]]; then
+        if ! loader_present; then
+            echo "  $(_t "Boot loader:") ${LOADER}  ${bad}"
+            good=false
+        elif [[ "${LOADER_BACK}" == true ]]; then
+            echo "  $(_t "Boot loader:") ${LOADER}  ${ok} $(_t "put back")"
+        else
+            echo "  $(_t "Boot loader:") ${LOADER}  ${ok} $(_t "in place")"
+        fi
+    fi
+    for kernel in "${KERNELS[@]}"; do
+        version="$(arch-chroot "${TARGET}" pacman -Q "${kernel}" 2>/dev/null)" || version="${kernel}"
+        if kernel_present "${kernel}"; then
+            echo "  $(_t "Kernel:") ${version}  ${ok} $(_t "in place")"
+        else
+            echo "  $(_t "Kernel:") ${version}  ${bad}"
+            good=false
+        fi
+    done
+    if [[ -n "${DRIVER}" ]]; then
+        if driver_present; then
+            echo "  $(_t "Driver:") ${DRIVER}  ${ok} $(_t "put back")"
+        else
+            echo "  $(_t "Driver:") ${DRIVER}  ${bad}"
+            good=false
+        fi
+    fi
+    if [[ -n "${BACKUP}" ]]; then
+        echo "  $(_t "Desktop settings:") ${USER_NAME}  ${ok}"
+        echo "  $(_t "Your old settings:") ${BACKUP}"
+    fi
+    if [[ "${ACTION}" != skell && "${ACTION}" != mount ]]; then
+        updated="$(tail -n "+$((LOG_START + 1))" "${TARGET}/var/log/pacman.log" 2>/dev/null | grep -c '\[ALPM\] upgraded ')" || updated=0
+        echo "  $(_t "Updated packages:") ${updated}"
+    fi
+    echo
+    [[ "${good}" == true ]]
+}
+
+# The three lines the installer writes; bootctl makes the file without them, and the menu would not show.
+restore_loader_conf() {
+    local conf="${TARGET}/boot/efi/loader/loader.conf"
+    grep -q '^timeout' "${conf}" 2>/dev/null && return 0
+    printf 'default %s*\ntimeout 5\nconsole-mode max\n' "$(<"${TARGET}/etc/machine-id")" >"${conf}"
+}
+
+not_complete() {
+    if [[ "${ACTION}" == repair || "${ACTION}" == driver ]]; then
+        _t "Not everything is in place yet. See the messages above, or run kiro-chroot again and choose 4."
+    else
+        _t "Not everything is in place yet. Run kiro-chroot again and choose 1."
+    fi
+}
+
+finished() {
+    summary || die "$(not_complete)"
     log_success "$(_t "Done. Take out the USB stick and restart.")"
     log_info "$(_t "Does it still not start? Then something else is wrong. Run kiro-chroot again and choose 4.")"
 }
 
+not_finished() {
+    summary || true
+    die "$(_t "The repair did not finish. See the messages above, or run kiro-chroot again and choose 4.")"
+}
+
 repair() {
     prepare_pacman
-    run arch-chroot "${TARGET}" pacman -Syu "${KERNELS[@]}" \
-        || die "$(_t "The repair did not finish. See the messages above, or run kiro-chroot again and choose 4.")"
+    restore_bootloader || not_finished
+    run arch-chroot "${TARGET}" pacman -Syu "${KERNELS[@]}" "${MICROCODE[@]}" || not_finished
+    refresh_grub_menu || not_finished
     finished
 }
 
@@ -248,16 +451,20 @@ repair_driver() {
     # No profile: no NVIDIA card. Profile nouveau: a card so old that it stays on the free driver.
     if ! grep -q '^Profile' <<<"${found}" || grep -q '^Profile *nouveau' <<<"${found}"; then
         log_info "$(_t "There is no separate driver to install for this computer. The drivers for AMD, Intel and older NVIDIA cards come with the update: run kiro-chroot again and choose 1.")"
+        summary || die "$(not_complete)"
         return 0
     fi
     # Translators: keep [y/N] as it is, only y and n are accepted.
     read -rp "$(_t "Update the system and install this driver? [y/N]") " answer || answer=n
     [[ "${answer}" =~ ^[yY]$ ]] || die "$(_t "Nothing was changed.")"
     prepare_pacman
+    restore_bootloader || not_finished
     # The kernels go in once more at the end: that makes the start-up files again, with every boot loader.
     run arch-chroot "${TARGET}" kiro-hwd install \
         && run arch-chroot "${TARGET}" pacman -S --noconfirm "${KERNELS[@]}" \
-        || die "$(_t "The repair did not finish. See the messages above, or run kiro-chroot again and choose 4.")"
+        && refresh_grub_menu \
+        || not_finished
+    DRIVER="$(sed -n 's/^Profile *\([^:]*\):.*/\1/p' <<<"${found}") $(arch-chroot "${TARGET}" pacman -Q nvidia-utils 2>/dev/null | cut -d' ' -f2)"
     finished
 }
 
@@ -321,30 +528,59 @@ repair_desktop() {
     echo "${CYAN}  \$ arch-chroot -u ${USER_NAME} ${TARGET} kiro-skell${RESET}"
     if arch-chroot -u "${USER_NAME}" "${TARGET}" env HOME="${home}" USER="${USER_NAME}" LOGNAME="${USER_NAME}" \
         bash -c "$(<"${skell}")" kiro-skell --yes; then
+        BACKUP="$(cd "${TARGET}" && printf '%s\n' ".${home}"/.config-backup-* | tail -n 1)"
+        BACKUP="${BACKUP#.}"
         finished
     else
-        die "$(_t "The repair did not finish. See the messages above, or run kiro-chroot again and choose 4.")"
+        not_finished
     fi
 }
 
-# The two repairs that solve most cases, shown as examples. The driver needs the first line after it: that one makes
-# the start-up files again, with every boot loader.
+# The repairs that solve most cases, shown as examples. The driver needs the update line after it: that one makes the
+# start-up files again, with every boot loader. A boot loader that is gone comes first: the kernels alone start nothing.
 show_repairs() {
+    loader_present || show_loader_line "$(_t "Put the boot loader back first:")"
     echo "       $(_t "Update it and put the kernels back:")"
     echo "         ${BOLD}${REPAIR_LINE}${RESET}"
     echo "       $(_t "Put the right NVIDIA driver back, then also run the line above:")"
     echo "         ${BOLD}${DRIVER_LINE}${RESET}"
+    if loader_present; then
+        show_loader_line "$(_t "Put the boot loader back:")"
+    fi
 }
 
-# Both lines go in the bash history of that system, so arrow up brings them: nobody has to type the long one, also not
-# after an own "arch-chroot /mnt" (choice 4). The long one last, so it comes first.
+show_loader_line() {
+    ((${#LOADER_STEPS[@]} > 0)) || return 0
+    echo "       $1"
+    echo "         ${BOLD}$(loader_line)${RESET}"
+}
+
+loader_line() {
+    local step line=""
+    for step in "${LOADER_STEPS[@]}"; do
+        line+="${line:+ && }${step}"
+    done
+    echo "${line}"
+}
+
+# These lines go in the bash history of that system, so arrow up brings them: nobody has to type the long ones, also not
+# after an own "arch-chroot /mnt" (choice 5). The one to run first comes last.
 fill_history() {
-    local file="${TARGET}/root/.bash_history" both="${DRIVER_LINE}"$'\n'"${REPAIR_LINE}"
-    [[ "$(tail -n 2 "${file}" 2>/dev/null)" == "${both}" ]] && return 0
-    (umask 077 && echo "${both}" >>"${file}")
+    local file="${TARGET}/root/.bash_history" lines=("${DRIVER_LINE}" "${REPAIR_LINE}") all
+    if ((${#LOADER_STEPS[@]} > 0)); then
+        if loader_present; then
+            lines=("$(loader_line)" "${lines[@]}")
+        else
+            lines+=("$(loader_line)")
+        fi
+    fi
+    all="$(printf '%s\n' "${lines[@]}")"
+    [[ "$(tail -n "${#lines[@]}" "${file}" 2>/dev/null)" == "${all}" ]] && return 0
+    (umask 077 && echo "${all}" >>"${file}")
 }
 
 step_inside() {
+    local missing=false
     log_success "$(_t "You are now inside your installed system. Nothing is repaired yet: now it is your turn.")"
     echo
     echo "  1. $(_t "Repair it, for example (arrow up brings these lines):")"
@@ -355,13 +591,21 @@ step_inside() {
     log_info "$(_t "More help:") https://kiroproject.be/wiki/system-wont-boot.html"
     echo
     fill_history
+    loader_present || missing=true
     enter_marked
+    if [[ "${missing}" == true ]] && loader_present; then
+        LOADER_BACK=true
+        [[ "${LOADER}" == systemd-boot ]] && restore_loader_conf
+    fi
+    summary || die "$(not_complete)"
+    log_success "$(_t "Take out the USB stick and restart.")"
 }
 
 leave_mounted() {
     local name
     KEEP=true
     fill_history
+    summary || true
     log_success "$(_t "Your system is mounted on /mnt. Nothing is repaired yet: now it is your turn.")"
     echo
     echo "  1. $(_t "Step inside:") ${BOLD}sudo arch-chroot ${TARGET}${RESET}"
@@ -377,7 +621,7 @@ leave_mounted() {
     log_info "$(_t "More help:") https://kiroproject.be/wiki/system-wont-boot.html"
 }
 
-# /mnt may still hold the system of an earlier round (choice 4). Enter is enough to go on.
+# /mnt may still hold the system of an earlier round (choice 5). Enter is enough to go on.
 free_target() {
     local answer
     mountpoint -q "${TARGET}" || return 0
@@ -399,7 +643,7 @@ main() {
             -h | --help)
                 show_help "$(basename "$0")" "$(_t "Step into an installed system that no longer starts, from the live USB stick")" \
                     "[--help] [--version] [--repair | --driver | --skell | --inside | --mount] [/dev/sdXn]" \
-                    "--repair             $(_t "Repair it for me: update the system and put the kernels back")
+                    "--repair             $(_t "Repair it for me: update the system, put the kernels and the boot loader back")
     --driver             $(_t "Put the right NVIDIA driver back")
     --skell              $(_t "Put the desktop settings of Kiro back (kiro-skell)")
     --inside             $(_t "Take me inside, I do the repair myself")
@@ -442,6 +686,7 @@ main() {
     fi
     choose_action
     mount_system
+    look_around
     case "${ACTION}" in
         repair) repair ;;
         driver) repair_driver ;;
