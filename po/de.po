@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kiro-system-files\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 10:11+0100\n"
+"POT-Creation-Date: 2026-12-27 10:19+0100\n"
 "PO-Revision-Date: 2026-11-03 00:00+0100\n"
 "Last-Translator: Kiro\n"
 "Language-Team: Kiro\n"
@@ -381,7 +381,7 @@ msgid "Continue building $pkgbase anyway? [y/N]"
 msgstr "$pkgbase trotzdem weiter bauen? [y/N]"
 
 #: usr/local/bin/kiro-aur-check:200 usr/local/bin/kiro-aur-check-notice:111
-#: usr/local/bin/kiro-calamares-log:177 usr/local/bin/kiro-chroot:340
+#: usr/local/bin/kiro-calamares-log:177 usr/local/bin/kiro-chroot:355
 #: usr/local/bin/kiro-diag:388 usr/local/bin/kiro-enable-ssh:55
 #: usr/local/bin/kiro-fix-gpg-conf:49 usr/local/bin/kiro-fix-mirrors:49
 #: usr/local/bin/kiro-fix-pacman-conf:51 usr/local/bin/kiro-fix-pacman-keys:49
@@ -481,106 +481,107 @@ msgstr ""
 "verwenden, und starte dann den Computer neu."
 
 #. Translators: keep [y/N] as it is, only y and n are accepted.
-#: usr/local/bin/kiro-chroot:132
+#: usr/local/bin/kiro-chroot:134
 #, sh-format
-msgid "$device is encrypted. Unlock it? [y/N]"
-msgstr "$device ist verschlüsselt. Soll es entsperrt werden? [y/N]"
+msgid "$label is encrypted. Unlock it? [y/N]"
+msgstr "$label ist verschlüsselt. Soll es entsperrt werden? [y/N]"
 
-#: usr/local/bin/kiro-chroot:140
+#: usr/local/bin/kiro-chroot:142
 msgid "The disk could not be unlocked."
 msgstr "Die Festplatte konnte nicht entsperrt werden."
 
-#: usr/local/bin/kiro-chroot:149
+#: usr/local/bin/kiro-chroot:151
 msgid "You are in your own running system: there is nothing to rescue here."
 msgstr ""
 "Du befindest dich in deinem eigenen laufenden System: Hier gibt es nichts zu "
 "retten."
 
-#: usr/local/bin/kiro-chroot:151
+#: usr/local/bin/kiro-chroot:153
 msgid "kiro-chroot is for a computer that no longer starts. When that happens:"
 msgstr ""
 "kiro-chroot ist für einen Computer gedacht, der nicht mehr startet. In "
 "diesem Fall:"
 
-#: usr/local/bin/kiro-chroot:153
+#: usr/local/bin/kiro-chroot:155
 msgid "Start the computer from your Kiro USB stick."
 msgstr "Starte den Computer von deinem Kiro-USB-Stick."
 
-#: usr/local/bin/kiro-chroot:154
+#: usr/local/bin/kiro-chroot:156
 msgid "Open a terminal there and type:"
 msgstr "Öffne dort ein Terminal und gib ein:"
 
-#: usr/local/bin/kiro-chroot:155
+#: usr/local/bin/kiro-chroot:157
 msgid "Unknown command? First type:"
 msgstr "Unbekannter Befehl? Gib zuerst ein:"
 
-#: usr/local/bin/kiro-chroot:157 usr/local/bin/kiro-chroot:250
+#: usr/local/bin/kiro-chroot:159 usr/local/bin/kiro-chroot:252
+#: usr/local/bin/kiro-chroot:326
 msgid "Nothing was changed."
 msgstr "Es wurden keine Änderungen vorgenommen."
 
-#: usr/local/bin/kiro-chroot:163
+#: usr/local/bin/kiro-chroot:165
 msgid "No installed Arch-based system found."
 msgstr "Kein installiertes, auf Arch basierendes System gefunden."
 
-#: usr/local/bin/kiro-chroot:174
+#: usr/local/bin/kiro-chroot:176
 #, sh-format
 msgid "Which system? [1-$count]"
 msgstr "Welches System? [1-$count]"
 
-#: usr/local/bin/kiro-chroot:175 usr/local/bin/kiro-chroot:209
+#: usr/local/bin/kiro-chroot:177 usr/local/bin/kiro-chroot:211
 msgid "That is not one of the numbers."
 msgstr "Das ist keine der angegebenen Zahlen."
 
-#: usr/local/bin/kiro-chroot:184
+#: usr/local/bin/kiro-chroot:186
 msgid "The system could not be mounted."
 msgstr "Das System konnte nicht eingehängt werden."
 
-#: usr/local/bin/kiro-chroot:186
+#: usr/local/bin/kiro-chroot:188
 msgid "Not everything in /etc/fstab could be mounted. See the messages above."
 msgstr ""
 "Nicht alles in /etc/fstab konnte eingehängt werden. Siehe die Meldungen oben."
 
-#: usr/local/bin/kiro-chroot:190
+#: usr/local/bin/kiro-chroot:192
 msgid ""
 "The EFI partition of this system could not be mounted. Nothing was changed."
 msgstr ""
 "Die EFI-Partition dieses Systems konnte nicht eingehängt werden. Es wurde "
 "nichts geändert."
 
-#: usr/local/bin/kiro-chroot:198 usr/local/bin/kiro-chroot:327
+#: usr/local/bin/kiro-chroot:200 usr/local/bin/kiro-chroot:342
 msgid "Repair it for me: update the system and put the kernels back"
 msgstr ""
 "Repariere das System für mich: Aktualisiere es und stelle die Kernel wieder "
 "her"
 
-#: usr/local/bin/kiro-chroot:199 usr/local/bin/kiro-chroot:328
+#: usr/local/bin/kiro-chroot:201 usr/local/bin/kiro-chroot:343
 msgid "Put the right NVIDIA driver back"
 msgstr "Den passenden NVIDIA-Treiber wiederherstellen"
 
-#: usr/local/bin/kiro-chroot:200 usr/local/bin/kiro-chroot:329
+#: usr/local/bin/kiro-chroot:202 usr/local/bin/kiro-chroot:344
 msgid "Take me inside, I do the repair myself"
 msgstr "Bring mich hinein, ich repariere es selbst"
 
-#: usr/local/bin/kiro-chroot:201 usr/local/bin/kiro-chroot:330
+#: usr/local/bin/kiro-chroot:203 usr/local/bin/kiro-chroot:345
 msgid "Only mount it on /mnt, I do the rest"
 msgstr "Häng es nur unter /mnt ein, den Rest erledige ich"
 
-#: usr/local/bin/kiro-chroot:203
+#: usr/local/bin/kiro-chroot:205
 msgid "What do you want? [1-4]"
 msgstr "Was möchtest du tun? [1-4]"
 
-#: usr/local/bin/kiro-chroot:218
+#: usr/local/bin/kiro-chroot:220
 msgid ""
 "No installed kernel found to put back. Run kiro-chroot again and choose 3."
 msgstr ""
 "Es wurde kein installierter Kernel gefunden, der wiederhergestellt werden "
 "kann. Führe kiro-chroot erneut aus und wähle 3."
 
-#: usr/local/bin/kiro-chroot:225
+#: usr/local/bin/kiro-chroot:227
 msgid "Done. Take out the USB stick and restart."
 msgstr "Fertig. Zieh den USB-Stick ab und starte neu."
 
-#: usr/local/bin/kiro-chroot:226
+#: usr/local/bin/kiro-chroot:228
 msgid ""
 "Does it still not start? Then something else is wrong. Run kiro-chroot again "
 "and choose 3."
@@ -588,7 +589,7 @@ msgstr ""
 "Startet es immer noch nicht? Dann liegt ein anderes Problem vor. Führe kiro-"
 "chroot erneut aus und wähle 3."
 
-#: usr/local/bin/kiro-chroot:232 usr/local/bin/kiro-chroot:255
+#: usr/local/bin/kiro-chroot:234 usr/local/bin/kiro-chroot:257
 msgid ""
 "The repair did not finish. See the messages above, or run kiro-chroot again "
 "and choose 3."
@@ -596,7 +597,7 @@ msgstr ""
 "Die Reparatur wurde nicht abgeschlossen. Sieh dir die Meldungen oben an oder "
 "führe kiro-chroot erneut aus und wähle 3."
 
-#: usr/local/bin/kiro-chroot:238
+#: usr/local/bin/kiro-chroot:240
 msgid ""
 "That system has no kiro-hwd to choose the driver with. Run kiro-chroot again "
 "and choose 3."
@@ -604,7 +605,7 @@ msgstr ""
 "Auf diesem System gibt es kein kiro-hwd, mit dem du den Treiber auswählen "
 "kannst. Führe kiro-chroot erneut aus und wähle 3."
 
-#: usr/local/bin/kiro-chroot:245
+#: usr/local/bin/kiro-chroot:247
 msgid ""
 "There is no separate driver to install for this computer. The drivers for "
 "AMD, Intel and older NVIDIA cards come with the update: run kiro-chroot "
@@ -615,15 +616,15 @@ msgstr ""
 "Führe kiro-chroot erneut aus und wähle 1."
 
 #. Translators: keep [y/N] as it is, only y and n are accepted.
-#: usr/local/bin/kiro-chroot:249
+#: usr/local/bin/kiro-chroot:251
 msgid "Update the system and install this driver? [y/N]"
 msgstr "System aktualisieren und diesen Treiber installieren? [y/N]"
 
-#: usr/local/bin/kiro-chroot:263
+#: usr/local/bin/kiro-chroot:265
 msgid "INSIDE YOUR INSTALLED SYSTEM"
 msgstr "IN DEINEM INSTALLIERTEN SYSTEM"
 
-#: usr/local/bin/kiro-chroot:288
+#: usr/local/bin/kiro-chroot:290
 msgid ""
 "You are now inside your installed system. Nothing is repaired yet: now it is "
 "your turn."
@@ -631,7 +632,7 @@ msgstr ""
 "Du bist jetzt in deinem installierten System. Es ist noch nichts repariert: "
 "Jetzt bist du dran."
 
-#: usr/local/bin/kiro-chroot:290
+#: usr/local/bin/kiro-chroot:292
 msgid ""
 "Repair it. For example, update it and put the kernels back (arrow up brings "
 "this line):"
@@ -640,61 +641,68 @@ msgstr ""
 "neu installieren (mit der Pfeiltaste nach oben rufst du diese Zeile wieder "
 "auf):"
 
-#: usr/local/bin/kiro-chroot:292 usr/local/bin/kiro-chroot:308
+#: usr/local/bin/kiro-chroot:294 usr/local/bin/kiro-chroot:310
 msgid "Leave:"
 msgstr "Beenden:"
 
-#: usr/local/bin/kiro-chroot:293 usr/local/bin/kiro-chroot:313
+#: usr/local/bin/kiro-chroot:295 usr/local/bin/kiro-chroot:315
 msgid "Restart without the USB stick."
 msgstr "Starte ohne den USB-Stick neu."
 
-#: usr/local/bin/kiro-chroot:295 usr/local/bin/kiro-chroot:315
+#: usr/local/bin/kiro-chroot:297 usr/local/bin/kiro-chroot:317
 msgid "More help:"
 msgstr "Weitere Hilfe:"
 
-#: usr/local/bin/kiro-chroot:303
+#: usr/local/bin/kiro-chroot:305
 msgid ""
 "Your system is mounted on /mnt. Nothing is repaired yet: now it is your turn."
 msgstr ""
 "Dein System ist unter /mnt eingehängt. Es ist noch nichts repariert: Jetzt "
 "bist du dran."
 
-#: usr/local/bin/kiro-chroot:305
+#: usr/local/bin/kiro-chroot:307
 msgid "Step inside:"
 msgstr "Ins System wechseln:"
 
-#: usr/local/bin/kiro-chroot:306
+#: usr/local/bin/kiro-chroot:308
 msgid "Repair it. For example, update it and put the kernels back:"
 msgstr ""
 "Repariere es. Aktualisiere es zum Beispiel und installiere die Kernel erneut:"
 
-#: usr/local/bin/kiro-chroot:309
+#: usr/local/bin/kiro-chroot:311
 msgid "Unmount it:"
 msgstr "Aushängen:"
 
+#. Translators: keep [Y/n] as it is, only y and n are accepted.
 #: usr/local/bin/kiro-chroot:325
+msgid "Something is still mounted on /mnt. Shall I unmount it for you? [Y/n]"
+msgstr ""
+"Unter /mnt ist noch etwas eingehängt. Soll ich es für dich aushängen? [Y/n]"
+
+#: usr/local/bin/kiro-chroot:328
+msgid ""
+"It is still in use. Close the other terminals that work in it, then run kiro-"
+"chroot again."
+msgstr ""
+"Es wird noch verwendet. Schließe die anderen Terminals, die darauf "
+"zugreifen, und führe kiro-chroot erneut aus."
+
+#: usr/local/bin/kiro-chroot:340
 msgid ""
 "Step into an installed system that no longer starts, from the live USB stick"
 msgstr ""
 "Mit dem Live-USB-Stick in ein installiertes System wechseln, das nicht mehr "
 "startet"
 
-#: usr/local/bin/kiro-chroot:351
+#: usr/local/bin/kiro-chroot:366
 msgid "Not a disk partition:"
 msgstr "Keine Festplattenpartition:"
 
-#: usr/local/bin/kiro-chroot:352
-msgid ""
-"Something is mounted on /mnt already. Unmount it first: sudo umount -R /mnt"
-msgstr ""
-"Unter /mnt ist bereits etwas eingehängt. Häng es zuerst aus: sudo umount -R /"
-"mnt"
-
-#: usr/local/bin/kiro-chroot:359
+#: usr/local/bin/kiro-chroot:374
 msgid "Looking for installed systems"
 msgstr "Suche nach installierten Systemen"
 
-#: usr/local/bin/kiro-chroot:364 usr/local/bin/kiro-enable-ssh:52
+#: usr/local/bin/kiro-chroot:379 usr/local/bin/kiro-enable-ssh:52
 #: usr/local/bin/kiro-fix-gpg-conf:46 usr/local/bin/kiro-fix-mirrors:46
 #: usr/local/bin/kiro-fix-pacman-conf:48 usr/local/bin/kiro-fix-pacman-keys:46
 #: usr/local/bin/kiro-get-mirrors:46 usr/local/bin/kiro-get-nemesis:48

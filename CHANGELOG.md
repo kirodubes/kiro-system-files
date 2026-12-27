@@ -7,6 +7,8 @@
   system, asks for the passphrase of an encrypted disk, and lets you choose (Erik): 1 repair it for me (update + kernels), 2 put the right NVIDIA driver
   back, 3 take me inside, 4 only mount it on `/mnt`. It shows every command it runs, so you learn the way by hand.
 - **You see where you are.** Inside your installed system the terminal has a dark purple background and its own prompt; after `exit` your colours return.
+- **Easier to run again.** Something still mounted on `/mnt`? It asks "Shall I unmount it for you?", Enter is enough. Arrow up brings the command back, and
+  inside your system the repair line. Encrypted disks are shown with their size: a swap partition is not needed for a repair, answer `n` there.
 - **It runs only from a USB stick.** On an installed system it explains what to do and stops: no password, no search, nothing changed.
 - **`kiro-fix-pacman-conf` no longer switches the CachyOS repository on.** The default `pacman.conf` it restores had `[cachyos]` active, while the
   installer leaves it off. It is commented out now, as on a fresh install. ATT's reset button uses the same file.

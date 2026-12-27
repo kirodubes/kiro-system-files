@@ -119,7 +119,7 @@ find_systems() {
 }
 
 unlock_disks() {
-    local wanted="$1" device name answer locked=()
+    local wanted="$1" device name answer label locked=()
     # A LUKS partition without a child device is still locked.
     while read -r device; do
         [[ -n "${wanted}" && "${device}" != "${wanted}" ]] && continue
@@ -128,8 +128,10 @@ unlock_disks() {
 
     for device in "${locked[@]}"; do
         if [[ -z "${wanted}" ]]; then
+            # With the size, or nobody can tell an encrypted swap partition (not needed here) from the system.
+            label="${device} ($(lsblk -dno SIZE "${device}" | tr -d ' '))"
             # Translators: keep [y/N] as it is, only y and n are accepted.
-            read -rp "$(_tf '$device is encrypted. Unlock it? [y/N]') " answer || answer=n
+            read -rp "$(_tf '$label is encrypted. Unlock it? [y/N]') " answer || answer=n
             [[ "${answer}" =~ ^[yY]$ ]] || continue
         fi
         # The name the installed system itself uses, so its fstab finds the disk.
@@ -315,6 +317,19 @@ leave_mounted() {
     log_info "$(_t "More help:") https://kiroproject.be/wiki/system-wont-boot.html"
 }
 
+# /mnt may still hold the system of an earlier round (choice 4). Enter is enough to go on.
+free_target() {
+    local answer
+    mountpoint -q "${TARGET}" || return 0
+    # Translators: keep [Y/n] as it is, only y and n are accepted.
+    read -rp "$(_t "Something is still mounted on /mnt. Shall I unmount it for you? [Y/n]") " answer || answer=n
+    [[ "${answer}" =~ ^[nN] ]] && die "$(_t "Nothing was changed.")"
+    if ! run umount -R "${TARGET}"; then
+        die "$(_t "It is still in use. Close the other terminals that work in it, then run kiro-chroot again.")"
+    fi
+    echo
+}
+
 main() {
     ROOT_DEVICE=""
     ACTION=""
@@ -349,7 +364,7 @@ main() {
     fi
     require_root_tools arch-chroot cryptsetup lsblk || exit 1
     [[ -z "${ROOT_DEVICE}" || -b "${ROOT_DEVICE}" ]] || die "$(_t "Not a disk partition:") ${ROOT_DEVICE}"
-    mountpoint -q "${TARGET}" && die "$(_t "Something is mounted on /mnt already. Unmount it first: sudo umount -R /mnt")"
+    [[ "${ACTION}" == dry-run ]] || free_target
 
     # Failures are answered in place with a clear message; the library's 10 second pause would only get in the way.
     trap - ERR
