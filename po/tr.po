@@ -377,7 +377,7 @@ msgid "Continue building $pkgbase anyway? [y/N]"
 msgstr "Yine de $pkgbase derlemesine devam edilsin mi? [y/N]"
 
 #: usr/local/bin/kiro-aur-check:200 usr/local/bin/kiro-aur-check-notice:111
-#: usr/local/bin/kiro-calamares-log:177 usr/local/bin/kiro-chroot:959
+#: usr/local/bin/kiro-calamares-log:177 usr/local/bin/kiro-chroot:965
 #: usr/local/bin/kiro-diag:388 usr/local/bin/kiro-enable-ssh:55
 #: usr/local/bin/kiro-fix-gpg-conf:49 usr/local/bin/kiro-fix-mirrors:49
 #: usr/local/bin/kiro-fix-pacman-conf:51 usr/local/bin/kiro-fix-pacman-keys:49
@@ -506,7 +506,7 @@ msgid "Unknown command? First type:"
 msgstr "Komut tanınmıyor mu? Önce şunu yazın:"
 
 #: usr/local/bin/kiro-chroot:171 usr/local/bin/kiro-chroot:758
-#: usr/local/bin/kiro-chroot:825 usr/local/bin/kiro-chroot:929
+#: usr/local/bin/kiro-chroot:825 usr/local/bin/kiro-chroot:935
 msgid "Nothing was changed."
 msgstr "Hiçbir şey değiştirilmedi."
 
@@ -538,7 +538,7 @@ msgid ""
 "The EFI partition of this system could not be mounted. Nothing was changed."
 msgstr "Bu sistemin EFI bölümü bağlanamadı. Hiçbir şey değiştirilmedi."
 
-#: usr/local/bin/kiro-chroot:229 usr/local/bin/kiro-chroot:945
+#: usr/local/bin/kiro-chroot:229 usr/local/bin/kiro-chroot:951
 msgid ""
 "Repair it for me: update the system, put the kernels and the boot loader back"
 msgstr ""
@@ -553,19 +553,19 @@ msgstr ""
 "Şunları da denetler: disk alanını, bozuk paketleri, paket anahtarlarını, "
 "fstab dosyasını, giriş ekranını ve başlatma sırasını"
 
-#: usr/local/bin/kiro-chroot:231 usr/local/bin/kiro-chroot:946
+#: usr/local/bin/kiro-chroot:231 usr/local/bin/kiro-chroot:952
 msgid "Put the right NVIDIA driver back"
 msgstr "Doğru NVIDIA sürücüsünü geri yükleyin"
 
-#: usr/local/bin/kiro-chroot:232 usr/local/bin/kiro-chroot:947
+#: usr/local/bin/kiro-chroot:232 usr/local/bin/kiro-chroot:953
 msgid "Put the desktop settings of Kiro back (kiro-skell)"
 msgstr "Kiro'nun masaüstü ayarlarını geri yükleyin (kiro-skell)"
 
-#: usr/local/bin/kiro-chroot:233 usr/local/bin/kiro-chroot:948
+#: usr/local/bin/kiro-chroot:233 usr/local/bin/kiro-chroot:954
 msgid "Take me inside, I do the repair myself"
 msgstr "Beni içeri alın; onarımı kendim yapacağım"
 
-#: usr/local/bin/kiro-chroot:234 usr/local/bin/kiro-chroot:949
+#: usr/local/bin/kiro-chroot:234 usr/local/bin/kiro-chroot:955
 msgid "Only mount it on /mnt, I do the rest"
 msgstr "Yalnızca /mnt konumuna bağlayın; gerisini ben yaparım"
 
@@ -904,7 +904,12 @@ msgstr ""
 msgid "Put the boot loader back:"
 msgstr "Önyükleyiciyi geri yükleyin:"
 
-#: usr/local/bin/kiro-chroot:883
+#. Translators: the same address with your language in it: https://kiroproject.be/nl/wiki/arch-chroot.html
+#: usr/local/bin/kiro-chroot:868
+msgid "https://kiroproject.be/wiki/arch-chroot.html"
+msgstr "https://kiroproject.be/tr/wiki/arch-chroot.html"
+
+#: usr/local/bin/kiro-chroot:889
 msgid ""
 "You are now inside your installed system. Nothing is repaired yet: now it is "
 "your turn."
@@ -912,49 +917,49 @@ msgstr ""
 "Şu anda kurulu sisteminizin içindesiniz. Henüz hiçbir şey onarılmadı: şimdi "
 "sıra sizde."
 
-#: usr/local/bin/kiro-chroot:885 usr/local/bin/kiro-chroot:911
+#: usr/local/bin/kiro-chroot:891 usr/local/bin/kiro-chroot:917
 msgid "Repair it, for example (arrow up brings these lines):"
 msgstr "Örneğin şu şekilde onarın (yukarı ok tuşu bu satırları getirir):"
 
-#: usr/local/bin/kiro-chroot:887 usr/local/bin/kiro-chroot:913
+#: usr/local/bin/kiro-chroot:893 usr/local/bin/kiro-chroot:919
 msgid "Leave:"
 msgstr "Çıkış:"
 
-#: usr/local/bin/kiro-chroot:888 usr/local/bin/kiro-chroot:918
+#: usr/local/bin/kiro-chroot:894 usr/local/bin/kiro-chroot:924
 msgid "Restart without the USB stick."
 msgstr "USB belleği çıkarıp yeniden başlatın."
 
-#: usr/local/bin/kiro-chroot:890 usr/local/bin/kiro-chroot:920
+#: usr/local/bin/kiro-chroot:896 usr/local/bin/kiro-chroot:926
 msgid "More help:"
 msgstr "Daha fazla yardım:"
 
-#: usr/local/bin/kiro-chroot:900
+#: usr/local/bin/kiro-chroot:906
 msgid "Take out the USB stick and restart."
 msgstr "USB belleği çıkarın ve yeniden başlatın."
 
-#: usr/local/bin/kiro-chroot:908
+#: usr/local/bin/kiro-chroot:914
 msgid ""
 "Your system is mounted on /mnt. Nothing is repaired yet: now it is your turn."
 msgstr ""
 "Sisteminiz /mnt noktasına bağlandı. Henüz hiçbir şey onarılmadı: şimdi sıra "
 "sizde."
 
-#: usr/local/bin/kiro-chroot:910
+#: usr/local/bin/kiro-chroot:916
 msgid "Step inside:"
 msgstr "Kurulu sisteme girin:"
 
-#: usr/local/bin/kiro-chroot:914
+#: usr/local/bin/kiro-chroot:920
 msgid "Unmount it:"
 msgstr "Bağlantısını kaldırın:"
 
 #. Translators: keep [Y/n] as it is, only y and n are accepted.
-#: usr/local/bin/kiro-chroot:928
+#: usr/local/bin/kiro-chroot:934
 msgid "Something is still mounted on /mnt. Shall I unmount it for you? [Y/n]"
 msgstr ""
 "/mnt üzerinde hâlâ bağlı bir şey var. Bağlantısını sizin için kaldırayım mı? "
 "[Y/n]"
 
-#: usr/local/bin/kiro-chroot:931
+#: usr/local/bin/kiro-chroot:937
 msgid ""
 "It is still in use. Close the other terminals that work in it, then run kiro-"
 "chroot again."
@@ -962,20 +967,20 @@ msgstr ""
 "Hâlâ kullanımda. Onu kullanan diğer terminal pencerelerini kapatın, ardından "
 "kiro-chroot komutunu yeniden çalıştırın."
 
-#: usr/local/bin/kiro-chroot:943
+#: usr/local/bin/kiro-chroot:949
 msgid ""
 "Step into an installed system that no longer starts, from the live USB stick"
 msgstr "Canlı USB bellekten artık açılmayan yüklü bir sisteme girin"
 
-#: usr/local/bin/kiro-chroot:970
+#: usr/local/bin/kiro-chroot:976
 msgid "Not a disk partition:"
 msgstr "Bir disk bölümü değil:"
 
-#: usr/local/bin/kiro-chroot:978
+#: usr/local/bin/kiro-chroot:984
 msgid "Looking for installed systems"
 msgstr "Yüklü sistemler aranıyor"
 
-#: usr/local/bin/kiro-chroot:983 usr/local/bin/kiro-enable-ssh:52
+#: usr/local/bin/kiro-chroot:989 usr/local/bin/kiro-enable-ssh:52
 #: usr/local/bin/kiro-fix-gpg-conf:46 usr/local/bin/kiro-fix-mirrors:46
 #: usr/local/bin/kiro-fix-pacman-conf:48 usr/local/bin/kiro-fix-pacman-keys:46
 #: usr/local/bin/kiro-get-mirrors:46 usr/local/bin/kiro-get-nemesis:48

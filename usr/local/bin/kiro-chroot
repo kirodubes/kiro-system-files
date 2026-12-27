@@ -15,7 +15,7 @@ set -Euo pipefail
 #
 #   Why: by hand this takes the right partition, the btrfs subvolume, the LUKS name from crypttab and
 #   the EFI partition. One of them wrong, and a repaired kernel lands in the wrong place.
-#   Users find it from: https://kiroproject.be/wiki/system-wont-boot.html
+#   Users find it from: https://kiroproject.be/wiki/arch-chroot.html
 #
 #   A repair tool, nothing else (Erik, 2026-12-27): no password reset, no way around encryption.
 #
@@ -862,6 +862,12 @@ loader_line() {
     echo "${line}"
 }
 
+# The wiki page in the language of the messages.
+help_page() {
+    # Translators: the same address with your language in it: https://kiroproject.be/nl/wiki/arch-chroot.html
+    _t "https://kiroproject.be/wiki/arch-chroot.html"
+}
+
 # These lines go in the bash history of that system, so arrow up brings them: nobody has to type the long ones, also not
 # after an own "arch-chroot /mnt" (choice 5). The one to run first comes last.
 fill_history() {
@@ -887,7 +893,7 @@ step_inside() {
     echo "  2. $(_t "Leave:") ${BOLD}exit${RESET}"
     echo "  3. $(_t "Restart without the USB stick.")"
     echo
-    log_info "$(_t "More help:") https://kiroproject.be/wiki/system-wont-boot.html"
+    log_info "$(_t "More help:") $(help_page)"
     echo
     fill_history
     loader_present || missing=true
@@ -917,7 +923,7 @@ leave_mounted() {
     done
     echo "  5. $(_t "Restart without the USB stick.")"
     echo
-    log_info "$(_t "More help:") https://kiroproject.be/wiki/system-wont-boot.html"
+    log_info "$(_t "More help:") $(help_page)"
 }
 
 # /mnt may still hold the system of an earlier round (choice 5). Enter is enough to go on.

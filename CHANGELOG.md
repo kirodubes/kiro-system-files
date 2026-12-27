@@ -29,6 +29,7 @@
 - Also with all of `/boot` emptied, on computers without UEFI (GRUB goes back on the disk), and from a USB stick that started the old way: GRUB then gets
   `--no-nvram`, or it stops half way. The processor updates (`intel-ucode`, `amd-ucode`) go in again when their file is gone.
 - Tested in VMs, each one repaired with choice 1 and started again: systemd-boot, Limine (btrfs), GRUB with UEFI, GRUB without UEFI.
+- "More help" leads to the wiki page "Repair Kiro from the USB stick", in the language of the messages (the wiki has 14 languages now).
 - The menu has a second line under choice 1 that says what else it checks (Erik).
 - Choice 1 looks at everything first and asks before each repair (Erik: "all of them sound good"): disk or EFI partition full (pacman cache, kernels
   that are no longer installed), damaged packages after a power cut, old or missing package keys, `/etc/fstab` lines for partitions that are gone,
