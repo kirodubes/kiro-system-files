@@ -377,7 +377,7 @@ msgid "Continue building $pkgbase anyway? [y/N]"
 msgstr "Mégis folytatod a(z) $pkgbase fordítását? [y/N]"
 
 #: usr/local/bin/kiro-aur-check:200 usr/local/bin/kiro-aur-check-notice:111
-#: usr/local/bin/kiro-calamares-log:177 usr/local/bin/kiro-chroot:355
+#: usr/local/bin/kiro-calamares-log:177 usr/local/bin/kiro-chroot:370
 #: usr/local/bin/kiro-diag:388 usr/local/bin/kiro-enable-ssh:55
 #: usr/local/bin/kiro-fix-gpg-conf:49 usr/local/bin/kiro-fix-mirrors:49
 #: usr/local/bin/kiro-fix-pacman-conf:51 usr/local/bin/kiro-fix-pacman-keys:49
@@ -467,7 +467,7 @@ msgstr "Figyelmeztetések"
 msgid "Errors / tracebacks"
 msgstr "Hibák / hibakövetések"
 
-#: usr/local/bin/kiro-chroot:64
+#: usr/local/bin/kiro-chroot:65
 msgid ""
 "The system is still in use. Close other terminals that work in it, then "
 "restart the computer."
@@ -476,102 +476,102 @@ msgstr ""
 "indítsd újra a számítógépet."
 
 #. Translators: keep [y/N] as it is, only y and n are accepted.
-#: usr/local/bin/kiro-chroot:134
+#: usr/local/bin/kiro-chroot:135
 #, sh-format
 msgid "$label is encrypted. Unlock it? [y/N]"
 msgstr "$label titkosítva van. Feloldod? [y/N]"
 
-#: usr/local/bin/kiro-chroot:142
+#: usr/local/bin/kiro-chroot:143
 msgid "The disk could not be unlocked."
 msgstr "Nem sikerült feloldani a lemezt."
 
-#: usr/local/bin/kiro-chroot:151
+#: usr/local/bin/kiro-chroot:152
 msgid "You are in your own running system: there is nothing to rescue here."
 msgstr "A saját futó rendszeredben vagy: itt nincs mit helyreállítani."
 
-#: usr/local/bin/kiro-chroot:153
+#: usr/local/bin/kiro-chroot:154
 msgid "kiro-chroot is for a computer that no longer starts. When that happens:"
 msgstr ""
 "A kiro-chroot olyan számítógép helyreállítására való, amely már nem indul "
 "el. Ilyenkor:"
 
-#: usr/local/bin/kiro-chroot:155
+#: usr/local/bin/kiro-chroot:156
 msgid "Start the computer from your Kiro USB stick."
 msgstr "Indítsd el a számítógépet a Kiro USB-meghajtóról."
 
-#: usr/local/bin/kiro-chroot:156
+#: usr/local/bin/kiro-chroot:157
 msgid "Open a terminal there and type:"
 msgstr "Ott nyiss meg egy terminált, és írd be:"
 
-#: usr/local/bin/kiro-chroot:157
+#: usr/local/bin/kiro-chroot:158
 msgid "Unknown command? First type:"
 msgstr "Ismeretlen parancs? Először ezt írd be:"
 
-#: usr/local/bin/kiro-chroot:159 usr/local/bin/kiro-chroot:252
-#: usr/local/bin/kiro-chroot:326
+#: usr/local/bin/kiro-chroot:160 usr/local/bin/kiro-chroot:253
+#: usr/local/bin/kiro-chroot:341
 msgid "Nothing was changed."
 msgstr "Semmi sem változott."
 
-#: usr/local/bin/kiro-chroot:165
+#: usr/local/bin/kiro-chroot:166
 msgid "No installed Arch-based system found."
 msgstr "Nem található telepített Arch-alapú rendszer."
 
-#: usr/local/bin/kiro-chroot:176
+#: usr/local/bin/kiro-chroot:177
 #, sh-format
 msgid "Which system? [1-$count]"
 msgstr "Melyik rendszert választod? [1-$count]"
 
-#: usr/local/bin/kiro-chroot:177 usr/local/bin/kiro-chroot:211
+#: usr/local/bin/kiro-chroot:178 usr/local/bin/kiro-chroot:212
 msgid "That is not one of the numbers."
 msgstr "Ez nem szerepel a számok között."
 
-#: usr/local/bin/kiro-chroot:186
+#: usr/local/bin/kiro-chroot:187
 msgid "The system could not be mounted."
 msgstr "Nem sikerült csatolni a rendszert."
 
-#: usr/local/bin/kiro-chroot:188
+#: usr/local/bin/kiro-chroot:189
 msgid "Not everything in /etc/fstab could be mounted. See the messages above."
 msgstr ""
 "Nem sikerült mindent csatolni az /etc/fstab alapján. Nézd meg a fenti "
 "üzeneteket."
 
-#: usr/local/bin/kiro-chroot:192
+#: usr/local/bin/kiro-chroot:193
 msgid ""
 "The EFI partition of this system could not be mounted. Nothing was changed."
 msgstr "Nem sikerült csatolni a rendszer EFI-partícióját. Semmi sem változott."
 
-#: usr/local/bin/kiro-chroot:200 usr/local/bin/kiro-chroot:342
+#: usr/local/bin/kiro-chroot:201 usr/local/bin/kiro-chroot:357
 msgid "Repair it for me: update the system and put the kernels back"
 msgstr "Javítsd meg nekem: frissítsd a rendszert, és tedd vissza a kerneleket"
 
-#: usr/local/bin/kiro-chroot:201 usr/local/bin/kiro-chroot:343
+#: usr/local/bin/kiro-chroot:202 usr/local/bin/kiro-chroot:358
 msgid "Put the right NVIDIA driver back"
 msgstr "Állítsd vissza a megfelelő NVIDIA-illesztőprogramot"
 
-#: usr/local/bin/kiro-chroot:202 usr/local/bin/kiro-chroot:344
+#: usr/local/bin/kiro-chroot:203 usr/local/bin/kiro-chroot:359
 msgid "Take me inside, I do the repair myself"
 msgstr "Vigyél be a rendszerbe, a javítást én végzem"
 
-#: usr/local/bin/kiro-chroot:203 usr/local/bin/kiro-chroot:345
+#: usr/local/bin/kiro-chroot:204 usr/local/bin/kiro-chroot:360
 msgid "Only mount it on /mnt, I do the rest"
 msgstr "Csak csatold fel a /mnt könyvtárba, a többit én intézem"
 
-#: usr/local/bin/kiro-chroot:205
+#: usr/local/bin/kiro-chroot:206
 msgid "What do you want? [1-4]"
 msgstr "Mit szeretnél? [1-4]"
 
-#: usr/local/bin/kiro-chroot:220
+#: usr/local/bin/kiro-chroot:221
 msgid ""
 "No installed kernel found to put back. Run kiro-chroot again and choose 3."
 msgstr ""
 "Nem található visszaállítható telepített kernel. Futtasd újra a kiro-chroot "
 "parancsot, és válaszd a 3-as lehetőséget."
 
-#: usr/local/bin/kiro-chroot:227
+#: usr/local/bin/kiro-chroot:228
 msgid "Done. Take out the USB stick and restart."
 msgstr "Kész. Húzd ki az USB-meghajtót, és indítsd újra a gépet."
 
-#: usr/local/bin/kiro-chroot:228
+#: usr/local/bin/kiro-chroot:229
 msgid ""
 "Does it still not start? Then something else is wrong. Run kiro-chroot again "
 "and choose 3."
@@ -579,7 +579,7 @@ msgstr ""
 "Még mindig nem indul? Akkor valami más a gond. Futtasd újra a kiro-chroot "
 "parancsot, és válaszd a 3-as lehetőséget."
 
-#: usr/local/bin/kiro-chroot:234 usr/local/bin/kiro-chroot:257
+#: usr/local/bin/kiro-chroot:235 usr/local/bin/kiro-chroot:258
 msgid ""
 "The repair did not finish. See the messages above, or run kiro-chroot again "
 "and choose 3."
@@ -587,7 +587,7 @@ msgstr ""
 "A javítás nem fejeződött be. Nézd meg a fenti üzeneteket, vagy futtasd újra "
 "a kiro-chroot parancsot, és válaszd a 3-as lehetőséget."
 
-#: usr/local/bin/kiro-chroot:240
+#: usr/local/bin/kiro-chroot:241
 msgid ""
 "That system has no kiro-hwd to choose the driver with. Run kiro-chroot again "
 "and choose 3."
@@ -596,7 +596,7 @@ msgstr ""
 "illesztőprogramot. Futtasd újra a kiro-chroot parancsot, és válaszd a 3-as "
 "lehetőséget."
 
-#: usr/local/bin/kiro-chroot:247
+#: usr/local/bin/kiro-chroot:248
 msgid ""
 "There is no separate driver to install for this computer. The drivers for "
 "AMD, Intel and older NVIDIA cards come with the update: run kiro-chroot "
@@ -608,15 +608,25 @@ msgstr ""
 "lehetőséget."
 
 #. Translators: keep [y/N] as it is, only y and n are accepted.
-#: usr/local/bin/kiro-chroot:251
+#: usr/local/bin/kiro-chroot:252
 msgid "Update the system and install this driver? [y/N]"
 msgstr "Frissíted a rendszert, és telepíted ezt az illesztőprogramot? [y/N]"
 
-#: usr/local/bin/kiro-chroot:265
+#: usr/local/bin/kiro-chroot:266
 msgid "INSIDE YOUR INSTALLED SYSTEM"
 msgstr "A TELEPÍTETT RENDSZEREDEN BELÜL"
 
+#: usr/local/bin/kiro-chroot:288
+msgid "Update it and put the kernels back:"
+msgstr "Frissítsd, és tedd vissza a kerneleket:"
+
 #: usr/local/bin/kiro-chroot:290
+msgid "Put the right NVIDIA driver back, then also run the line above:"
+msgstr ""
+"Telepítsd újra a megfelelő NVIDIA-illesztőprogramot, majd futtasd a fenti "
+"sort is:"
+
+#: usr/local/bin/kiro-chroot:303
 msgid ""
 "You are now inside your installed system. Nothing is repaired yet: now it is "
 "your turn."
@@ -624,51 +634,43 @@ msgstr ""
 "Most már a telepített rendszeredben vagy. Még semmi sincs megjavítva: most "
 "rajtad a sor."
 
-#: usr/local/bin/kiro-chroot:292
-msgid ""
-"Repair it. For example, update it and put the kernels back (arrow up brings "
-"this line):"
-msgstr ""
-"Javítsd meg. Például frissítsd, és telepítsd újra a kerneleket (a felfelé "
-"mutató nyíllal visszahozhatod ezt a sort):"
+#: usr/local/bin/kiro-chroot:305 usr/local/bin/kiro-chroot:323
+msgid "Repair it, for example (arrow up brings these lines):"
+msgstr "Javítsd meg, például (a felfelé nyíllal előhívhatod ezeket a sorokat):"
 
-#: usr/local/bin/kiro-chroot:294 usr/local/bin/kiro-chroot:310
+#: usr/local/bin/kiro-chroot:307 usr/local/bin/kiro-chroot:325
 msgid "Leave:"
 msgstr "Kilépés:"
 
-#: usr/local/bin/kiro-chroot:295 usr/local/bin/kiro-chroot:315
+#: usr/local/bin/kiro-chroot:308 usr/local/bin/kiro-chroot:330
 msgid "Restart without the USB stick."
 msgstr "Indítsd újra a gépet az USB-meghajtó nélkül."
 
-#: usr/local/bin/kiro-chroot:297 usr/local/bin/kiro-chroot:317
+#: usr/local/bin/kiro-chroot:310 usr/local/bin/kiro-chroot:332
 msgid "More help:"
 msgstr "További segítség:"
 
-#: usr/local/bin/kiro-chroot:305
+#: usr/local/bin/kiro-chroot:320
 msgid ""
 "Your system is mounted on /mnt. Nothing is repaired yet: now it is your turn."
 msgstr ""
 "A rendszered a /mnt könyvtárba van csatolva. Még semmi sincs megjavítva: "
 "most rajtad a sor."
 
-#: usr/local/bin/kiro-chroot:307
+#: usr/local/bin/kiro-chroot:322
 msgid "Step inside:"
 msgstr "Lépj be:"
 
-#: usr/local/bin/kiro-chroot:308
-msgid "Repair it. For example, update it and put the kernels back:"
-msgstr "Javítsd meg. Például frissítsd, és telepítsd újra a kerneleket:"
-
-#: usr/local/bin/kiro-chroot:311
+#: usr/local/bin/kiro-chroot:326
 msgid "Unmount it:"
 msgstr "Csatold le:"
 
 #. Translators: keep [Y/n] as it is, only y and n are accepted.
-#: usr/local/bin/kiro-chroot:325
+#: usr/local/bin/kiro-chroot:340
 msgid "Something is still mounted on /mnt. Shall I unmount it for you? [Y/n]"
 msgstr "Még mindig csatolva van valami a /mnt-re. Lecsatoljam neked? [Y/n]"
 
-#: usr/local/bin/kiro-chroot:328
+#: usr/local/bin/kiro-chroot:343
 msgid ""
 "It is still in use. Close the other terminals that work in it, then run kiro-"
 "chroot again."
@@ -676,21 +678,21 @@ msgstr ""
 "Még használatban van. Zárd be a benne dolgozó többi terminált, majd futtasd "
 "újra a kiro-chroot parancsot."
 
-#: usr/local/bin/kiro-chroot:340
+#: usr/local/bin/kiro-chroot:355
 msgid ""
 "Step into an installed system that no longer starts, from the live USB stick"
 msgstr ""
 "Belépés egy már nem induló telepített rendszerbe az élő USB-meghajtóról"
 
-#: usr/local/bin/kiro-chroot:366
+#: usr/local/bin/kiro-chroot:381
 msgid "Not a disk partition:"
 msgstr "Ez nem lemezpartíció:"
 
-#: usr/local/bin/kiro-chroot:374
+#: usr/local/bin/kiro-chroot:389
 msgid "Looking for installed systems"
 msgstr "Telepített rendszerek keresése"
 
-#: usr/local/bin/kiro-chroot:379 usr/local/bin/kiro-enable-ssh:52
+#: usr/local/bin/kiro-chroot:394 usr/local/bin/kiro-enable-ssh:52
 #: usr/local/bin/kiro-fix-gpg-conf:46 usr/local/bin/kiro-fix-mirrors:46
 #: usr/local/bin/kiro-fix-pacman-conf:48 usr/local/bin/kiro-fix-pacman-keys:46
 #: usr/local/bin/kiro-get-mirrors:46 usr/local/bin/kiro-get-nemesis:48

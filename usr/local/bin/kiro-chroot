@@ -33,6 +33,7 @@ TARGET=/mnt
 PROBE=/run/kiro-chroot-probe
 # shellcheck disable=SC2016  # shown to the user and put in the history inside, not run here
 REPAIR_LINE='pacman -Syu $(pacman -Qqo /usr/lib/modules/*/pkgbase)'
+DRIVER_LINE='kiro-hwd install'
 UNLOCKED=()     # LUKS names opened by this run, locked again at the end
 KERNELS=()      # kernel packages of the chosen system
 MARKED=false    # true: the terminal has the purple background
@@ -268,11 +269,11 @@ enter_marked() {
         MARKED=true
     fi
     echo "${CYAN}  \$ arch-chroot ${TARGET}${RESET}"
-    # PROMPT_COMMAND runs after the .bashrc of that system, so its own prompt does not win. The first time it also puts
-    # the repair in the history: arrow up. Label and line go along as variables, a translation may hold a quote.
+    # PROMPT_COMMAND runs after the .bashrc of that system, so its own prompt does not win. The label goes along as a
+    # variable: a translation may hold a quote.
     # shellcheck disable=SC2016  # expanded by the shell inside
-    arch-chroot "${TARGET}" env KIRO_CHROOT_LABEL="${label}" KIRO_CHROOT_REPAIR="${REPAIR_LINE}" \
-        PROMPT_COMMAND='[[ -n "$KIRO_CHROOT_REPAIR" ]] && history -s "$KIRO_CHROOT_REPAIR" && KIRO_CHROOT_REPAIR=; PS1="\[\e[1m\][${KIRO_CHROOT_LABEL}]\[\e[0m\] \w # "' bash -i || true
+    arch-chroot "${TARGET}" env KIRO_CHROOT_LABEL="${label}" \
+        PROMPT_COMMAND='PS1="\[\e[1m\][${KIRO_CHROOT_LABEL}]\[\e[0m\] \w # "' bash -i || true
     unmark
 }
 
@@ -281,32 +282,46 @@ unmark() {
     MARKED=false
 }
 
-# The one repair that solves most cases, shown as an example.
-show_repair() {
-    echo "        ${BOLD}${REPAIR_LINE}${RESET}"
+# The two repairs that solve most cases, shown as examples. The driver needs the first line after it: that one makes
+# the start-up files again, with every boot loader.
+show_repairs() {
+    echo "       $(_t "Update it and put the kernels back:")"
+    echo "         ${BOLD}${REPAIR_LINE}${RESET}"
+    echo "       $(_t "Put the right NVIDIA driver back, then also run the line above:")"
+    echo "         ${BOLD}${DRIVER_LINE}${RESET}"
+}
+
+# Both lines go in the bash history of that system, so arrow up brings them: nobody has to type the long one, also not
+# after an own "arch-chroot /mnt" (choice 4). The long one last, so it comes first.
+fill_history() {
+    local file="${TARGET}/root/.bash_history" both="${DRIVER_LINE}"$'\n'"${REPAIR_LINE}"
+    [[ "$(tail -n 2 "${file}" 2>/dev/null)" == "${both}" ]] && return 0
+    (umask 077 && echo "${both}" >>"${file}")
 }
 
 step_inside() {
     log_success "$(_t "You are now inside your installed system. Nothing is repaired yet: now it is your turn.")"
     echo
-    echo "  1. $(_t "Repair it. For example, update it and put the kernels back (arrow up brings this line):")"
-    show_repair
+    echo "  1. $(_t "Repair it, for example (arrow up brings these lines):")"
+    show_repairs
     echo "  2. $(_t "Leave:") ${BOLD}exit${RESET}"
     echo "  3. $(_t "Restart without the USB stick.")"
     echo
     log_info "$(_t "More help:") https://kiroproject.be/wiki/system-wont-boot.html"
     echo
+    fill_history
     enter_marked
 }
 
 leave_mounted() {
     local name
     KEEP=true
+    fill_history
     log_success "$(_t "Your system is mounted on /mnt. Nothing is repaired yet: now it is your turn.")"
     echo
     echo "  1. $(_t "Step inside:") ${BOLD}sudo arch-chroot ${TARGET}${RESET}"
-    echo "  2. $(_t "Repair it. For example, update it and put the kernels back:")"
-    show_repair
+    echo "  2. $(_t "Repair it, for example (arrow up brings these lines):")"
+    show_repairs
     echo "  3. $(_t "Leave:") ${BOLD}exit${RESET}"
     echo "  4. $(_t "Unmount it:") ${BOLD}sudo umount -R ${TARGET}${RESET}"
     for name in "${UNLOCKED[@]}"; do

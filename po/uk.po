@@ -368,7 +368,7 @@ msgid "Continue building $pkgbase anyway? [y/N]"
 msgstr ""
 
 #: usr/local/bin/kiro-aur-check:200 usr/local/bin/kiro-aur-check-notice:111
-#: usr/local/bin/kiro-calamares-log:177 usr/local/bin/kiro-chroot:355
+#: usr/local/bin/kiro-calamares-log:177 usr/local/bin/kiro-chroot:370
 #: usr/local/bin/kiro-diag:388 usr/local/bin/kiro-enable-ssh:55
 #: usr/local/bin/kiro-fix-gpg-conf:49 usr/local/bin/kiro-fix-mirrors:49
 #: usr/local/bin/kiro-fix-pacman-conf:51 usr/local/bin/kiro-fix-pacman-keys:49
@@ -451,121 +451,121 @@ msgstr ""
 msgid "Errors / tracebacks"
 msgstr ""
 
-#: usr/local/bin/kiro-chroot:64
+#: usr/local/bin/kiro-chroot:65
 msgid ""
 "The system is still in use. Close other terminals that work in it, then "
 "restart the computer."
 msgstr ""
 
 #. Translators: keep [y/N] as it is, only y and n are accepted.
-#: usr/local/bin/kiro-chroot:134
+#: usr/local/bin/kiro-chroot:135
 #, sh-format
 msgid "$label is encrypted. Unlock it? [y/N]"
 msgstr ""
 
-#: usr/local/bin/kiro-chroot:142
+#: usr/local/bin/kiro-chroot:143
 msgid "The disk could not be unlocked."
 msgstr ""
 
-#: usr/local/bin/kiro-chroot:151
+#: usr/local/bin/kiro-chroot:152
 msgid "You are in your own running system: there is nothing to rescue here."
 msgstr ""
 
-#: usr/local/bin/kiro-chroot:153
+#: usr/local/bin/kiro-chroot:154
 msgid "kiro-chroot is for a computer that no longer starts. When that happens:"
 msgstr ""
 
-#: usr/local/bin/kiro-chroot:155
+#: usr/local/bin/kiro-chroot:156
 msgid "Start the computer from your Kiro USB stick."
 msgstr ""
 
-#: usr/local/bin/kiro-chroot:156
+#: usr/local/bin/kiro-chroot:157
 msgid "Open a terminal there and type:"
 msgstr ""
 
-#: usr/local/bin/kiro-chroot:157
+#: usr/local/bin/kiro-chroot:158
 msgid "Unknown command? First type:"
 msgstr ""
 
-#: usr/local/bin/kiro-chroot:159 usr/local/bin/kiro-chroot:252
-#: usr/local/bin/kiro-chroot:326
+#: usr/local/bin/kiro-chroot:160 usr/local/bin/kiro-chroot:253
+#: usr/local/bin/kiro-chroot:341
 msgid "Nothing was changed."
 msgstr ""
 
-#: usr/local/bin/kiro-chroot:165
+#: usr/local/bin/kiro-chroot:166
 msgid "No installed Arch-based system found."
 msgstr ""
 
-#: usr/local/bin/kiro-chroot:176
+#: usr/local/bin/kiro-chroot:177
 #, sh-format
 msgid "Which system? [1-$count]"
 msgstr ""
 
-#: usr/local/bin/kiro-chroot:177 usr/local/bin/kiro-chroot:211
+#: usr/local/bin/kiro-chroot:178 usr/local/bin/kiro-chroot:212
 msgid "That is not one of the numbers."
 msgstr ""
 
-#: usr/local/bin/kiro-chroot:186
+#: usr/local/bin/kiro-chroot:187
 msgid "The system could not be mounted."
 msgstr ""
 
-#: usr/local/bin/kiro-chroot:188
+#: usr/local/bin/kiro-chroot:189
 msgid "Not everything in /etc/fstab could be mounted. See the messages above."
 msgstr ""
 
-#: usr/local/bin/kiro-chroot:192
+#: usr/local/bin/kiro-chroot:193
 msgid ""
 "The EFI partition of this system could not be mounted. Nothing was changed."
 msgstr ""
 
-#: usr/local/bin/kiro-chroot:200 usr/local/bin/kiro-chroot:342
+#: usr/local/bin/kiro-chroot:201 usr/local/bin/kiro-chroot:357
 msgid "Repair it for me: update the system and put the kernels back"
 msgstr ""
 
-#: usr/local/bin/kiro-chroot:201 usr/local/bin/kiro-chroot:343
+#: usr/local/bin/kiro-chroot:202 usr/local/bin/kiro-chroot:358
 msgid "Put the right NVIDIA driver back"
 msgstr ""
 
-#: usr/local/bin/kiro-chroot:202 usr/local/bin/kiro-chroot:344
+#: usr/local/bin/kiro-chroot:203 usr/local/bin/kiro-chroot:359
 msgid "Take me inside, I do the repair myself"
 msgstr ""
 
-#: usr/local/bin/kiro-chroot:203 usr/local/bin/kiro-chroot:345
+#: usr/local/bin/kiro-chroot:204 usr/local/bin/kiro-chroot:360
 msgid "Only mount it on /mnt, I do the rest"
 msgstr ""
 
-#: usr/local/bin/kiro-chroot:205
+#: usr/local/bin/kiro-chroot:206
 msgid "What do you want? [1-4]"
 msgstr ""
 
-#: usr/local/bin/kiro-chroot:220
+#: usr/local/bin/kiro-chroot:221
 msgid ""
 "No installed kernel found to put back. Run kiro-chroot again and choose 3."
 msgstr ""
 
-#: usr/local/bin/kiro-chroot:227
+#: usr/local/bin/kiro-chroot:228
 msgid "Done. Take out the USB stick and restart."
 msgstr ""
 
-#: usr/local/bin/kiro-chroot:228
+#: usr/local/bin/kiro-chroot:229
 msgid ""
 "Does it still not start? Then something else is wrong. Run kiro-chroot again "
 "and choose 3."
 msgstr ""
 
-#: usr/local/bin/kiro-chroot:234 usr/local/bin/kiro-chroot:257
+#: usr/local/bin/kiro-chroot:235 usr/local/bin/kiro-chroot:258
 msgid ""
 "The repair did not finish. See the messages above, or run kiro-chroot again "
 "and choose 3."
 msgstr ""
 
-#: usr/local/bin/kiro-chroot:240
+#: usr/local/bin/kiro-chroot:241
 msgid ""
 "That system has no kiro-hwd to choose the driver with. Run kiro-chroot again "
 "and choose 3."
 msgstr ""
 
-#: usr/local/bin/kiro-chroot:247
+#: usr/local/bin/kiro-chroot:248
 msgid ""
 "There is no separate driver to install for this computer. The drivers for "
 "AMD, Intel and older NVIDIA cards come with the update: run kiro-chroot "
@@ -573,80 +573,82 @@ msgid ""
 msgstr ""
 
 #. Translators: keep [y/N] as it is, only y and n are accepted.
-#: usr/local/bin/kiro-chroot:251
+#: usr/local/bin/kiro-chroot:252
 msgid "Update the system and install this driver? [y/N]"
 msgstr ""
 
-#: usr/local/bin/kiro-chroot:265
+#: usr/local/bin/kiro-chroot:266
 msgid "INSIDE YOUR INSTALLED SYSTEM"
 msgstr ""
 
+#: usr/local/bin/kiro-chroot:288
+msgid "Update it and put the kernels back:"
+msgstr ""
+
 #: usr/local/bin/kiro-chroot:290
+msgid "Put the right NVIDIA driver back, then also run the line above:"
+msgstr ""
+
+#: usr/local/bin/kiro-chroot:303
 msgid ""
 "You are now inside your installed system. Nothing is repaired yet: now it is "
 "your turn."
 msgstr ""
 
-#: usr/local/bin/kiro-chroot:292
-msgid ""
-"Repair it. For example, update it and put the kernels back (arrow up brings "
-"this line):"
+#: usr/local/bin/kiro-chroot:305 usr/local/bin/kiro-chroot:323
+msgid "Repair it, for example (arrow up brings these lines):"
 msgstr ""
 
-#: usr/local/bin/kiro-chroot:294 usr/local/bin/kiro-chroot:310
+#: usr/local/bin/kiro-chroot:307 usr/local/bin/kiro-chroot:325
 msgid "Leave:"
 msgstr ""
 
-#: usr/local/bin/kiro-chroot:295 usr/local/bin/kiro-chroot:315
+#: usr/local/bin/kiro-chroot:308 usr/local/bin/kiro-chroot:330
 msgid "Restart without the USB stick."
 msgstr ""
 
-#: usr/local/bin/kiro-chroot:297 usr/local/bin/kiro-chroot:317
+#: usr/local/bin/kiro-chroot:310 usr/local/bin/kiro-chroot:332
 msgid "More help:"
 msgstr ""
 
-#: usr/local/bin/kiro-chroot:305
+#: usr/local/bin/kiro-chroot:320
 msgid ""
 "Your system is mounted on /mnt. Nothing is repaired yet: now it is your turn."
 msgstr ""
 
-#: usr/local/bin/kiro-chroot:307
+#: usr/local/bin/kiro-chroot:322
 msgid "Step inside:"
 msgstr ""
 
-#: usr/local/bin/kiro-chroot:308
-msgid "Repair it. For example, update it and put the kernels back:"
-msgstr ""
-
-#: usr/local/bin/kiro-chroot:311
+#: usr/local/bin/kiro-chroot:326
 msgid "Unmount it:"
 msgstr ""
 
 #. Translators: keep [Y/n] as it is, only y and n are accepted.
-#: usr/local/bin/kiro-chroot:325
+#: usr/local/bin/kiro-chroot:340
 msgid "Something is still mounted on /mnt. Shall I unmount it for you? [Y/n]"
 msgstr ""
 
-#: usr/local/bin/kiro-chroot:328
+#: usr/local/bin/kiro-chroot:343
 msgid ""
 "It is still in use. Close the other terminals that work in it, then run kiro-"
 "chroot again."
 msgstr ""
 
-#: usr/local/bin/kiro-chroot:340
+#: usr/local/bin/kiro-chroot:355
 msgid ""
 "Step into an installed system that no longer starts, from the live USB stick"
 msgstr ""
 
-#: usr/local/bin/kiro-chroot:366
+#: usr/local/bin/kiro-chroot:381
 msgid "Not a disk partition:"
 msgstr ""
 
-#: usr/local/bin/kiro-chroot:374
+#: usr/local/bin/kiro-chroot:389
 msgid "Looking for installed systems"
 msgstr ""
 
-#: usr/local/bin/kiro-chroot:379 usr/local/bin/kiro-enable-ssh:52
+#: usr/local/bin/kiro-chroot:394 usr/local/bin/kiro-enable-ssh:52
 #: usr/local/bin/kiro-fix-gpg-conf:46 usr/local/bin/kiro-fix-mirrors:46
 #: usr/local/bin/kiro-fix-pacman-conf:48 usr/local/bin/kiro-fix-pacman-keys:46
 #: usr/local/bin/kiro-get-mirrors:46 usr/local/bin/kiro-get-nemesis:48
