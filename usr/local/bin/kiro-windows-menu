@@ -1,0 +1,307 @@
+#!/bin/bash
+#####################################################################
+# Author    : Erik Dubois
+# Website   : https://kiroproject.be
+#####################################################################
+#
+#   DO NOT JUST RUN THIS. EXAMINE AND JUDGE. RUN AT YOUR OWN RISK.
+#
+#   Purpose:
+#   Give a Windows that has its own EFI partition a line in the boot menu
+#   of this system: systemd-boot, Limine or GRUB. Only our own line is
+#   written; the partition of Windows is only read.
+#   --remove takes the line out, and updates then leave it out.
+#   --windows-first lets Windows start by itself from that menu,
+#   --linux-first puts back what was the default before.
+#   --auto is for the pacman hook and kiro-chroot: it says nothing unless
+#   it adds the line, and it never fails.
+#
+#   Why: Kiro and Windows each have their own EFI partition, so neither
+#   can break the other, but systemd-boot and Limine then don't show
+#   Windows, and people think it is gone.
+#
+#####################################################################
+set -Euo pipefail
+
+# shellcheck source=/usr/local/lib/kiro-common.sh
+source /usr/local/lib/kiro-common.sh
+
+ESP="/boot/efi"
+ESP_TYPE="c12a7328-f81f-11d2-ba4b-00a0c93ec93b"
+SHELL_EFI="/usr/share/edk2-shell/x64/Shell.efi"
+HELPER="${ESP}/EFI/kiro-windows"
+ENTRY="${ESP}/loader/entries/windows.conf"
+LIMINE_CONF="${ESP}/limine.conf"
+LIMINE_MARK="comment: Windows on this computer, line made by Kiro"
+SWITCHED_OFF="/var/lib/kiro/windows-menu.off"
+OLD_DEFAULT="/var/lib/kiro/windows-menu.default"
+GRUB_SETTINGS="/etc/default/grub"
+SECURE_BOOT="/sys/firmware/efi/efivars/SecureBoot-8be4df61-93ca-11d2-aa0d-00e098032b8c"
+MODE="add"
+LOADER=""
+WINDOWS=""
+WORK=""
+
+cleanup() {
+    [[ -n "${WORK}" ]] || return 0
+    ! mountpoint -q "${WORK}" || umount "${WORK}"
+    rmdir "${WORK}"
+}
+trap cleanup EXIT
+
+# The same order as kiro-chroot.
+which_loader() {
+    if [[ -f /etc/default/limine && -f "${LIMINE_CONF}" ]]; then
+        LOADER=Limine
+    elif [[ -f /boot/grub/grub.cfg ]]; then
+        LOADER=GRUB
+    elif [[ -f "${ESP}/EFI/systemd/systemd-bootx64.efi" && -d "${ESP}/loader/entries" ]]; then
+        LOADER=systemd-boot
+    fi
+}
+
+# WINDOWS becomes the PARTUUID of the first other EFI partition that starts a Windows. An installation stick has no
+# bootmgfw.efi together with a BCD.
+find_windows() {
+    local dev uuid type own
+    own="$(findmnt -no SOURCE "${ESP}")"
+    WORK="$(mktemp -d)"
+    while read -r dev uuid type; do
+        [[ "${type,,}" == "${ESP_TYPE}" && "${dev}" != "${own}" ]] || continue
+        mount -t vfat -o ro "${dev}" "${WORK}" 2>/dev/null || continue
+        if [[ -f "${WORK}/EFI/Microsoft/Boot/bootmgfw.efi" && -f "${WORK}/EFI/Microsoft/Boot/BCD" ]]; then
+            WINDOWS="${uuid}"
+        fi
+        umount "${WORK}"
+        [[ -z "${WINDOWS}" ]] || return 0
+    done < <(lsblk -rpno PATH,PARTUUID,PARTTYPE | awk 'NF == 3')
+}
+
+# The fifth byte is the value. The EFI shell is not signed, so with Secure Boot its line would only give an error.
+# Not every computer has this file, and od without a file waits for the keyboard.
+secure_boot() {
+    [[ -r "${SECURE_BOOT}" && "$(od -An -t u1 -j 4 -N 1 "${SECURE_BOOT}" | tr -d ' ')" == 1 ]]
+}
+
+# Drops only the entry with our comment in it. Limine's own update tool removes loose # lines, so those can't mark it.
+remove_limine_entry() {
+    local new
+    grep -qF "${LIMINE_MARK}" "${LIMINE_CONF}" || return 0
+    new="$(awk -v mark="${LIMINE_MARK}" '
+        function flush() { if (entry != "" && !index(entry, mark)) printf "%s", entry; entry = "" }
+        /^\/[^\/]/ { flush(); inside = 1 }
+        inside { entry = entry $0 "\n"; next }
+        { print }
+        END { flush() }' "${LIMINE_CONF}")"
+    # An awk that failed must never empty the boot menu.
+    [[ -n "${new}" ]] || return 1
+    printf '%s\n' "${new}" >"${LIMINE_CONF}"
+}
+
+remove_line() {
+    rm -rf "${HELPER}"
+    rm -f "${ENTRY}"
+    [[ ! -f "${LIMINE_CONF}" ]] || remove_limine_entry
+}
+
+line_present() {
+    case "${LOADER}" in
+        Limine) grep -qF "${LIMINE_MARK}" "${LIMINE_CONF}" && grep -qF "guid(${WINDOWS})" "${LIMINE_CONF}" ;;
+        systemd-boot) [[ -f "${ENTRY}" && -f "${HELPER}/shellx64.efi" && -f "${HELPER}/startup.nsh" ]] ;;
+        GRUB) grep -qi "menuentry 'Windows" /boot/grub/grub.cfg ;;
+    esac
+}
+
+add_limine() {
+    printf '\n/Windows\n    %s\n    protocol: efi\n    path: guid(%s):/EFI/Microsoft/Boot/bootmgfw.efi\n' \
+        "${LIMINE_MARK}" "${WINDOWS}" >>"${LIMINE_CONF}"
+}
+
+# systemd-boot only starts files on its own partition, so a small EFI shell looks for Windows on the others.
+add_systemd_boot() {
+    install -Dm644 "${SHELL_EFI}" "${HELPER}/shellx64.efi" || return 1
+    cat >"${HELPER}/startup.nsh" <<'NSH' || return 1
+@echo -off
+for %d run (0 15)
+  if exist fs%d:\EFI\Microsoft\Boot\bootmgfw.efi then
+    if exist fs%d:\EFI\Microsoft\Boot\BCD then
+      echo Starting Windows...
+      fs%d:\EFI\Microsoft\Boot\bootmgfw.efi
+      goto END
+    endif
+  endif
+endfor
+echo Windows was not found on this computer.
+stall 5000000
+:END
+exit
+NSH
+    cat >"${ENTRY}" <<'CONF'
+title Windows
+sort-key windows
+efi /EFI/kiro-windows/shellx64.efi
+options -nointerrupt -noconsolein -noversion -nomap -delay 0
+CONF
+}
+
+add_line() {
+    case "${LOADER}" in
+        Limine) add_limine ;;
+        systemd-boot) add_systemd_boot ;;
+        GRUB) grub-mkconfig -o /boot/grub/grub.cfg ;;
+    esac && line_present
+}
+
+# Replaces the first line that sets this name, or adds it at the end.
+set_line() {
+    local file="$1" start="$2" value="$3" new
+    new="$(awk -v start="${start}" -v value="${value}" '
+        !done && index($0, start) == 1 { print start value; done = 1; next }
+        { print }
+        END { if (!done) print start value }' "${file}")"
+    [[ -n "${new}" ]] || return 1
+    printf '%s\n' "${new}" >"${file}"
+}
+
+# What starts by itself now. Empty for systemd-boot: there it is a setting in the computer on top of loader.conf.
+current_default() {
+    case "${LOADER}" in
+        Limine) sed -n 's/^default_entry: *//p' "${LIMINE_CONF}" | head -n 1 ;;
+        GRUB) sed -n 's/^GRUB_DEFAULT=//p' "${GRUB_SETTINGS}" | head -n 1 ;;
+    esac
+}
+
+set_default() {
+    case "${LOADER}" in
+        Limine) set_line "${LIMINE_CONF}" "default_entry: " "$1" ;;
+        GRUB)
+            set_line "${GRUB_SETTINGS}" "GRUB_DEFAULT=" "$1" && grub-mkconfig -o /boot/grub/grub.cfg
+            ;;
+        systemd-boot) bootctl set-default "$1" ;;
+    esac
+}
+
+windows_name() {
+    case "${LOADER}" in
+        Limine) echo "Windows" ;;
+        GRUB) sed -n "s/^menuentry 'Windows.*menuentry_id_option '\([^']*\)'.*/\1/p" /boot/grub/grub.cfg | head -n 1 ;;
+        systemd-boot) basename "${ENTRY}" ;;
+    esac
+}
+
+windows_first() {
+    local name
+    add || return 1
+    [[ -n "${WINDOWS}" ]] || return 1
+    name="$(windows_name)"
+    if [[ ! -f "${OLD_DEFAULT}" ]]; then
+        mkdir -p "$(dirname "${OLD_DEFAULT}")"
+        current_default >"${OLD_DEFAULT}"
+    fi
+    if [[ -n "${name}" ]] && set_default "${name}"; then
+        log_success "$(_t "Windows now starts by itself. You can still choose Linux in the menu.")"
+    else
+        log_warn "$(_t "The boot menu could not be changed.")"
+        return 1
+    fi
+}
+
+# Only undoes what windows_first did.
+linux_first() {
+    local old
+    if [[ -f "${OLD_DEFAULT}" ]]; then
+        old="$(cat "${OLD_DEFAULT}")"
+        [[ "${LOADER}" == systemd-boot ]] || old="${old:-1}"
+        if ! set_default "${old}"; then
+            log_warn "$(_t "The boot menu could not be changed.")"
+            return 1
+        fi
+        rm -f "${OLD_DEFAULT}"
+    fi
+    log_success "$(_t "Linux now starts by itself.")"
+}
+
+auto() {
+    trap - ERR
+    [[ ${EUID} -eq 0 && ! -e "${SWITCHED_OFF}" ]] || return 0
+    mountpoint -q "${ESP}" || return 0
+    which_loader
+    [[ "${LOADER}" == Limine || "${LOADER}" == systemd-boot ]] || return 0
+    [[ "${LOADER}" == Limine ]] || ! secure_boot || return 0
+    find_windows
+    [[ -n "${WINDOWS}" ]] || return 0
+    ! line_present || return 0
+    remove_line
+    add_line && log_success "$(_t "Windows is in the boot menu.")"
+    return 0
+}
+
+remove() {
+    [[ ! -f "${OLD_DEFAULT}" ]] || linux_first || return 1
+    remove_line
+    mkdir -p "$(dirname "${SWITCHED_OFF}")"
+    touch "${SWITCHED_OFF}"
+    if [[ "${LOADER}" == GRUB ]]; then
+        log_info "$(_t "GRUB adds Windows by itself. To leave it out, put GRUB_DISABLE_OS_PROBER=true in /etc/default/grub.")"
+    else
+        log_success "$(_t "The Windows line is out of the boot menu. Run kiro-windows-menu again if you want it back.")"
+    fi
+}
+
+add() {
+    rm -f "${SWITCHED_OFF}"
+    find_windows
+    remove_line
+    if [[ -z "${WINDOWS}" ]]; then
+        [[ ! -f "${OLD_DEFAULT}" ]] || linux_first || return 1
+        log_info "$(_t "There is no Windows with its own boot partition on this computer.")"
+        return 0
+    fi
+    if [[ "${LOADER}" == systemd-boot ]] && secure_boot; then
+        log_warn "$(_t "Secure Boot is on, so this menu can't start Windows. Choose Windows in the boot menu of your computer.")"
+        return 1
+    fi
+    if add_line; then
+        log_success "$(_t "Windows is in the boot menu.")"
+    else
+        log_warn "$(_t "Windows could not be added to the boot menu.")"
+        return 1
+    fi
+}
+
+usage() {
+    local me
+    me="sudo $(basename "$0")"
+    echo "${BOLD}${me}${RESET}                    $(_t "Put Windows in the boot menu")"
+    echo "${BOLD}${me} --windows-first${RESET}    $(_t "Let Windows start by itself")"
+    echo "${BOLD}${me} --linux-first${RESET}      $(_t "Let Linux start by itself again")"
+    echo "${BOLD}${me} --remove${RESET}           $(_t "Take the Windows line out of the boot menu")"
+}
+
+main() {
+    case "${1:-}" in
+        "") ;;
+        --remove) MODE="remove" ;;
+        --windows-first) MODE="windows_first" ;;
+        --linux-first) MODE="linux_first" ;;
+        --auto) auto; exit 0 ;;
+        -v | --version) show_version "$(basename "$0")"; exit 0 ;;
+        *)
+            usage
+            [[ "$1" == "--help" || "$1" == "-h" ]] && exit 0
+            exit 1
+            ;;
+    esac
+    if [[ ${EUID} -ne 0 ]]; then
+        echo "${RED}$(_t "This script must be run as root.")${RESET}" >&2
+        exit 1
+    fi
+    mountpoint -q "${ESP}" && which_loader
+    if [[ -z "${LOADER}" ]]; then
+        log_info "$(_t "No boot menu found that can show Windows.")"
+        exit 0
+    fi
+    "${MODE}" || exit 1
+}
+
+main "$@"

@@ -47,6 +47,7 @@ System-level files for the Kiro distro — kernel parameters, udev rules, system
 | `kiro-skell`           | Fast `/etc/skel/` restore — backs up only the configs it overwrites  |
 | `kiro-skell-all`       | Full `/etc/skel/` restore — backs up the whole `~/.config` first     |
 | `kiro-unlock`          | Removes the lock of pacman, but not while an update is running (alias `unlock`) |
+| `kiro-windows-menu`    | Puts a Windows with its own boot partition in the boot menu (systemd-boot, Limine, GRUB); `--windows-first`, `--linux-first`, `--remove` |
 
 ### `usr/lib/systemd/`, `usr/share/backgrounds/`
 Bundled system-wide systemd units and Kiro wallpapers.

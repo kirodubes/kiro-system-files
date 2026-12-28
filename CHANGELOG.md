@@ -2,6 +2,21 @@
 
 ## 2026.12.28
 
+### Windows in Kiro's own boot menu
+
+- **What Changed:** new command `kiro-windows-menu`. Kiro and Windows each have their own EFI partition, so neither can break the other, but systemd-boot and Limine
+  then don't show Windows, and people think it is gone. Now the menu has a line for it. An update adds it by itself, and `kiro-chroot` puts it back after a repair.
+  `--windows-first` lets Windows start by itself, `--linux-first` puts back what it was, `--remove` takes the line out and updates then leave it out.
+  In 16 languages besides English.
+- **Technical Details:** systemd-boot only starts files on its own partition, so its line starts the EFI shell of `edk2-shell` (new dependency, already on every ISO)
+  with a small script that looks for `bootmgfw.efi` and `BCD` on the other partitions. Not with Secure Boot on: that shell is not signed. Limine gets a `guid(...)`
+  path; its entry is recognised by its `comment:`, because `limine-update` drops loose `#` lines. GRUB finds Windows with os-prober, so the hook leaves it alone.
+  Nothing of Windows is copied or changed: its partition is mounted read-only. The hook never fails an update.
+  The first version could hang one: `od` got no file on a computer without the SecureBoot variable (`nullglob`) and waited for the keyboard. Found with kiro-chroot.
+  Tested with a real Windows 11 on picard (systemd-boot) and with a pretend one in VMs with systemd-boot, Limine and GRUB.
+- **Files Modified:** `usr/local/bin/kiro-windows-menu` (new), `etc/pacman.d/hooks/kiro-windows-menu.hook` (new), `usr/local/bin/kiro-chroot`, `po/*`,
+  `usr/share/locale/*`, `README.md`
+
 ### USB Bluetooth sticks no longer stop answering
 
 - **What Changed:** USB Bluetooth adapters stay awake. Some Realtek sticks stopped answering after their first USB sleep, and Bluetooth then failed and

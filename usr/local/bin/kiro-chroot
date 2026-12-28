@@ -403,6 +403,13 @@ refresh_grub_menu() {
     run arch-chroot "${TARGET}" "${words[@]}"
 }
 
+# An emptied EFI partition also lost the line that starts a Windows on its own EFI partition. --auto adds it only when
+# it is missing, and never fails.
+restore_windows_line() {
+    [[ -x "${TARGET}/usr/local/bin/kiro-windows-menu" ]] || return 0
+    arch-chroot "${TARGET}" /usr/local/bin/kiro-windows-menu --auto || return 0
+}
+
 kernel_release() {
     local dir
     for dir in "${TARGET}"/usr/lib/modules/*/; do
@@ -736,6 +743,7 @@ repair() {
     [[ -n "$(find "${TARGET}/usr/src" -maxdepth 1 -name 'nvidia-*' 2>/dev/null)" ]] && say_driver_takes_long
     run_twice arch-chroot "${TARGET}" pacman -Syu "${KERNELS[@]}" "${MICROCODE[@]}" || not_finished
     refresh_grub_menu || not_finished
+    restore_windows_line
     check_login_screen || not_finished
     check_boot_order || not_finished
     check_driver
@@ -795,6 +803,7 @@ repair_driver() {
         && renew_start_files \
         && refresh_grub_menu \
         || not_finished
+    restore_windows_line
     DRIVER="$(sed -n 's/^Profile *\([^:]*\):.*/\1/p' <<<"${found}") $(arch-chroot "${TARGET}" pacman -Q nvidia-utils 2>/dev/null | cut -d' ' -f2)"
     finished
 }

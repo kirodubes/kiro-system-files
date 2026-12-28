@@ -1,0 +1,13 @@
+# Kiro and Windows each have their own EFI partition, so systemd-boot and Limine don't show Windows by themselves.
+# Adds the line when it is missing; quiet otherwise, and never fails an update (Erik, 2026-12-28).
+[Trigger]
+Type = Package
+Operation = Install
+Operation = Upgrade
+Target = kiro-system-files
+Target = kiro-system-files-nemesis
+
+[Action]
+Description = Looking for Windows for the boot menu...
+When = PostTransaction
+Exec = /usr/local/bin/kiro-windows-menu --auto

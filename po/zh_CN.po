@@ -373,7 +373,7 @@ msgid "Continue building $pkgbase anyway? [y/N]"
 msgstr "仍要继续构建 $pkgbase 吗？[y/N]"
 
 #: usr/local/bin/kiro-aur-check:200 usr/local/bin/kiro-aur-check-notice:111
-#: usr/local/bin/kiro-calamares-log:177 usr/local/bin/kiro-chroot:997
+#: usr/local/bin/kiro-calamares-log:177 usr/local/bin/kiro-chroot:1006
 #: usr/local/bin/kiro-diag:388 usr/local/bin/kiro-enable-ssh:55
 #: usr/local/bin/kiro-fix-gpg-conf:49 usr/local/bin/kiro-fix-mirrors:49
 #: usr/local/bin/kiro-fix-pacman-conf:51 usr/local/bin/kiro-fix-pacman-keys:49
@@ -496,8 +496,8 @@ msgstr "在那里打开终端并输入："
 msgid "Unknown command? First type:"
 msgstr "命令未识别？请先输入："
 
-#: usr/local/bin/kiro-chroot:171 usr/local/bin/kiro-chroot:790
-#: usr/local/bin/kiro-chroot:857 usr/local/bin/kiro-chroot:967
+#: usr/local/bin/kiro-chroot:171 usr/local/bin/kiro-chroot:798
+#: usr/local/bin/kiro-chroot:866 usr/local/bin/kiro-chroot:976
 msgid "Nothing was changed."
 msgstr "没有进行任何更改。"
 
@@ -511,7 +511,7 @@ msgid "Which system? [1-$count]"
 msgstr "要选择哪个系统？[1-$count]"
 
 #: usr/local/bin/kiro-chroot:189 usr/local/bin/kiro-chroot:243
-#: usr/local/bin/kiro-chroot:838
+#: usr/local/bin/kiro-chroot:847
 msgid "That is not one of the numbers."
 msgstr "输入的数字不在选项中。"
 
@@ -528,7 +528,7 @@ msgid ""
 "The EFI partition of this system could not be mounted. Nothing was changed."
 msgstr "无法挂载此系统的 EFI 分区。未做任何更改。"
 
-#: usr/local/bin/kiro-chroot:229 usr/local/bin/kiro-chroot:983
+#: usr/local/bin/kiro-chroot:229 usr/local/bin/kiro-chroot:992
 msgid ""
 "Repair it for me: update the system, put the kernels and the boot loader back"
 msgstr "帮我修复：更新系统，并恢复内核和引导加载器"
@@ -540,19 +540,19 @@ msgid ""
 msgstr ""
 "还会检查：磁盘空间、损坏的软件包、软件包密钥、fstab、登录界面、启动顺序"
 
-#: usr/local/bin/kiro-chroot:231 usr/local/bin/kiro-chroot:984
+#: usr/local/bin/kiro-chroot:231 usr/local/bin/kiro-chroot:993
 msgid "Put the right NVIDIA driver back"
 msgstr "恢复正确的 NVIDIA 驱动程序"
 
-#: usr/local/bin/kiro-chroot:232 usr/local/bin/kiro-chroot:985
+#: usr/local/bin/kiro-chroot:232 usr/local/bin/kiro-chroot:994
 msgid "Put the desktop settings of Kiro back (kiro-skell)"
 msgstr "恢复 Kiro 的桌面设置（kiro-skell）"
 
-#: usr/local/bin/kiro-chroot:233 usr/local/bin/kiro-chroot:986
+#: usr/local/bin/kiro-chroot:233 usr/local/bin/kiro-chroot:995
 msgid "Take me inside, I do the repair myself"
 msgstr "让我进入系统，我自己来修复"
 
-#: usr/local/bin/kiro-chroot:234 usr/local/bin/kiro-chroot:987
+#: usr/local/bin/kiro-chroot:234 usr/local/bin/kiro-chroot:996
 msgid "Only mount it on /mnt, I do the rest"
 msgstr "只把它挂载到 /mnt，剩下的我来处理"
 
@@ -591,82 +591,82 @@ msgstr "已重新下载损坏的软件包"
 msgid "The boot loader is gone. Putting it back."
 msgstr "引导加载器已缺失。正在恢复。"
 
-#: usr/local/bin/kiro-chroot:439
+#: usr/local/bin/kiro-chroot:446
 msgid "MISSING"
 msgstr "缺失"
 
-#: usr/local/bin/kiro-chroot:443
+#: usr/local/bin/kiro-chroot:450
 msgid "Summary"
 msgstr "摘要"
 
-#: usr/local/bin/kiro-chroot:444
+#: usr/local/bin/kiro-chroot:451
 msgid "System:"
 msgstr "系统："
 
-#: usr/local/bin/kiro-chroot:447 usr/local/bin/kiro-chroot:450
-#: usr/local/bin/kiro-chroot:452
+#: usr/local/bin/kiro-chroot:454 usr/local/bin/kiro-chroot:457
+#: usr/local/bin/kiro-chroot:459
 msgid "Boot loader:"
 msgstr "引导加载器："
 
-#: usr/local/bin/kiro-chroot:450 usr/local/bin/kiro-chroot:466
+#: usr/local/bin/kiro-chroot:457 usr/local/bin/kiro-chroot:473
 msgid "put back"
 msgstr "已恢复"
 
-#: usr/local/bin/kiro-chroot:452 usr/local/bin/kiro-chroot:458
+#: usr/local/bin/kiro-chroot:459 usr/local/bin/kiro-chroot:465
 msgid "in place"
 msgstr "已就位"
 
-#: usr/local/bin/kiro-chroot:458 usr/local/bin/kiro-chroot:460
+#: usr/local/bin/kiro-chroot:465 usr/local/bin/kiro-chroot:467
 msgid "Kernel:"
 msgstr "内核："
 
-#: usr/local/bin/kiro-chroot:466 usr/local/bin/kiro-chroot:468
+#: usr/local/bin/kiro-chroot:473 usr/local/bin/kiro-chroot:475
 msgid "Driver:"
 msgstr "驱动程序："
 
-#: usr/local/bin/kiro-chroot:473
+#: usr/local/bin/kiro-chroot:480
 msgid "Desktop settings:"
 msgstr "桌面设置："
 
-#: usr/local/bin/kiro-chroot:474
+#: usr/local/bin/kiro-chroot:481
 msgid "Your old settings:"
 msgstr "你的旧设置："
 
-#: usr/local/bin/kiro-chroot:478
+#: usr/local/bin/kiro-chroot:485
 msgid "Updated packages:"
 msgstr "已更新的软件包："
 
-#: usr/local/bin/kiro-chroot:499
+#: usr/local/bin/kiro-chroot:506
 msgid ""
 "Not everything is in place yet. See the messages above, or run kiro-chroot "
 "again and choose 4."
 msgstr "尚未全部就绪。请查看上面的消息，或再次运行 kiro-chroot 并选择 4。"
 
-#: usr/local/bin/kiro-chroot:501
+#: usr/local/bin/kiro-chroot:508
 msgid "Not everything is in place yet. Run kiro-chroot again and choose 1."
 msgstr "还有一些内容尚未就绪。请再次运行 kiro-chroot 并选择 1。"
 
-#: usr/local/bin/kiro-chroot:507
+#: usr/local/bin/kiro-chroot:514
 msgid "Done. Take out the USB stick and restart."
 msgstr "完成。拔下 USB 闪存盘并重启。"
 
-#: usr/local/bin/kiro-chroot:508
+#: usr/local/bin/kiro-chroot:515
 msgid ""
 "Does it still not start? Then something else is wrong. Run kiro-chroot again "
 "and choose 4."
 msgstr "还是无法启动吗？那说明还有其他问题。请再次运行 kiro-chroot 并选择 4。"
 
-#: usr/local/bin/kiro-chroot:513
+#: usr/local/bin/kiro-chroot:520
 msgid ""
 "The repair did not finish. See the messages above, or run kiro-chroot again "
 "and choose 4."
 msgstr "修复尚未完成。请查看上面的消息，或再次运行 kiro-chroot 并选择 4。"
 
-#: usr/local/bin/kiro-chroot:523
+#: usr/local/bin/kiro-chroot:530
 msgid "Shall I repair it? [Y/n]"
 msgstr "要修复吗？ [Y/n]"
 
-#: usr/local/bin/kiro-chroot:535
+#: usr/local/bin/kiro-chroot:542
 #, sh-format
 msgid ""
 "The file system on $device has errors. Copy your files to another disk "
@@ -675,14 +675,14 @@ msgstr ""
 "$device 上的文件系统有错误。请先将文件复制到另一块磁盘，然后运行：e2fsck -f "
 "$device"
 
-#: usr/local/bin/kiro-chroot:538
+#: usr/local/bin/kiro-chroot:545
 #, sh-format
 msgid ""
 "The disk $disk reports that it is failing. Copy your files to another disk "
 "now."
 msgstr "磁盘 $disk 出现故障。请立即将文件复制到另一块磁盘。"
 
-#: usr/local/bin/kiro-chroot:546
+#: usr/local/bin/kiro-chroot:553
 msgid ""
 "The btrfs file system has counted disk errors. Copy your files to another "
 "disk first, then run: btrfs scrub start -B /"
@@ -690,94 +690,94 @@ msgstr ""
 "btrfs 文件系统检测到磁盘错误。请先将文件复制到另一块磁盘，然后运行：btrfs "
 "scrub start -B /"
 
-#: usr/local/bin/kiro-chroot:564
+#: usr/local/bin/kiro-chroot:571
 msgid "/etc/fstab has a line for a partition that is not there:"
 msgstr "/etc/fstab 中有一行指向不存在的分区："
 
-#: usr/local/bin/kiro-chroot:575
+#: usr/local/bin/kiro-chroot:582
 msgid "Shall I switch this line off? [Y/n]"
 msgstr "要禁用这一行吗？ [Y/n]"
 
-#: usr/local/bin/kiro-chroot:605
+#: usr/local/bin/kiro-chroot:612
 #, sh-format
 msgid ""
 "The disk is almost full. Downloaded packages that are no longer needed take "
 "$size."
 msgstr "磁盘空间快满了。已下载但不再需要的软件包占用 $size 空间。"
 
-#: usr/local/bin/kiro-chroot:606 usr/local/bin/kiro-chroot:623
+#: usr/local/bin/kiro-chroot:613 usr/local/bin/kiro-chroot:630
 msgid "Shall I remove them? [Y/n]"
 msgstr "要删除它们吗？ [Y/n]"
 
-#: usr/local/bin/kiro-chroot:608
+#: usr/local/bin/kiro-chroot:615
 msgid "Emptied the pacman cache"
 msgstr "已清空 pacman 缓存"
 
-#: usr/local/bin/kiro-chroot:611
+#: usr/local/bin/kiro-chroot:618
 msgid ""
 "The disk is still almost full. Remove or move large files, or the update may "
 "not fit."
 msgstr "磁盘空间仍然快满了。请删除或移走大文件，否则更新可能无法完成。"
 
-#: usr/local/bin/kiro-chroot:622
+#: usr/local/bin/kiro-chroot:629
 msgid ""
 "The EFI partition is almost full. These old kernels are no longer installed:"
 msgstr "EFI 分区空间快满了。以下旧内核已不再安装："
 
-#: usr/local/bin/kiro-chroot:628
+#: usr/local/bin/kiro-chroot:635
 msgid "Removed old kernels from the EFI partition"
 msgstr "已从 EFI 分区删除旧内核"
 
-#: usr/local/bin/kiro-chroot:636
+#: usr/local/bin/kiro-chroot:643
 msgid ""
 "The keys that prove packages are genuine are old or missing. They are "
 "renewed first."
 msgstr "用于验证软件包真实性的密钥已过期或缺失。将先更新这些密钥。"
 
-#: usr/local/bin/kiro-chroot:641
+#: usr/local/bin/kiro-chroot:648
 msgid "Renewed the package keys"
 msgstr "已更新软件包密钥"
 
-#: usr/local/bin/kiro-chroot:647
+#: usr/local/bin/kiro-chroot:654
 msgid "Looking for damaged packages..."
 msgstr "正在查找损坏的软件包……"
 
-#: usr/local/bin/kiro-chroot:650
+#: usr/local/bin/kiro-chroot:657
 msgid "Damaged packages:"
 msgstr "损坏的软件包："
 
-#: usr/local/bin/kiro-chroot:681
+#: usr/local/bin/kiro-chroot:688
 msgid "Damaged, but in no repository, so install them again yourself:"
 msgstr "这些软件包已损坏，且不在任何软件仓库中，请自行重新安装："
 
-#: usr/local/bin/kiro-chroot:690
+#: usr/local/bin/kiro-chroot:697
 msgid "Installed damaged packages again:"
 msgstr "已重新安装损坏的软件包："
 
-#: usr/local/bin/kiro-chroot:703
+#: usr/local/bin/kiro-chroot:710
 msgid "No login screen is switched on, so only text appears after the start."
 msgstr "未启用登录界面，因此启动后只会显示文本界面。"
 
-#: usr/local/bin/kiro-chroot:706
+#: usr/local/bin/kiro-chroot:713
 msgid "Login screen:"
 msgstr "登录界面："
 
-#: usr/local/bin/kiro-chroot:722
+#: usr/local/bin/kiro-chroot:729
 msgid "Windows has put itself first, so this computer starts Windows."
 msgstr "Windows 已将自身设为第一启动项，因此这台电脑会启动 Windows。"
 
-#: usr/local/bin/kiro-chroot:726
+#: usr/local/bin/kiro-chroot:733
 msgid "This system starts first again, before Windows"
 msgstr "已重新将此系统设为第一启动项，使其优先于 Windows 启动"
 
-#: usr/local/bin/kiro-chroot:746
+#: usr/local/bin/kiro-chroot:754
 msgid ""
 "Building the NVIDIA driver can take several minutes for each kernel. It is "
 "not stuck: let it finish."
 msgstr ""
 "为每个内核编译 NVIDIA 驱动程序可能需要几分钟。这不是卡住了，请等待它完成。"
 
-#: usr/local/bin/kiro-chroot:757
+#: usr/local/bin/kiro-chroot:765
 msgid ""
 "This computer has an NVIDIA card, but NVIDIA's own driver is not installed. "
 "Do you want it? Run kiro-chroot again and choose 2."
@@ -785,13 +785,13 @@ msgstr ""
 "这台电脑有 NVIDIA 显卡，但没有安装 NVIDIA 官方驱动。要安装吗？请再次运行 "
 "kiro-chroot 并选择 2。"
 
-#: usr/local/bin/kiro-chroot:777
+#: usr/local/bin/kiro-chroot:785
 msgid ""
 "That system has no kiro-hwd to choose the driver with. Run kiro-chroot again "
 "and choose 4."
 msgstr "该系统没有可用于选择驱动的 kiro-hwd。请再次运行 kiro-chroot 并选择 4。"
 
-#: usr/local/bin/kiro-chroot:784
+#: usr/local/bin/kiro-chroot:792
 msgid ""
 "There is no separate driver to install for this computer. The drivers for "
 "AMD, Intel and older NVIDIA cards come with the update: run kiro-chroot "
@@ -801,29 +801,29 @@ msgstr ""
 "中：请再次运行 kiro-chroot 并选择 1。"
 
 #. Translators: keep [y/N] as it is, only y and n are accepted.
-#: usr/local/bin/kiro-chroot:789
+#: usr/local/bin/kiro-chroot:797
 msgid "Update the system and install this driver? [y/N]"
 msgstr "要更新系统并安装此驱动程序吗？[y/N]"
 
-#: usr/local/bin/kiro-chroot:806
+#: usr/local/bin/kiro-chroot:815
 msgid "INSIDE YOUR INSTALLED SYSTEM"
 msgstr "进入你已安装的系统"
 
-#: usr/local/bin/kiro-chroot:829 usr/local/bin/kiro-chroot:846
+#: usr/local/bin/kiro-chroot:838 usr/local/bin/kiro-chroot:855
 msgid "That system has no user with a home folder."
 msgstr "该系统没有拥有主目录的用户。"
 
-#: usr/local/bin/kiro-chroot:837
+#: usr/local/bin/kiro-chroot:846
 #, sh-format
 msgid "For which user? [1-$count]"
 msgstr "要为哪个用户操作？[1-$count]"
 
-#: usr/local/bin/kiro-chroot:848
+#: usr/local/bin/kiro-chroot:857
 #, sh-format
 msgid "This puts the default desktop settings of Kiro back for $USER_NAME."
 msgstr "这会为 $USER_NAME 恢复 Kiro 的默认桌面设置。"
 
-#: usr/local/bin/kiro-chroot:850
+#: usr/local/bin/kiro-chroot:859
 #, sh-format
 msgid ""
 "It copies the default settings of Kiro from /etc/skel to $home. They replace "
@@ -832,7 +832,7 @@ msgstr ""
 "这会将 Kiro 的默认设置从 /etc/skel 复制到 $home，并替换同名设置：面板、快捷"
 "键、主题和终端。"
 
-#: usr/local/bin/kiro-chroot:851
+#: usr/local/bin/kiro-chroot:860
 #, sh-format
 msgid ""
 "Backup first: everything it replaces is copied to a new folder in $home. Its "
@@ -841,104 +841,104 @@ msgstr ""
 "先备份：所有将被替换的内容都会复制到 $home 中的新文件夹。文件夹名称"
 "以 .config-backup- 开头，后面附上日期和时间。"
 
-#: usr/local/bin/kiro-chroot:852
+#: usr/local/bin/kiro-chroot:861
 msgid "Your documents, pictures and other files are not touched."
 msgstr "不会改动你的文档、图片和其他文件。"
 
-#: usr/local/bin/kiro-chroot:853
+#: usr/local/bin/kiro-chroot:862
 msgid "Do you miss a setting afterwards? Copy it back from that folder."
 msgstr "之后如果发现某项设置缺失，可以从那个文件夹复制回来。"
 
 #. Translators: keep [y/N] as it is, only y and n are accepted.
-#: usr/local/bin/kiro-chroot:856
+#: usr/local/bin/kiro-chroot:865
 msgid "Go ahead? [y/N]"
 msgstr "要继续吗？[y/N]"
 
-#: usr/local/bin/kiro-chroot:873
+#: usr/local/bin/kiro-chroot:882
 msgid "Put the boot loader back first:"
 msgstr "请先恢复引导加载程序："
 
-#: usr/local/bin/kiro-chroot:874
+#: usr/local/bin/kiro-chroot:883
 msgid "Update it and put the kernels back:"
 msgstr "更新它并重新安装内核："
 
-#: usr/local/bin/kiro-chroot:876
+#: usr/local/bin/kiro-chroot:885
 msgid "Put the right NVIDIA driver back, then also run the line above:"
 msgstr "重新安装正确的 NVIDIA 驱动，然后再运行上面的命令："
 
-#: usr/local/bin/kiro-chroot:879
+#: usr/local/bin/kiro-chroot:888
 msgid "Put the boot loader back:"
 msgstr "恢复引导加载程序："
 
 #. Translators: the same address with your language in it: https://kiroproject.be/nl/wiki/arch-chroot.html
-#: usr/local/bin/kiro-chroot:900
+#: usr/local/bin/kiro-chroot:909
 msgid "https://kiroproject.be/wiki/arch-chroot.html"
 msgstr "https://kiroproject.be/zh/wiki/arch-chroot.html"
 
-#: usr/local/bin/kiro-chroot:921
+#: usr/local/bin/kiro-chroot:930
 msgid ""
 "You are now inside your installed system. Nothing is repaired yet: now it is "
 "your turn."
 msgstr "你现在已进入已安装的系统。尚未进行任何修复，现在该由你来操作了。"
 
-#: usr/local/bin/kiro-chroot:923 usr/local/bin/kiro-chroot:949
+#: usr/local/bin/kiro-chroot:932 usr/local/bin/kiro-chroot:958
 msgid "Repair it, for example (arrow up brings these lines):"
 msgstr "修复它，例如（按向上箭头键可调出这些命令行）："
 
-#: usr/local/bin/kiro-chroot:925 usr/local/bin/kiro-chroot:951
+#: usr/local/bin/kiro-chroot:934 usr/local/bin/kiro-chroot:960
 msgid "Leave:"
 msgstr "退出："
 
-#: usr/local/bin/kiro-chroot:926 usr/local/bin/kiro-chroot:956
+#: usr/local/bin/kiro-chroot:935 usr/local/bin/kiro-chroot:965
 msgid "Restart without the USB stick."
 msgstr "拔下 USB 后重新启动。"
 
-#: usr/local/bin/kiro-chroot:928 usr/local/bin/kiro-chroot:958
+#: usr/local/bin/kiro-chroot:937 usr/local/bin/kiro-chroot:967
 msgid "More help:"
 msgstr "更多帮助："
 
-#: usr/local/bin/kiro-chroot:938
+#: usr/local/bin/kiro-chroot:947
 msgid "Take out the USB stick and restart."
 msgstr "拔出 USB 闪存盘，然后重新启动。"
 
-#: usr/local/bin/kiro-chroot:946
+#: usr/local/bin/kiro-chroot:955
 msgid ""
 "Your system is mounted on /mnt. Nothing is repaired yet: now it is your turn."
 msgstr "你的系统已挂载到 /mnt。尚未进行任何修复，现在该由你来操作了。"
 
-#: usr/local/bin/kiro-chroot:948
+#: usr/local/bin/kiro-chroot:957
 msgid "Step inside:"
 msgstr "进入系统："
 
-#: usr/local/bin/kiro-chroot:952
+#: usr/local/bin/kiro-chroot:961
 msgid "Unmount it:"
 msgstr "卸载："
 
 #. Translators: keep [Y/n] as it is, only y and n are accepted.
-#: usr/local/bin/kiro-chroot:966
+#: usr/local/bin/kiro-chroot:975
 msgid "Something is still mounted on /mnt. Shall I unmount it for you? [Y/n]"
 msgstr "仍有东西挂载在 /mnt 上。要我帮你卸载吗？[Y/n]"
 
-#: usr/local/bin/kiro-chroot:969
+#: usr/local/bin/kiro-chroot:978
 msgid ""
 "It is still in use. Close the other terminals that work in it, then run kiro-"
 "chroot again."
 msgstr "它仍在使用中。请关闭其他正在使用它的终端，然后再次运行 kiro-chroot。"
 
-#: usr/local/bin/kiro-chroot:981
+#: usr/local/bin/kiro-chroot:990
 msgid ""
 "Step into an installed system that no longer starts, from the live USB stick"
 msgstr "从 Live USB 盘进入一个无法启动的已安装系统"
 
-#: usr/local/bin/kiro-chroot:1008
+#: usr/local/bin/kiro-chroot:1017
 msgid "Not a disk partition:"
 msgstr "不是磁盘分区："
 
-#: usr/local/bin/kiro-chroot:1016
+#: usr/local/bin/kiro-chroot:1025
 msgid "Looking for installed systems"
 msgstr "正在查找已安装的系统"
 
-#: usr/local/bin/kiro-chroot:1021 usr/local/bin/kiro-enable-ssh:52
+#: usr/local/bin/kiro-chroot:1030 usr/local/bin/kiro-enable-ssh:52
 #: usr/local/bin/kiro-fix-gpg-conf:46 usr/local/bin/kiro-fix-mirrors:46
 #: usr/local/bin/kiro-fix-pacman-conf:48 usr/local/bin/kiro-fix-pacman-keys:46
 #: usr/local/bin/kiro-get-mirrors:46 usr/local/bin/kiro-get-nemesis:48
@@ -1242,7 +1242,8 @@ msgstr "检查摘要"
 msgid "paru.conf already runs another PreBuildCommand; it was left alone."
 msgstr "paru.conf 已在运行另一个 PreBuildCommand；保持不变。"
 
-#: usr/local/bin/kiro-paru-aur-check:142 usr/local/bin/kiro-yay-aur-check:144
+#: usr/local/bin/kiro-paru-aur-check:142 usr/local/bin/kiro-windows-menu:296
+#: usr/local/bin/kiro-yay-aur-check:144
 msgid "This script must be run as root."
 msgstr "此脚本必须以 root 身份运行。"
 
@@ -1577,6 +1578,73 @@ msgstr "检查 3 — nvidia-smi"
 #: usr/local/bin/kiro-which-vga:82
 msgid "No nvidia driver present"
 msgstr "没有 nvidia 驱动"
+
+#: usr/local/bin/kiro-windows-menu:202
+msgid "Windows now starts by itself. You can still choose Linux in the menu."
+msgstr "现在 Windows 会自动启动。你仍然可以在菜单中选择 Linux。"
+
+#: usr/local/bin/kiro-windows-menu:204 usr/local/bin/kiro-windows-menu:216
+msgid "The boot menu could not be changed."
+msgstr "无法更改启动菜单。"
+
+#: usr/local/bin/kiro-windows-menu:221
+msgid "Linux now starts by itself."
+msgstr "现在 Linux 会自动启动。"
+
+#: usr/local/bin/kiro-windows-menu:235 usr/local/bin/kiro-windows-menu:265
+msgid "Windows is in the boot menu."
+msgstr "启动菜单中有 Windows。"
+
+#: usr/local/bin/kiro-windows-menu:245
+msgid ""
+"GRUB adds Windows by itself. To leave it out, put "
+"GRUB_DISABLE_OS_PROBER=true in /etc/default/grub."
+msgstr ""
+"GRUB 会自动添加 Windows。若要将其排除，请在 /etc/default/grub 中设置 "
+"GRUB_DISABLE_OS_PROBER=true。"
+
+#: usr/local/bin/kiro-windows-menu:247
+msgid ""
+"The Windows line is out of the boot menu. Run kiro-windows-menu again if you "
+"want it back."
+msgstr ""
+"Windows 条目已从启动菜单中移除。如果想恢复，请再次运行 kiro-windows-menu。"
+
+#: usr/local/bin/kiro-windows-menu:257
+msgid "There is no Windows with its own boot partition on this computer."
+msgstr "这台电脑上没有使用独立启动分区的 Windows。"
+
+#: usr/local/bin/kiro-windows-menu:261
+msgid ""
+"Secure Boot is on, so this menu can't start Windows. Choose Windows in the "
+"boot menu of your computer."
+msgstr ""
+"Secure Boot 已启用，因此此菜单无法启动 Windows。请在电脑的启动菜单中选择 "
+"Windows。"
+
+#: usr/local/bin/kiro-windows-menu:267
+msgid "Windows could not be added to the boot menu."
+msgstr "无法将 Windows 添加到启动菜单。"
+
+#: usr/local/bin/kiro-windows-menu:275
+msgid "Put Windows in the boot menu"
+msgstr "将 Windows 添加到启动菜单"
+
+#: usr/local/bin/kiro-windows-menu:276
+msgid "Let Windows start by itself"
+msgstr "让 Windows 自动启动"
+
+#: usr/local/bin/kiro-windows-menu:277
+msgid "Let Linux start by itself again"
+msgstr "让 Linux 恢复自动启动"
+
+#: usr/local/bin/kiro-windows-menu:278
+msgid "Take the Windows line out of the boot menu"
+msgstr "从启动菜单中移除 Windows 条目"
+
+#: usr/local/bin/kiro-windows-menu:301
+msgid "No boot menu found that can show Windows."
+msgstr "找不到可以显示 Windows 的启动菜单。"
 
 #: usr/local/bin/kiro-xlibre-swap:54
 msgid "Current X server"
