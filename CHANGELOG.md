@@ -2,6 +2,16 @@
 
 ## 2026.12.28
 
+### USB Bluetooth sticks no longer stop answering
+
+- **What Changed:** USB Bluetooth adapters stay awake. Some Realtek sticks stopped answering after their first USB sleep, and Bluetooth then failed and
+  restarted over and over.
+- **Technical Details:** the old `btusb` line in `61-audio-power.rules` did nothing: it wrote `power/*` on the USB interface, which has no such setting. The new
+  one runs on `bind` (btusb switches autosuspend on itself when it loads) and sets `../power/control` to `on`. Tested on riker with an RTL8761B stick
+  (`0bda:a760`): allowed to sleep, the first command failed 9 of 9 times; awake, no failures, also after a reboot and a reload of the driver.
+  Built-in Bluetooth on laptops usually is a USB device too, so it stays awake as well: slightly more battery use.
+- **Files Modified:** `etc/udev/rules.d/61-audio-power.rules`, `CHANGELOG.md`
+
 ### `kiro-unlock`: no more removing the lock of a running update
 
 - **What Changed:** new command, started by the alias `unlock`. While an update is running it says which program that is and leaves the lock alone;

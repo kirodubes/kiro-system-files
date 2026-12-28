@@ -14,10 +14,11 @@ ACTION=="add", SUBSYSTEM=="usb", ATTR{idVendor}=="*", ATTR{bInterfaceClass}=="01
 ACTION=="add", SUBSYSTEM=="usb", ATTR{bInterfaceClass}=="01", ATTR{bInterfaceSubClass}=="03", \
   ATTR{power/control}="on"
 
-# Bluetooth audio (btusb): moderate autosuspend
-ACTION=="add", SUBSYSTEM=="usb", DRIVERS=="btusb", \
-  ATTR{power/autosuspend_delay_ms}="5000", \
-  ATTR{power/control}="auto"
+# Bluetooth USB adapters: keep awake. Some Realtek sticks (RTL8761B) stop answering after
+# their first USB sleep: "command tx timeout", then a reset, over and over.
+# On "bind", not "add": btusb switches autosuspend on itself when it loads. The event is for the
+# interface, the power setting belongs to the device above it.
+ACTION=="bind", SUBSYSTEM=="usb", DRIVER=="btusb", ATTR{../power/control}="on"
 
 # PCIe sound cards (not HDA): enable runtime power management
 ACTION=="add", SUBSYSTEM=="pci", ATTR{class}=="0x040100", \
