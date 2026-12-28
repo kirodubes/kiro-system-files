@@ -34,6 +34,7 @@ HELPER="${ESP}/EFI/kiro-windows"
 ENTRY="${ESP}/loader/entries/windows.conf"
 LIMINE_CONF="${ESP}/limine.conf"
 LIMINE_MARK="comment: Windows on this computer, line made by Kiro"
+LIMINE_INSTALLER_MARK="comment: Added by the KiroTux installer"
 SWITCHED_OFF="/var/lib/kiro/windows-menu.off"
 OLD_DEFAULT="/var/lib/kiro/windows-menu.default"
 GRUB_SETTINGS="/etc/default/grub"
@@ -92,12 +93,15 @@ secure_boot() {
     [[ -r "${SECURE_BOOT}" && "$(od -An -t u1 -j 4 -N 1 "${SECURE_BOOT}" | tr -d ' ')" == 1 ]]
 }
 
-# Drops only the entry with our comment in it. Limine's own update tool removes loose # lines, so those can't mark it.
+# Drops only our entry and the one of the KiroTux installer, which would show Windows twice. Limine's own update tool removes loose # lines, so those can't mark it.
 remove_limine_entry() {
     local new
-    grep -qF "${LIMINE_MARK}" "${LIMINE_CONF}" || return 0
-    new="$(awk -v mark="${LIMINE_MARK}" '
-        function flush() { if (entry != "" && !index(entry, mark)) printf "%s", entry; entry = "" }
+    grep -qF -e "${LIMINE_MARK}" -e "${LIMINE_INSTALLER_MARK}" "${LIMINE_CONF}" || return 0
+    new="$(awk -v mark="${LIMINE_MARK}" -v installer="${LIMINE_INSTALLER_MARK}" '
+        function flush() {
+            if (entry != "" && !index(entry, mark) && !index(entry, installer)) printf "%s", entry
+            entry = ""
+        }
         /^\/[^\/]/ { flush(); inside = 1 }
         inside { entry = entry $0 "\n"; next }
         { print }
@@ -121,7 +125,10 @@ shown_by_itself() {
 line_present() {
     ! shown_by_itself || return 0
     case "${LOADER}" in
-        Limine) grep -qF "${LIMINE_MARK}" "${LIMINE_CONF}" && grep -qF "guid(${WINDOWS})" "${LIMINE_CONF}" ;;
+        Limine)
+            ! grep -qF "${LIMINE_INSTALLER_MARK}" "${LIMINE_CONF}" &&
+                grep -qF "${LIMINE_MARK}" "${LIMINE_CONF}" && grep -qF "guid(${WINDOWS})" "${LIMINE_CONF}"
+            ;;
         systemd-boot) [[ -f "${ENTRY}" && -f "${HELPER}/shellx64.efi" && -f "${HELPER}/startup.nsh" ]] ;;
         GRUB) grep -qi "menuentry 'Windows" /boot/grub/grub.cfg ;;
     esac
@@ -248,6 +255,8 @@ auto() {
     ! line_present || return 0
     [[ "${LOADER}" == Limine ]] || ! secure_boot || return 0
     remove_line
+    # What is left now is a line somebody made by hand.
+    [[ "${LOADER}" != Limine ]] || ! grep -qi 'bootmgfw\.efi' "${LIMINE_CONF}" || return 0
     add_line && log_success "$(_t "Windows is in the boot menu.")"
     return 0
 }

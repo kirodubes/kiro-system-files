@@ -1,5 +1,16 @@
 # CHANGELOG
 
+## 2026.12.29
+
+### `kiro-windows-menu`: one Windows line with Limine, not two
+
+- **What Changed:** on a KiroTux system with Limine the boot menu could show Windows twice, after an installation and after an update. Both lines worked. Now there is
+  one, and a system that already has two goes back to one with this update.
+- **Technical Details:** the KiroTux installer makes a Windows entry of its own in `limine.conf`, and `--auto` only knew ours. It takes that entry over now
+  (recognised by its `comment:`). An entry somebody made by hand stays, and then ours is not added. Found with a KiroTux test installation in QEMU; tested there:
+  double, only the installer's, made by hand, `limine-update`, `--windows-first`, `--linux-first`, `--remove`.
+- **Files Modified:** `usr/local/bin/kiro-windows-menu`
+
 ## 2026.12.28
 
 ### Windows in Kiro's own boot menu
