@@ -1,5 +1,23 @@
 # CHANGELOG
 
+## 2026.12.28
+
+### What Changed
+- **`kiro-chroot` puts the NVIDIA driver back in about half the time.** Choice 2 built the driver twice: once with the driver, and once more because the kernels were
+  installed again for the start-up files. Now it builds once: 2.5 minutes instead of 5 with one kernel on a test box with an RTX 2060.
+- **Choice 1 tells you when NVIDIA's own driver is missing.** It showed only green ticks and pointed to choice 4. The summary now says to run choice 2 if you want
+  that driver. Not for cards that are too old for it.
+- **It says that building the driver takes several minutes**, so nobody switches the computer off half way. Both new texts are in 13 languages.
+
+### Technical Details
+- `renew_start_files`: installing `mkinitcpio` once more runs the start-up file hooks of systemd-boot, GRUB and Limine without the DKMS hook. The kernels only go in
+  when a kernel file or the driver is still missing. `check_driver` asks `kiro-hwd detect` and adds advice, no error: the free driver can be a choice.
+- Tested on riker (RTX 2060, systemd-boot, btrfs) from the USB stick: driver removed, repair cut off half way, choice 1, choice 2, started from the disk. Limine and
+  GRUB: hooks read, not run with an NVIDIA card. In a chroot, systemd-tmpfiles prints "command failed to execute correctly" for `/sys` settings: harmless.
+
+### Files Modified
+- `usr/local/bin/kiro-chroot`, `po/`, `usr/share/locale/`
+
 ## 2026.12.27
 
 ### What Changed

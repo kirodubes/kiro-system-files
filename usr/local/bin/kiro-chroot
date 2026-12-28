@@ -733,11 +733,43 @@ repair() {
     check_packages
     repair_packages || not_finished
     restore_bootloader || not_finished
+    [[ -n "$(find "${TARGET}/usr/src" -maxdepth 1 -name 'nvidia-*' 2>/dev/null)" ]] && say_driver_takes_long
     run_twice arch-chroot "${TARGET}" pacman -Syu "${KERNELS[@]}" "${MICROCODE[@]}" || not_finished
     refresh_grub_menu || not_finished
     check_login_screen || not_finished
     check_boot_order || not_finished
+    check_driver
     finished
+}
+
+say_driver_takes_long() {
+    log_info "$(_t "Building the NVIDIA driver can take several minutes for each kernel. It is not stuck: let it finish.")"
+}
+
+# Choice 1 builds a driver again when its packages are still there, but never installs one: that is choice 2. The free
+# driver can be a choice of the user, so this is advice and not an error.
+check_driver() {
+    local profile
+    [[ -x "${TARGET}/usr/bin/kiro-hwd" ]] || return 0
+    driver_present && return 0
+    profile="$(LC_ALL=C arch-chroot "${TARGET}" kiro-hwd detect 2>/dev/null | sed -n 's/^Profile *\([^:]*\):.*/\1/p')" || return 0
+    [[ -n "${profile}" && "${profile}" != nouveau* ]] || return 0
+    ADVICE+=("$(_t "This computer has an NVIDIA card, but NVIDIA's own driver is not installed. Do you want it? Run kiro-chroot again and choose 2.")")
+}
+
+# The driver changes what belongs in the start-up files. Installing mkinitcpio once more makes them again with every
+# boot loader; installing the kernels does that too, but it also builds the driver a second time. So the kernels only
+# go in when something is still missing.
+renew_start_files() {
+    local kernel complete=true
+    if driver_present && [[ -x "${TARGET}/usr/bin/mkinitcpio" ]]; then
+        run_twice arch-chroot "${TARGET}" pacman -S --noconfirm mkinitcpio || return 1
+        for kernel in "${KERNELS[@]}"; do
+            kernel_present "${kernel}" || complete=false
+        done
+        [[ "${complete}" == true ]] && return 0
+    fi
+    run_twice arch-chroot "${TARGET}" pacman -S --noconfirm "${KERNELS[@]}"
 }
 
 repair_driver() {
@@ -758,9 +790,9 @@ repair_driver() {
     [[ "${answer}" =~ ^[yY]$ ]] || die "$(_t "Nothing was changed.")"
     prepare_pacman
     restore_bootloader || not_finished
-    # The kernels go in once more at the end: that makes the start-up files again, with every boot loader.
+    say_driver_takes_long
     run_twice arch-chroot "${TARGET}" kiro-hwd install \
-        && run_twice arch-chroot "${TARGET}" pacman -S --noconfirm "${KERNELS[@]}" \
+        && renew_start_files \
         && refresh_grub_menu \
         || not_finished
     DRIVER="$(sed -n 's/^Profile *\([^:]*\):.*/\1/p' <<<"${found}") $(arch-chroot "${TARGET}" pacman -Q nvidia-utils 2>/dev/null | cut -d' ' -f2)"
