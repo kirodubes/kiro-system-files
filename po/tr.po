@@ -812,13 +812,18 @@ msgstr "Bu sistem yeniden Windows'tan önce başlatılıyor"
 msgid ""
 "Building the NVIDIA driver can take several minutes for each kernel. It is "
 "not stuck: let it finish."
-msgstr "NVIDIA sürücüsünün derlenmesi her çekirdek için birkaç dakika sürebilir. İşlem takılmadı; tamamlanmasını bekleyin."
+msgstr ""
+"NVIDIA sürücüsünün derlenmesi her çekirdek için birkaç dakika sürebilir. "
+"İşlem takılmadı; tamamlanmasını bekleyin."
 
 #: usr/local/bin/kiro-chroot:757
 msgid ""
 "This computer has an NVIDIA card, but NVIDIA's own driver is not installed. "
 "Do you want it? Run kiro-chroot again and choose 2."
-msgstr "Bu bilgisayarda NVIDIA ekran kartı var, ancak NVIDIA'nın kendi sürücüsü yüklü değil. Yüklemek ister misiniz? kiro-chroot komutunu yeniden çalıştırın ve 2'yi seçin."
+msgstr ""
+"Bu bilgisayarda NVIDIA ekran kartı var, ancak NVIDIA'nın kendi sürücüsü "
+"yüklü değil. Yüklemek ister misiniz? kiro-chroot komutunu yeniden çalıştırın "
+"ve 2'yi seçin."
 
 #: usr/local/bin/kiro-chroot:777
 msgid ""
@@ -1549,6 +1554,30 @@ msgstr ""
 #, sh-format
 msgid "Making a backup of ~/.config to ~/.config-backup-$time"
 msgstr "~/.config şuraya yedekleniyor: ~/.config-backup-$time"
+
+#: usr/local/bin/kiro-unlock:39
+msgid "The lock is still there: this needs your password."
+msgstr "Kilit hâlâ yerinde: bunun için parolanız gerekiyor."
+
+#: usr/local/bin/kiro-unlock:45
+#, sh-format
+msgid ""
+"An update is still running: $program. Wait until it is finished. The lock "
+"was not touched."
+msgstr ""
+"$program hâlâ güncelleme yapıyor. Bitene kadar bekleyin. Kilide dokunulmadı."
+
+#: usr/local/bin/kiro-unlock:49
+msgid "pacman is not locked. You can update."
+msgstr "pacman kilitli değil. Güncelleme yapabilirsiniz."
+
+#: usr/local/bin/kiro-unlock:53
+msgid ""
+"The lock is gone. No update was running, so you can update again: sudo "
+"pacman -Syu"
+msgstr ""
+"Kilit kaldırıldı. Çalışan bir güncelleme yoktu, bu yüzden yeniden güncelleme "
+"yapabilirsiniz: sudo pacman -Syu"
 
 #: usr/local/bin/kiro-verify:106
 msgid "Config File Presence"

@@ -1,0 +1,56 @@
+#!/bin/bash
+#####################################################################
+# Author    : Erik Dubois
+# Website   : https://kiroproject.be
+#####################################################################
+#
+#   DO NOT JUST RUN THIS. EXAMINE AND JUDGE. RUN AT YOUR OWN RISK.
+#
+#   Purpose:
+#   Remove the lock of pacman (/var/lib/pacman/db.lck), but only when no
+#   program is using it. While an update is running it says which program
+#   that is and leaves the lock alone. Started by the alias `unlock`.
+#
+#   Why: `unlock` used to delete the file without looking. Two updates at
+#   the same time can damage the package database. The program that updates
+#   keeps the file open (pacman, paru, pamac), also after somebody deleted
+#   it, so an open file is a sure sign.
+#
+#####################################################################
+set -Euo pipefail
+
+# shellcheck source=/usr/local/lib/kiro-common.sh
+source /usr/local/lib/kiro-common.sh
+
+LOCK="/var/lib/pacman/db.lck"
+
+# Prints the names of the programs that have the lock open; "(deleted)" links count too.
+lock_users() {
+    local fd pid
+    { sudo find /proc/[0-9]*/fd -maxdepth 1 -lname "${LOCK}*" 2>/dev/null || true; } | while IFS= read -r fd; do
+        pid="${fd#/proc/}"
+        cat "/proc/${pid%%/*}/comm" 2>/dev/null || true
+    done | sort -u | paste -sd ' ' -
+}
+
+main() {
+    local program
+    if ! sudo -v; then
+        log_warn "$(_t "The lock is still there: this needs your password.")"
+        exit 1
+    fi
+    program="$(lock_users)"
+    if [[ -n "${program}" ]]; then
+        # shellcheck disable=SC2016
+        log_warn "$(_tf 'An update is still running: $program. Wait until it is finished. The lock was not touched.')"
+        exit 1
+    fi
+    if ! sudo test -e "${LOCK}"; then
+        log_info "$(_t "pacman is not locked. You can update.")"
+        exit 0
+    fi
+    sudo rm -f "${LOCK}"
+    log_success "$(_t "The lock is gone. No update was running, so you can update again: sudo pacman -Syu")"
+}
+
+main "$@"

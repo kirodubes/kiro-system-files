@@ -1441,6 +1441,31 @@ msgstr ""
 msgid "Making a backup of ~/.config to ~/.config-backup-$time"
 msgstr ""
 
+#: usr/local/bin/kiro-unlock:39
+msgid "The lock is still there: this needs your password."
+msgstr "Блокування досі активне: потрібен ваш пароль."
+
+#: usr/local/bin/kiro-unlock:45
+#, sh-format
+msgid ""
+"An update is still running: $program. Wait until it is finished. The lock "
+"was not touched."
+msgstr ""
+"Оновлення ще триває: $program. Зачекайте, поки воно завершиться. Блокування "
+"не чіпали."
+
+#: usr/local/bin/kiro-unlock:49
+msgid "pacman is not locked. You can update."
+msgstr "pacman не заблоковано. Ви можете оновити систему."
+
+#: usr/local/bin/kiro-unlock:53
+msgid ""
+"The lock is gone. No update was running, so you can update again: sudo "
+"pacman -Syu"
+msgstr ""
+"Блокування зникло. Оновлення не виконувалося, тож ви можете знову оновити "
+"систему: sudo pacman -Syu"
+
 #: usr/local/bin/kiro-verify:106
 msgid "Config File Presence"
 msgstr ""

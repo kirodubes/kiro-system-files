@@ -820,13 +820,18 @@ msgstr "Dit systeem start nu weer als eerste, vóór Windows"
 msgid ""
 "Building the NVIDIA driver can take several minutes for each kernel. It is "
 "not stuck: let it finish."
-msgstr "Het bouwen van het NVIDIA-stuurprogramma kan voor elke kernel enkele minuten duren. Het proces is niet vastgelopen: laat het afronden."
+msgstr ""
+"Het bouwen van het NVIDIA-stuurprogramma kan voor elke kernel enkele minuten "
+"duren. Het proces is niet vastgelopen: laat het afronden."
 
 #: usr/local/bin/kiro-chroot:757
 msgid ""
 "This computer has an NVIDIA card, but NVIDIA's own driver is not installed. "
 "Do you want it? Run kiro-chroot again and choose 2."
-msgstr "Deze computer heeft een NVIDIA-kaart, maar het eigen stuurprogramma van NVIDIA is niet geïnstalleerd. Wil je dat stuurprogramma installeren? Start kiro-chroot opnieuw en kies 2."
+msgstr ""
+"Deze computer heeft een NVIDIA-kaart, maar het eigen stuurprogramma van "
+"NVIDIA is niet geïnstalleerd. Wil je dat stuurprogramma installeren? Start "
+"kiro-chroot opnieuw en kies 2."
 
 #: usr/local/bin/kiro-chroot:777
 msgid ""
@@ -1550,6 +1555,31 @@ msgstr ""
 #, sh-format
 msgid "Making a backup of ~/.config to ~/.config-backup-$time"
 msgstr "Back-up van ~/.config maken naar ~/.config-backup-$time"
+
+#: usr/local/bin/kiro-unlock:39
+msgid "The lock is still there: this needs your password."
+msgstr "De vergrendeling staat er nog: hiervoor is je wachtwoord nodig."
+
+#: usr/local/bin/kiro-unlock:45
+#, sh-format
+msgid ""
+"An update is still running: $program. Wait until it is finished. The lock "
+"was not touched."
+msgstr ""
+"Er loopt nog een update: $program. Wacht tot die klaar is. De vergrendeling "
+"is niet aangepast."
+
+#: usr/local/bin/kiro-unlock:49
+msgid "pacman is not locked. You can update."
+msgstr "pacman is niet vergrendeld. Je kunt updaten."
+
+#: usr/local/bin/kiro-unlock:53
+msgid ""
+"The lock is gone. No update was running, so you can update again: sudo "
+"pacman -Syu"
+msgstr ""
+"De vergrendeling is weg. Er was geen update actief, dus je kunt weer "
+"updaten: sudo pacman -Syu"
 
 #: usr/local/bin/kiro-verify:106
 msgid "Config File Presence"

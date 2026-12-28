@@ -828,13 +828,18 @@ msgstr "Dieses System startet wieder vor Windows"
 msgid ""
 "Building the NVIDIA driver can take several minutes for each kernel. It is "
 "not stuck: let it finish."
-msgstr "Das Erstellen des NVIDIA-Treibers kann für jeden Kernel mehrere Minuten dauern. Es hängt nicht: Lass den Vorgang abschließen."
+msgstr ""
+"Das Erstellen des NVIDIA-Treibers kann für jeden Kernel mehrere Minuten "
+"dauern. Es hängt nicht: Lass den Vorgang abschließen."
 
 #: usr/local/bin/kiro-chroot:757
 msgid ""
 "This computer has an NVIDIA card, but NVIDIA's own driver is not installed. "
 "Do you want it? Run kiro-chroot again and choose 2."
-msgstr "Dieser Computer hat eine NVIDIA-Karte, aber der eigene Treiber von NVIDIA ist nicht installiert. Möchtest du ihn installieren? Starte kiro-chroot erneut und wähle 2."
+msgstr ""
+"Dieser Computer hat eine NVIDIA-Karte, aber der eigene Treiber von NVIDIA "
+"ist nicht installiert. Möchtest du ihn installieren? Starte kiro-chroot "
+"erneut und wähle 2."
 
 #: usr/local/bin/kiro-chroot:777
 msgid ""
@@ -1567,6 +1572,31 @@ msgstr ""
 #, sh-format
 msgid "Making a backup of ~/.config to ~/.config-backup-$time"
 msgstr "Backup von ~/.config wird nach ~/.config-backup-$time erstellt"
+
+#: usr/local/bin/kiro-unlock:39
+msgid "The lock is still there: this needs your password."
+msgstr "Die Sperre ist noch vorhanden: Dafür brauchst du dein Passwort."
+
+#: usr/local/bin/kiro-unlock:45
+#, sh-format
+msgid ""
+"An update is still running: $program. Wait until it is finished. The lock "
+"was not touched."
+msgstr ""
+"Ein Update läuft noch: $program. Warte, bis es fertig ist. Die Sperre wurde "
+"nicht verändert."
+
+#: usr/local/bin/kiro-unlock:49
+msgid "pacman is not locked. You can update."
+msgstr "pacman ist nicht gesperrt. Du kannst aktualisieren."
+
+#: usr/local/bin/kiro-unlock:53
+msgid ""
+"The lock is gone. No update was running, so you can update again: sudo "
+"pacman -Syu"
+msgstr ""
+"Die Sperre ist weg. Es lief kein Update, also kannst du wieder "
+"aktualisieren: sudo pacman -Syu"
 
 #: usr/local/bin/kiro-verify:106
 msgid "Config File Presence"

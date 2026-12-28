@@ -774,13 +774,16 @@ msgstr "已重新将此系统设为第一启动项，使其优先于 Windows 启
 msgid ""
 "Building the NVIDIA driver can take several minutes for each kernel. It is "
 "not stuck: let it finish."
-msgstr "为每个内核编译 NVIDIA 驱动程序可能需要几分钟。这不是卡住了，请等待它完成。"
+msgstr ""
+"为每个内核编译 NVIDIA 驱动程序可能需要几分钟。这不是卡住了，请等待它完成。"
 
 #: usr/local/bin/kiro-chroot:757
 msgid ""
 "This computer has an NVIDIA card, but NVIDIA's own driver is not installed. "
 "Do you want it? Run kiro-chroot again and choose 2."
-msgstr "这台电脑有 NVIDIA 显卡，但没有安装 NVIDIA 官方驱动。要安装吗？请再次运行 kiro-chroot 并选择 2。"
+msgstr ""
+"这台电脑有 NVIDIA 显卡，但没有安装 NVIDIA 官方驱动。要安装吗？请再次运行 "
+"kiro-chroot 并选择 2。"
 
 #: usr/local/bin/kiro-chroot:777
 msgid ""
@@ -1470,6 +1473,27 @@ msgstr ""
 #, sh-format
 msgid "Making a backup of ~/.config to ~/.config-backup-$time"
 msgstr "正在将 ~/.config 备份到 ~/.config-backup-$time"
+
+#: usr/local/bin/kiro-unlock:39
+msgid "The lock is still there: this needs your password."
+msgstr "锁还在：这需要您的密码。"
+
+#: usr/local/bin/kiro-unlock:45
+#, sh-format
+msgid ""
+"An update is still running: $program. Wait until it is finished. The lock "
+"was not touched."
+msgstr "更新仍在进行：$program。请等它完成。锁没有被动过。"
+
+#: usr/local/bin/kiro-unlock:49
+msgid "pacman is not locked. You can update."
+msgstr "pacman 没有被锁定。您可以更新。"
+
+#: usr/local/bin/kiro-unlock:53
+msgid ""
+"The lock is gone. No update was running, so you can update again: sudo "
+"pacman -Syu"
+msgstr "锁已消失。没有正在进行的更新，因此您可以再次更新：sudo pacman -Syu"
 
 #: usr/local/bin/kiro-verify:106
 msgid "Config File Presence"

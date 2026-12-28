@@ -2,6 +2,14 @@
 
 ## 2026.12.28
 
+### `kiro-unlock`: no more removing the lock of a running update
+
+- **What Changed:** new command, started by the alias `unlock`. While an update is running it says which program that is and leaves the lock alone;
+  a lock that was left behind is removed. In 16 languages besides English (Erik).
+- **Technical Details:** pacman, paru and pamac keep `/var/lib/pacman/db.lck` open while they work, so an open file in `/proc/*/fd` is a sure sign, also
+  after somebody deleted the file. Tested on a real system during an update whose lock was already deleted.
+- **Files Modified:** `usr/local/bin/kiro-unlock` (new), `po/*`, `usr/share/locale/*`, `README.md`
+
 ### What Changed
 - **`kiro-chroot` puts the NVIDIA driver back in about half the time.** Choice 2 built the driver twice: once with the driver, and once more because the kernels were
   installed again for the start-up files. Now it builds once: 2.5 minutes instead of 5 with one kernel on a test box with an RTX 2060.

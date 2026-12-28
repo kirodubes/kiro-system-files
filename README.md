@@ -46,6 +46,7 @@ System-level files for the Kiro distro — kernel parameters, udev rules, system
 | `kiro-pci-latency`     | One-shot PCI latency tweak                                           |
 | `kiro-skell`           | Fast `/etc/skel/` restore — backs up only the configs it overwrites  |
 | `kiro-skell-all`       | Full `/etc/skel/` restore — backs up the whole `~/.config` first     |
+| `kiro-unlock`          | Removes the lock of pacman, but not while an update is running (alias `unlock`) |
 
 ### `usr/lib/systemd/`, `usr/share/backgrounds/`
 Bundled system-wide systemd units and Kiro wallpapers.

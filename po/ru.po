@@ -812,13 +812,17 @@ msgstr "Теперь эта система снова загружается п�
 msgid ""
 "Building the NVIDIA driver can take several minutes for each kernel. It is "
 "not stuck: let it finish."
-msgstr "Сборка драйвера NVIDIA для каждого ядра может занять несколько минут. Процесс не завис: дождитесь его завершения."
+msgstr ""
+"Сборка драйвера NVIDIA для каждого ядра может занять несколько минут. "
+"Процесс не завис: дождитесь его завершения."
 
 #: usr/local/bin/kiro-chroot:757
 msgid ""
 "This computer has an NVIDIA card, but NVIDIA's own driver is not installed. "
 "Do you want it? Run kiro-chroot again and choose 2."
-msgstr "На этом компьютере есть видеокарта NVIDIA, но собственный драйвер NVIDIA не установлен. Установить его? Запустите kiro-chroot ещё раз и выберите 2."
+msgstr ""
+"На этом компьютере есть видеокарта NVIDIA, но собственный драйвер NVIDIA не "
+"установлен. Установить его? Запустите kiro-chroot ещё раз и выберите 2."
 
 #: usr/local/bin/kiro-chroot:777
 msgid ""
@@ -1541,6 +1545,31 @@ msgstr ""
 #, sh-format
 msgid "Making a backup of ~/.config to ~/.config-backup-$time"
 msgstr "Создание резервной копии ~/.config в ~/.config-backup-$time"
+
+#: usr/local/bin/kiro-unlock:39
+msgid "The lock is still there: this needs your password."
+msgstr "Блокировка всё ещё активна: нужен ваш пароль."
+
+#: usr/local/bin/kiro-unlock:45
+#, sh-format
+msgid ""
+"An update is still running: $program. Wait until it is finished. The lock "
+"was not touched."
+msgstr ""
+"Обновление всё ещё выполняется: $program. Дождитесь его завершения. "
+"Блокировку не трогали."
+
+#: usr/local/bin/kiro-unlock:49
+msgid "pacman is not locked. You can update."
+msgstr "pacman не заблокирован. Вы можете обновить систему."
+
+#: usr/local/bin/kiro-unlock:53
+msgid ""
+"The lock is gone. No update was running, so you can update again: sudo "
+"pacman -Syu"
+msgstr ""
+"Блокировка исчезла. Обновление не выполнялось, поэтому вы можете снова "
+"обновить систему: sudo pacman -Syu"
 
 #: usr/local/bin/kiro-verify:106
 msgid "Config File Presence"

@@ -818,13 +818,17 @@ msgstr "Este sistema voltou a iniciar primeiro, antes do Windows"
 msgid ""
 "Building the NVIDIA driver can take several minutes for each kernel. It is "
 "not stuck: let it finish."
-msgstr "A compilação do driver da NVIDIA pode levar vários minutos para cada kernel. Ele não travou: aguarde até terminar."
+msgstr ""
+"A compilação do driver da NVIDIA pode levar vários minutos para cada kernel. "
+"Ele não travou: aguarde até terminar."
 
 #: usr/local/bin/kiro-chroot:757
 msgid ""
 "This computer has an NVIDIA card, but NVIDIA's own driver is not installed. "
 "Do you want it? Run kiro-chroot again and choose 2."
-msgstr "Este computador tem uma placa NVIDIA, mas o driver oficial da NVIDIA não está instalado. Quer instalá-lo? Execute kiro-chroot novamente e escolha 2."
+msgstr ""
+"Este computador tem uma placa NVIDIA, mas o driver oficial da NVIDIA não "
+"está instalado. Quer instalá-lo? Execute kiro-chroot novamente e escolha 2."
 
 #: usr/local/bin/kiro-chroot:777
 msgid ""
@@ -1547,6 +1551,31 @@ msgstr ""
 #, sh-format
 msgid "Making a backup of ~/.config to ~/.config-backup-$time"
 msgstr "Fazendo backup do ~/.config em ~/.config-backup-$time"
+
+#: usr/local/bin/kiro-unlock:39
+msgid "The lock is still there: this needs your password."
+msgstr "O bloqueio ainda está ativo: é necessária a sua senha."
+
+#: usr/local/bin/kiro-unlock:45
+#, sh-format
+msgid ""
+"An update is still running: $program. Wait until it is finished. The lock "
+"was not touched."
+msgstr ""
+"Ainda há uma atualização em andamento: $program. Aguarde até que ela "
+"termine. O bloqueio não foi alterado."
+
+#: usr/local/bin/kiro-unlock:49
+msgid "pacman is not locked. You can update."
+msgstr "pacman não está bloqueado. Você pode atualizar."
+
+#: usr/local/bin/kiro-unlock:53
+msgid ""
+"The lock is gone. No update was running, so you can update again: sudo "
+"pacman -Syu"
+msgstr ""
+"O bloqueio desapareceu. Não havia nenhuma atualização em andamento, então "
+"você pode atualizar novamente: sudo pacman -Syu"
 
 #: usr/local/bin/kiro-verify:106
 msgid "Config File Presence"

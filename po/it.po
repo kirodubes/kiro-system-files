@@ -817,13 +817,17 @@ msgstr "Questo sistema è di nuovo la prima opzione di avvio, prima di Windows"
 msgid ""
 "Building the NVIDIA driver can take several minutes for each kernel. It is "
 "not stuck: let it finish."
-msgstr "La compilazione del driver NVIDIA può richiedere diversi minuti per ogni kernel. Non è bloccata: lascia che finisca."
+msgstr ""
+"La compilazione del driver NVIDIA può richiedere diversi minuti per ogni "
+"kernel. Non è bloccata: lascia che finisca."
 
 #: usr/local/bin/kiro-chroot:757
 msgid ""
 "This computer has an NVIDIA card, but NVIDIA's own driver is not installed. "
 "Do you want it? Run kiro-chroot again and choose 2."
-msgstr "Questo computer ha una scheda NVIDIA, ma il driver ufficiale di NVIDIA non è installato. Vuoi installarlo? Esegui di nuovo kiro-chroot e scegli 2."
+msgstr ""
+"Questo computer ha una scheda NVIDIA, ma il driver ufficiale di NVIDIA non è "
+"installato. Vuoi installarlo? Esegui di nuovo kiro-chroot e scegli 2."
 
 #: usr/local/bin/kiro-chroot:777
 msgid ""
@@ -1543,6 +1547,31 @@ msgstr ""
 #, sh-format
 msgid "Making a backup of ~/.config to ~/.config-backup-$time"
 msgstr "Backup di ~/.config in ~/.config-backup-$time"
+
+#: usr/local/bin/kiro-unlock:39
+msgid "The lock is still there: this needs your password."
+msgstr "Il blocco è ancora presente: serve la tua password."
+
+#: usr/local/bin/kiro-unlock:45
+#, sh-format
+msgid ""
+"An update is still running: $program. Wait until it is finished. The lock "
+"was not touched."
+msgstr ""
+"È ancora in corso un aggiornamento: $program. Aspetta che finisca. Il blocco "
+"non è stato modificato."
+
+#: usr/local/bin/kiro-unlock:49
+msgid "pacman is not locked. You can update."
+msgstr "pacman non è bloccato. Puoi aggiornare."
+
+#: usr/local/bin/kiro-unlock:53
+msgid ""
+"The lock is gone. No update was running, so you can update again: sudo "
+"pacman -Syu"
+msgstr ""
+"Il blocco è sparito. Non era in corso alcun aggiornamento, quindi puoi "
+"aggiornare di nuovo: sudo pacman -Syu"
 
 #: usr/local/bin/kiro-verify:106
 msgid "Config File Presence"

@@ -822,13 +822,18 @@ msgstr "このシステムが再び Windows より先に起動するようにな
 msgid ""
 "Building the NVIDIA driver can take several minutes for each kernel. It is "
 "not stuck: let it finish."
-msgstr "NVIDIAドライバーのビルドには、カーネルごとに数分かかることがあります。処理は止まっていません。完了するまでお待ちください。"
+msgstr ""
+"NVIDIAドライバーのビルドには、カーネルごとに数分かかることがあります。処理は"
+"止まっていません。完了するまでお待ちください。"
 
 #: usr/local/bin/kiro-chroot:757
 msgid ""
 "This computer has an NVIDIA card, but NVIDIA's own driver is not installed. "
 "Do you want it? Run kiro-chroot again and choose 2."
-msgstr "このコンピューターにはNVIDIAのカードがありますが、NVIDIA製のドライバーがインストールされていません。インストールしますか？kiro-chrootをもう一度実行して、2を選んでください。"
+msgstr ""
+"このコンピューターにはNVIDIAのカードがありますが、NVIDIA製のドライバーがイン"
+"ストールされていません。インストールしますか？kiro-chrootをもう一度実行して、"
+"2を選んでください。"
 
 #: usr/local/bin/kiro-chroot:777
 msgid ""
@@ -1552,6 +1557,31 @@ msgstr ""
 #, sh-format
 msgid "Making a backup of ~/.config to ~/.config-backup-$time"
 msgstr "~/.config を ~/.config-backup-$time にバックアップしています"
+
+#: usr/local/bin/kiro-unlock:39
+msgid "The lock is still there: this needs your password."
+msgstr "ロックはまだ残っています。解除するにはパスワードが必要です。"
+
+#: usr/local/bin/kiro-unlock:45
+#, sh-format
+msgid ""
+"An update is still running: $program. Wait until it is finished. The lock "
+"was not touched."
+msgstr ""
+"アップデートがまだ実行中です: $program。完了するまでお待ちください。ロックは"
+"変更していません。"
+
+#: usr/local/bin/kiro-unlock:49
+msgid "pacman is not locked. You can update."
+msgstr "pacman はロックされていません。アップデートできます。"
+
+#: usr/local/bin/kiro-unlock:53
+msgid ""
+"The lock is gone. No update was running, so you can update again: sudo "
+"pacman -Syu"
+msgstr ""
+"ロックは解除されています。アップデートは実行されていなかったため、再度アップ"
+"デートできます: sudo pacman -Syu"
 
 #: usr/local/bin/kiro-verify:106
 msgid "Config File Presence"
