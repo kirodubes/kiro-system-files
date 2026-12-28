@@ -1308,7 +1308,7 @@ msgstr "Rezumatul verificării lint"
 msgid "paru.conf already runs another PreBuildCommand; it was left alone."
 msgstr "paru.conf rulează deja alt PreBuildCommand; a fost lăsat neschimbat."
 
-#: usr/local/bin/kiro-paru-aur-check:142 usr/local/bin/kiro-windows-menu:296
+#: usr/local/bin/kiro-paru-aur-check:142 usr/local/bin/kiro-windows-menu:317
 #: usr/local/bin/kiro-yay-aur-check:144
 msgid "This script must be run as root."
 msgstr "Acest script trebuie rulat ca root."
@@ -1664,24 +1664,32 @@ msgstr "Verificarea 3 — nvidia-smi"
 msgid "No nvidia driver present"
 msgstr "Niciun driver nvidia prezent"
 
-#: usr/local/bin/kiro-windows-menu:202
+#: usr/local/bin/kiro-windows-menu:218
 msgid "Windows now starts by itself. You can still choose Linux in the menu."
 msgstr ""
 "Windows pornește acum automat. Poți alege în continuare Linux din meniu."
 
-#: usr/local/bin/kiro-windows-menu:204 usr/local/bin/kiro-windows-menu:216
+#: usr/local/bin/kiro-windows-menu:220 usr/local/bin/kiro-windows-menu:232
 msgid "The boot menu could not be changed."
 msgstr "Meniul de pornire nu a putut fi modificat."
 
-#: usr/local/bin/kiro-windows-menu:221
+#: usr/local/bin/kiro-windows-menu:237
 msgid "Linux now starts by itself."
 msgstr "Linux pornește acum automat."
 
-#: usr/local/bin/kiro-windows-menu:235 usr/local/bin/kiro-windows-menu:265
+#: usr/local/bin/kiro-windows-menu:251 usr/local/bin/kiro-windows-menu:286
 msgid "Windows is in the boot menu."
 msgstr "Windows este în meniul de pornire."
 
-#: usr/local/bin/kiro-windows-menu:245
+#: usr/local/bin/kiro-windows-menu:259
+msgid ""
+"Windows and Linux share one boot partition, so this menu always shows "
+"Windows."
+msgstr ""
+"Windows și Linux folosesc aceeași partiție de pornire, așa că acest meniu "
+"afișează întotdeauna Windows."
+
+#: usr/local/bin/kiro-windows-menu:266
 msgid ""
 "GRUB adds Windows by itself. To leave it out, put "
 "GRUB_DISABLE_OS_PROBER=true in /etc/default/grub."
@@ -1689,7 +1697,7 @@ msgstr ""
 "GRUB adaugă Windows automat. Pentru a-l exclude, pune "
 "GRUB_DISABLE_OS_PROBER=true în /etc/default/grub."
 
-#: usr/local/bin/kiro-windows-menu:247
+#: usr/local/bin/kiro-windows-menu:268
 msgid ""
 "The Windows line is out of the boot menu. Run kiro-windows-menu again if you "
 "want it back."
@@ -1697,11 +1705,12 @@ msgstr ""
 "Intrarea Windows a fost scoasă din meniul de pornire. Rulează din nou kiro-"
 "windows-menu dacă vrei s-o adaugi la loc."
 
-#: usr/local/bin/kiro-windows-menu:257
-msgid "There is no Windows with its own boot partition on this computer."
-msgstr "Pe acest computer nu există Windows cu o partiție de pornire proprie."
+#: usr/local/bin/kiro-windows-menu:278
+msgid "There is no Windows on this computer that this menu can start."
+msgstr ""
+"Pe acest computer nu există Windows pe care acest meniu să îl poată porni."
 
-#: usr/local/bin/kiro-windows-menu:261
+#: usr/local/bin/kiro-windows-menu:282
 msgid ""
 "Secure Boot is on, so this menu can't start Windows. Choose Windows in the "
 "boot menu of your computer."
@@ -1709,27 +1718,27 @@ msgstr ""
 "Secure Boot este activat, așa că acest meniu nu poate porni Windows. Alege "
 "Windows din meniul de pornire al computerului tău."
 
-#: usr/local/bin/kiro-windows-menu:267
+#: usr/local/bin/kiro-windows-menu:288
 msgid "Windows could not be added to the boot menu."
 msgstr "Windows nu a putut fi adăugat în meniul de pornire."
 
-#: usr/local/bin/kiro-windows-menu:275
+#: usr/local/bin/kiro-windows-menu:296
 msgid "Put Windows in the boot menu"
 msgstr "Adaugă Windows în meniul de pornire"
 
-#: usr/local/bin/kiro-windows-menu:276
+#: usr/local/bin/kiro-windows-menu:297
 msgid "Let Windows start by itself"
 msgstr "Fă ca Windows să pornească automat"
 
-#: usr/local/bin/kiro-windows-menu:277
+#: usr/local/bin/kiro-windows-menu:298
 msgid "Let Linux start by itself again"
 msgstr "Fă ca Linux să pornească din nou automat"
 
-#: usr/local/bin/kiro-windows-menu:278
+#: usr/local/bin/kiro-windows-menu:299
 msgid "Take the Windows line out of the boot menu"
 msgstr "Scoate intrarea Windows din meniul de pornire"
 
-#: usr/local/bin/kiro-windows-menu:301
+#: usr/local/bin/kiro-windows-menu:322
 msgid "No boot menu found that can show Windows."
 msgstr "Nu a fost găsit niciun meniu de pornire care să poată afișa Windows."
 

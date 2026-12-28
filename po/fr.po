@@ -1319,7 +1319,7 @@ msgstr ""
 "paru.conf exécute déjà une autre PreBuildCommand ; elle a été laissée telle "
 "quelle."
 
-#: usr/local/bin/kiro-paru-aur-check:142 usr/local/bin/kiro-windows-menu:296
+#: usr/local/bin/kiro-paru-aur-check:142 usr/local/bin/kiro-windows-menu:317
 #: usr/local/bin/kiro-yay-aur-check:144
 msgid "This script must be run as root."
 msgstr "Ce script doit être exécuté en tant que root."
@@ -1677,25 +1677,33 @@ msgstr "Vérification 3 — nvidia-smi"
 msgid "No nvidia driver present"
 msgstr "Aucun pilote nvidia présent"
 
-#: usr/local/bin/kiro-windows-menu:202
+#: usr/local/bin/kiro-windows-menu:218
 msgid "Windows now starts by itself. You can still choose Linux in the menu."
 msgstr ""
 "Windows démarre maintenant automatiquement. Vous pouvez toujours choisir "
 "Linux dans le menu."
 
-#: usr/local/bin/kiro-windows-menu:204 usr/local/bin/kiro-windows-menu:216
+#: usr/local/bin/kiro-windows-menu:220 usr/local/bin/kiro-windows-menu:232
 msgid "The boot menu could not be changed."
 msgstr "Impossible de modifier le menu de démarrage."
 
-#: usr/local/bin/kiro-windows-menu:221
+#: usr/local/bin/kiro-windows-menu:237
 msgid "Linux now starts by itself."
 msgstr "Linux démarre maintenant automatiquement."
 
-#: usr/local/bin/kiro-windows-menu:235 usr/local/bin/kiro-windows-menu:265
+#: usr/local/bin/kiro-windows-menu:251 usr/local/bin/kiro-windows-menu:286
 msgid "Windows is in the boot menu."
 msgstr "Windows figure dans le menu de démarrage."
 
-#: usr/local/bin/kiro-windows-menu:245
+#: usr/local/bin/kiro-windows-menu:259
+msgid ""
+"Windows and Linux share one boot partition, so this menu always shows "
+"Windows."
+msgstr ""
+"Windows et Linux partagent une partition d’amorçage, ce menu affiche donc "
+"toujours Windows."
+
+#: usr/local/bin/kiro-windows-menu:266
 msgid ""
 "GRUB adds Windows by itself. To leave it out, put "
 "GRUB_DISABLE_OS_PROBER=true in /etc/default/grub."
@@ -1703,7 +1711,7 @@ msgstr ""
 "GRUB ajoute Windows automatiquement. Pour l’exclure, ajoutez "
 "GRUB_DISABLE_OS_PROBER=true dans /etc/default/grub."
 
-#: usr/local/bin/kiro-windows-menu:247
+#: usr/local/bin/kiro-windows-menu:268
 msgid ""
 "The Windows line is out of the boot menu. Run kiro-windows-menu again if you "
 "want it back."
@@ -1711,13 +1719,12 @@ msgstr ""
 "L’entrée Windows a été retirée du menu de démarrage. Relancez kiro-windows-"
 "menu si vous voulez la rétablir."
 
-#: usr/local/bin/kiro-windows-menu:257
-msgid "There is no Windows with its own boot partition on this computer."
+#: usr/local/bin/kiro-windows-menu:278
+msgid "There is no Windows on this computer that this menu can start."
 msgstr ""
-"Aucun Windows avec sa propre partition d’amorçage n’est présent sur cet "
-"ordinateur."
+"Aucun Windows que ce menu puisse démarrer n’est présent sur cet ordinateur."
 
-#: usr/local/bin/kiro-windows-menu:261
+#: usr/local/bin/kiro-windows-menu:282
 msgid ""
 "Secure Boot is on, so this menu can't start Windows. Choose Windows in the "
 "boot menu of your computer."
@@ -1725,27 +1732,27 @@ msgstr ""
 "Secure Boot est activé. Ce menu ne peut donc pas démarrer Windows. "
 "Choisissez Windows dans le menu de démarrage de votre ordinateur."
 
-#: usr/local/bin/kiro-windows-menu:267
+#: usr/local/bin/kiro-windows-menu:288
 msgid "Windows could not be added to the boot menu."
 msgstr "Impossible d’ajouter Windows au menu de démarrage."
 
-#: usr/local/bin/kiro-windows-menu:275
+#: usr/local/bin/kiro-windows-menu:296
 msgid "Put Windows in the boot menu"
 msgstr "Ajouter Windows au menu de démarrage"
 
-#: usr/local/bin/kiro-windows-menu:276
+#: usr/local/bin/kiro-windows-menu:297
 msgid "Let Windows start by itself"
 msgstr "Faire démarrer Windows automatiquement"
 
-#: usr/local/bin/kiro-windows-menu:277
+#: usr/local/bin/kiro-windows-menu:298
 msgid "Let Linux start by itself again"
 msgstr "Rétablir le démarrage automatique de Linux"
 
-#: usr/local/bin/kiro-windows-menu:278
+#: usr/local/bin/kiro-windows-menu:299
 msgid "Take the Windows line out of the boot menu"
 msgstr "Retirer l’entrée Windows du menu de démarrage"
 
-#: usr/local/bin/kiro-windows-menu:301
+#: usr/local/bin/kiro-windows-menu:322
 msgid "No boot menu found that can show Windows."
 msgstr "Aucun menu de démarrage permettant d’afficher Windows n’a été trouvé."
 

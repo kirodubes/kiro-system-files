@@ -1308,7 +1308,7 @@ msgstr ""
 "paru.conf zaten başka bir PreBuildCommand çalıştırıyor; olduğu gibi "
 "bırakıldı."
 
-#: usr/local/bin/kiro-paru-aur-check:142 usr/local/bin/kiro-windows-menu:296
+#: usr/local/bin/kiro-paru-aur-check:142 usr/local/bin/kiro-windows-menu:317
 #: usr/local/bin/kiro-yay-aur-check:144
 msgid "This script must be run as root."
 msgstr "Bu betik root olarak çalıştırılmalıdır."
@@ -1665,24 +1665,32 @@ msgstr "Kontrol 3 — nvidia-smi"
 msgid "No nvidia driver present"
 msgstr "Mevcut nvidia sürücüsü yok"
 
-#: usr/local/bin/kiro-windows-menu:202
+#: usr/local/bin/kiro-windows-menu:218
 msgid "Windows now starts by itself. You can still choose Linux in the menu."
 msgstr ""
 "Windows artık kendiliğinden başlıyor. Menüden Linux'u yine seçebilirsiniz."
 
-#: usr/local/bin/kiro-windows-menu:204 usr/local/bin/kiro-windows-menu:216
+#: usr/local/bin/kiro-windows-menu:220 usr/local/bin/kiro-windows-menu:232
 msgid "The boot menu could not be changed."
 msgstr "Önyükleme menüsü değiştirilemedi."
 
-#: usr/local/bin/kiro-windows-menu:221
+#: usr/local/bin/kiro-windows-menu:237
 msgid "Linux now starts by itself."
 msgstr "Linux artık kendiliğinden başlıyor."
 
-#: usr/local/bin/kiro-windows-menu:235 usr/local/bin/kiro-windows-menu:265
+#: usr/local/bin/kiro-windows-menu:251 usr/local/bin/kiro-windows-menu:286
 msgid "Windows is in the boot menu."
 msgstr "Windows önyükleme menüsünde."
 
-#: usr/local/bin/kiro-windows-menu:245
+#: usr/local/bin/kiro-windows-menu:259
+msgid ""
+"Windows and Linux share one boot partition, so this menu always shows "
+"Windows."
+msgstr ""
+"Windows ve Linux aynı önyükleme bölümünü paylaşıyor, bu yüzden bu menü "
+"Windows'u her zaman gösterir."
+
+#: usr/local/bin/kiro-windows-menu:266
 msgid ""
 "GRUB adds Windows by itself. To leave it out, put "
 "GRUB_DISABLE_OS_PROBER=true in /etc/default/grub."
@@ -1690,7 +1698,7 @@ msgstr ""
 "GRUB Windows'u otomatik ekler. Menüye eklenmemesi için /etc/default/grub "
 "dosyasına GRUB_DISABLE_OS_PROBER=true ekleyin."
 
-#: usr/local/bin/kiro-windows-menu:247
+#: usr/local/bin/kiro-windows-menu:268
 msgid ""
 "The Windows line is out of the boot menu. Run kiro-windows-menu again if you "
 "want it back."
@@ -1698,11 +1706,11 @@ msgstr ""
 "Windows satırı önyükleme menüsünden kaldırıldı. Geri eklemek isterseniz kiro-"
 "windows-menu komutunu yeniden çalıştırın."
 
-#: usr/local/bin/kiro-windows-menu:257
-msgid "There is no Windows with its own boot partition on this computer."
-msgstr "Bu bilgisayarda kendine ait önyükleme bölümü olan bir Windows yok."
+#: usr/local/bin/kiro-windows-menu:278
+msgid "There is no Windows on this computer that this menu can start."
+msgstr "Bu bilgisayarda bu menünün başlatabileceği bir Windows yok."
 
-#: usr/local/bin/kiro-windows-menu:261
+#: usr/local/bin/kiro-windows-menu:282
 msgid ""
 "Secure Boot is on, so this menu can't start Windows. Choose Windows in the "
 "boot menu of your computer."
@@ -1710,27 +1718,27 @@ msgstr ""
 "Secure Boot açık olduğundan bu menü Windows'u başlatamaz. Bilgisayarınızın "
 "önyükleme menüsünden Windows'u seçin."
 
-#: usr/local/bin/kiro-windows-menu:267
+#: usr/local/bin/kiro-windows-menu:288
 msgid "Windows could not be added to the boot menu."
 msgstr "Windows önyükleme menüsüne eklenemedi."
 
-#: usr/local/bin/kiro-windows-menu:275
+#: usr/local/bin/kiro-windows-menu:296
 msgid "Put Windows in the boot menu"
 msgstr "Windows'u önyükleme menüsüne ekleyin"
 
-#: usr/local/bin/kiro-windows-menu:276
+#: usr/local/bin/kiro-windows-menu:297
 msgid "Let Windows start by itself"
 msgstr "Windows'un kendiliğinden başlamasını sağlayın"
 
-#: usr/local/bin/kiro-windows-menu:277
+#: usr/local/bin/kiro-windows-menu:298
 msgid "Let Linux start by itself again"
 msgstr "Linux'un yeniden kendiliğinden başlamasını sağlayın"
 
-#: usr/local/bin/kiro-windows-menu:278
+#: usr/local/bin/kiro-windows-menu:299
 msgid "Take the Windows line out of the boot menu"
 msgstr "Windows satırını önyükleme menüsünden kaldırın"
 
-#: usr/local/bin/kiro-windows-menu:301
+#: usr/local/bin/kiro-windows-menu:322
 msgid "No boot menu found that can show Windows."
 msgstr "Windows'u gösterebilen bir önyükleme menüsü bulunamadı."
 

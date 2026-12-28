@@ -7,9 +7,10 @@
 #   DO NOT JUST RUN THIS. EXAMINE AND JUDGE. RUN AT YOUR OWN RISK.
 #
 #   Purpose:
-#   Give a Windows that has its own EFI partition a line in the boot menu
-#   of this system: systemd-boot, Limine or GRUB. Only our own line is
-#   written; the partition of Windows is only read.
+#   Give Windows a line in the boot menu of this system: systemd-boot,
+#   Limine or GRUB, whether it has its own EFI partition or shares ours
+#   ("Install alongside"). Only our own line is written; the files of
+#   Windows are only read.
 #   --remove takes the line out, and updates then leave it out.
 #   --windows-first lets Windows start by itself from that menu,
 #   --linux-first puts back what was the default before.
@@ -40,6 +41,7 @@ SECURE_BOOT="/sys/firmware/efi/efivars/SecureBoot-8be4df61-93ca-11d2-aa0d-00e098
 MODE="add"
 LOADER=""
 WINDOWS=""
+SHARED=false
 WORK=""
 
 cleanup() {
@@ -60,18 +62,25 @@ which_loader() {
     fi
 }
 
-# WINDOWS becomes the PARTUUID of the first other EFI partition that starts a Windows. An installation stick has no
-# bootmgfw.efi together with a BCD.
+# An installation stick has no bootmgfw.efi together with a BCD.
+starts_windows() {
+    [[ -f "$1/EFI/Microsoft/Boot/bootmgfw.efi" && -f "$1/EFI/Microsoft/Boot/BCD" ]]
+}
+
+# WINDOWS becomes the PARTUUID of the EFI partition that starts a Windows: ours when they share it, else the first other.
 find_windows() {
     local dev uuid type own
     own="$(findmnt -no SOURCE "${ESP}")"
+    if starts_windows "${ESP}"; then
+        SHARED=true
+        WINDOWS="$(lsblk -dnro PARTUUID "${own}")"
+        return 0
+    fi
     WORK="$(mktemp -d)"
     while read -r dev uuid type; do
         [[ "${type,,}" == "${ESP_TYPE}" && "${dev}" != "${own}" ]] || continue
         mount -t vfat -o ro "${dev}" "${WORK}" 2>/dev/null || continue
-        if [[ -f "${WORK}/EFI/Microsoft/Boot/bootmgfw.efi" && -f "${WORK}/EFI/Microsoft/Boot/BCD" ]]; then
-            WINDOWS="${uuid}"
-        fi
+        ! starts_windows "${WORK}" || WINDOWS="${uuid}"
         umount "${WORK}"
         [[ -z "${WINDOWS}" ]] || return 0
     done < <(lsblk -rpno PATH,PARTUUID,PARTTYPE | awk 'NF == 3')
@@ -104,7 +113,13 @@ remove_line() {
     [[ ! -f "${LIMINE_CONF}" ]] || remove_limine_entry
 }
 
+# systemd-boot shows a Windows on its own partition by itself, as auto-windows.
+shown_by_itself() {
+    [[ "${LOADER}" == systemd-boot && "${SHARED}" == true ]]
+}
+
 line_present() {
+    ! shown_by_itself || return 0
     case "${LOADER}" in
         Limine) grep -qF "${LIMINE_MARK}" "${LIMINE_CONF}" && grep -qF "guid(${WINDOWS})" "${LIMINE_CONF}" ;;
         systemd-boot) [[ -f "${ENTRY}" && -f "${HELPER}/shellx64.efi" && -f "${HELPER}/startup.nsh" ]] ;;
@@ -145,6 +160,7 @@ CONF
 }
 
 add_line() {
+    ! shown_by_itself || return 0
     case "${LOADER}" in
         Limine) add_limine ;;
         systemd-boot) add_systemd_boot ;;
@@ -185,7 +201,7 @@ windows_name() {
     case "${LOADER}" in
         Limine) echo "Windows" ;;
         GRUB) sed -n "s/^menuentry 'Windows.*menuentry_id_option '\([^']*\)'.*/\1/p" /boot/grub/grub.cfg | head -n 1 ;;
-        systemd-boot) basename "${ENTRY}" ;;
+        systemd-boot) if shown_by_itself; then echo auto-windows; else basename "${ENTRY}"; fi ;;
     esac
 }
 
@@ -227,10 +243,10 @@ auto() {
     mountpoint -q "${ESP}" || return 0
     which_loader
     [[ "${LOADER}" == Limine || "${LOADER}" == systemd-boot ]] || return 0
-    [[ "${LOADER}" == Limine ]] || ! secure_boot || return 0
     find_windows
     [[ -n "${WINDOWS}" ]] || return 0
     ! line_present || return 0
+    [[ "${LOADER}" == Limine ]] || ! secure_boot || return 0
     remove_line
     add_line && log_success "$(_t "Windows is in the boot menu.")"
     return 0
@@ -238,6 +254,11 @@ auto() {
 
 remove() {
     [[ ! -f "${OLD_DEFAULT}" ]] || linux_first || return 1
+    find_windows
+    if shown_by_itself; then
+        log_info "$(_t "Windows and Linux share one boot partition, so this menu always shows Windows.")"
+        return 0
+    fi
     remove_line
     mkdir -p "$(dirname "${SWITCHED_OFF}")"
     touch "${SWITCHED_OFF}"
@@ -254,10 +275,10 @@ add() {
     remove_line
     if [[ -z "${WINDOWS}" ]]; then
         [[ ! -f "${OLD_DEFAULT}" ]] || linux_first || return 1
-        log_info "$(_t "There is no Windows with its own boot partition on this computer.")"
+        log_info "$(_t "There is no Windows on this computer that this menu can start.")"
         return 0
     fi
-    if [[ "${LOADER}" == systemd-boot ]] && secure_boot; then
+    if [[ "${LOADER}" == systemd-boot ]] && ! shown_by_itself && secure_boot; then
         log_warn "$(_t "Secure Boot is on, so this menu can't start Windows. Choose Windows in the boot menu of your computer.")"
         return 1
     fi

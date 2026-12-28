@@ -14,6 +14,7 @@
   Nothing of Windows is copied or changed: its partition is mounted read-only. The hook never fails an update.
   The first version could hang one: `od` got no file on a computer without the SecureBoot variable (`nullglob`) and waited for the keyboard. Found with kiro-chroot.
   Tested with a real Windows 11 on picard (systemd-boot) and with a pretend one in VMs with systemd-boot, Limine and GRUB.
+  Later that day: also for a Windows that shares our EFI partition ("Install alongside"). `--windows-first` said there was no Windows, and Limine didn't show it at all.
 - **Files Modified:** `usr/local/bin/kiro-windows-menu` (new), `etc/pacman.d/hooks/kiro-windows-menu.hook` (new), `usr/local/bin/kiro-chroot`, `po/*`,
   `usr/share/locale/*`, `README.md`
 

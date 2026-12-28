@@ -1317,7 +1317,7 @@ msgid "paru.conf already runs another PreBuildCommand; it was left alone."
 msgstr ""
 "paru.conf はすでに別の PreBuildCommand を実行しています。そのままにしました。"
 
-#: usr/local/bin/kiro-paru-aur-check:142 usr/local/bin/kiro-windows-menu:296
+#: usr/local/bin/kiro-paru-aur-check:142 usr/local/bin/kiro-windows-menu:317
 #: usr/local/bin/kiro-yay-aur-check:144
 msgid "This script must be run as root."
 msgstr "このスクリプトは root として実行する必要があります。"
@@ -1669,25 +1669,33 @@ msgstr "チェック 3 — nvidia-smi"
 msgid "No nvidia driver present"
 msgstr "nvidia ドライバーがありません"
 
-#: usr/local/bin/kiro-windows-menu:202
+#: usr/local/bin/kiro-windows-menu:218
 msgid "Windows now starts by itself. You can still choose Linux in the menu."
 msgstr ""
 "Windowsが自動的に起動するようになりました。メニューでLinuxを選ぶこともできま"
 "す。"
 
-#: usr/local/bin/kiro-windows-menu:204 usr/local/bin/kiro-windows-menu:216
+#: usr/local/bin/kiro-windows-menu:220 usr/local/bin/kiro-windows-menu:232
 msgid "The boot menu could not be changed."
 msgstr "ブートメニューを変更できませんでした。"
 
-#: usr/local/bin/kiro-windows-menu:221
+#: usr/local/bin/kiro-windows-menu:237
 msgid "Linux now starts by itself."
 msgstr "Linuxが自動的に起動するようになりました。"
 
-#: usr/local/bin/kiro-windows-menu:235 usr/local/bin/kiro-windows-menu:265
+#: usr/local/bin/kiro-windows-menu:251 usr/local/bin/kiro-windows-menu:286
 msgid "Windows is in the boot menu."
 msgstr "ブートメニューにWindowsがあります。"
 
-#: usr/local/bin/kiro-windows-menu:245
+#: usr/local/bin/kiro-windows-menu:259
+msgid ""
+"Windows and Linux share one boot partition, so this menu always shows "
+"Windows."
+msgstr ""
+"WindowsとLinuxは1つの起動パーティションを共有しているため、このメニューには常"
+"にWindowsが表示されます。"
+
+#: usr/local/bin/kiro-windows-menu:266
 msgid ""
 "GRUB adds Windows by itself. To leave it out, put "
 "GRUB_DISABLE_OS_PROBER=true in /etc/default/grub."
@@ -1695,7 +1703,7 @@ msgstr ""
 "GRUBはWindowsを自動的に追加します。追加しない場合は、/etc/default/grub に "
 "GRUB_DISABLE_OS_PROBER=true を設定してください。"
 
-#: usr/local/bin/kiro-windows-menu:247
+#: usr/local/bin/kiro-windows-menu:268
 msgid ""
 "The Windows line is out of the boot menu. Run kiro-windows-menu again if you "
 "want it back."
@@ -1703,12 +1711,12 @@ msgstr ""
 "Windowsの項目はブートメニューから削除されています。戻すには、kiro-windows-"
 "menuをもう一度実行してください。"
 
-#: usr/local/bin/kiro-windows-menu:257
-msgid "There is no Windows with its own boot partition on this computer."
+#: usr/local/bin/kiro-windows-menu:278
+msgid "There is no Windows on this computer that this menu can start."
 msgstr ""
-"このコンピューターには、専用の起動パーティションを持つWindowsがありません。"
+"このコンピューターには、このメニューから起動できるWindowsがありません。"
 
-#: usr/local/bin/kiro-windows-menu:261
+#: usr/local/bin/kiro-windows-menu:282
 msgid ""
 "Secure Boot is on, so this menu can't start Windows. Choose Windows in the "
 "boot menu of your computer."
@@ -1716,27 +1724,27 @@ msgstr ""
 "Secure Bootが有効なため、このメニューからWindowsを起動できません。コンピュー"
 "ターのブートメニューでWindowsを選んでください。"
 
-#: usr/local/bin/kiro-windows-menu:267
+#: usr/local/bin/kiro-windows-menu:288
 msgid "Windows could not be added to the boot menu."
 msgstr "Windowsをブートメニューに追加できませんでした。"
 
-#: usr/local/bin/kiro-windows-menu:275
+#: usr/local/bin/kiro-windows-menu:296
 msgid "Put Windows in the boot menu"
 msgstr "ブートメニューにWindowsを追加"
 
-#: usr/local/bin/kiro-windows-menu:276
+#: usr/local/bin/kiro-windows-menu:297
 msgid "Let Windows start by itself"
 msgstr "Windowsを自動的に起動"
 
-#: usr/local/bin/kiro-windows-menu:277
+#: usr/local/bin/kiro-windows-menu:298
 msgid "Let Linux start by itself again"
 msgstr "Linuxを再び自動的に起動"
 
-#: usr/local/bin/kiro-windows-menu:278
+#: usr/local/bin/kiro-windows-menu:299
 msgid "Take the Windows line out of the boot menu"
 msgstr "ブートメニューからWindowsの項目を削除"
 
-#: usr/local/bin/kiro-windows-menu:301
+#: usr/local/bin/kiro-windows-menu:322
 msgid "No boot menu found that can show Windows."
 msgstr "Windowsを表示できるブートメニューが見つかりませんでした。"
 
