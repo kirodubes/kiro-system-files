@@ -1560,7 +1560,7 @@ msgstr "A ~/.config mentése ide: ~/.config-backup-$time"
 msgid "The lock is still there: this needs your password."
 msgstr "A zárolás még megvan: ehhez kell a jelszavad."
 
-#: usr/local/bin/kiro-unlock:45
+#: usr/local/bin/kiro-unlock:50
 #, sh-format
 msgid ""
 "An update is still running: $program. Wait until it is finished. The lock "
@@ -1569,11 +1569,16 @@ msgstr ""
 "Még fut egy frissítés: $program. Várd meg, amíg befejeződik. A zároláshoz "
 "nem nyúltunk."
 
-#: usr/local/bin/kiro-unlock:49
+#: usr/local/bin/kiro-unlock:51
+#, sh-format
+msgid "The update has been running for $minutes min."
+msgstr "A frissítés már $minutes perce fut."
+
+#: usr/local/bin/kiro-unlock:55
 msgid "pacman is not locked. You can update."
 msgstr "A pacman nincs zárolva. Frissíthetsz."
 
-#: usr/local/bin/kiro-unlock:53
+#: usr/local/bin/kiro-unlock:59
 msgid ""
 "The lock is gone. No update was running, so you can update again: sudo "
 "pacman -Syu"

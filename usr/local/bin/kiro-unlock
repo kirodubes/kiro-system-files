@@ -24,25 +24,31 @@ source /usr/local/lib/kiro-common.sh
 
 LOCK="/var/lib/pacman/db.lck"
 
-# Prints the names of the programs that have the lock open; "(deleted)" links count too.
+# Prints the process numbers of the programs that have the lock open; "(deleted)" links count too.
 lock_users() {
     local fd pid
     { sudo find /proc/[0-9]*/fd -maxdepth 1 -lname "${LOCK}*" 2>/dev/null || true; } | while IFS= read -r fd; do
         pid="${fd#/proc/}"
-        cat "/proc/${pid%%/*}/comm" 2>/dev/null || true
-    done | sort -u | paste -sd ' ' -
+        echo "${pid%%/*}"
+    done | sort -un
 }
 
 main() {
-    local program
+    local pids program seconds minutes
     if ! sudo -v; then
         log_warn "$(_t "The lock is still there: this needs your password.")"
         exit 1
     fi
-    program="$(lock_users)"
+    pids="$(lock_users | paste -sd ',' -)"
+    # A program that stopped in the meantime is no longer in the list of ps.
+    program="$([[ -n "${pids}" ]] && ps -o comm= -p "${pids}" | sort -u | paste -sd ' ' - || true)"
     if [[ -n "${program}" ]]; then
+        seconds="$(ps -o etimes= -p "${pids}" | sort -rn | head -n 1 || true)"
+        # shellcheck disable=SC2034
+        minutes=$(( ${seconds:-0} / 60 + 1 ))
         # shellcheck disable=SC2016
-        log_warn "$(_tf 'An update is still running: $program. Wait until it is finished. The lock was not touched.')"
+        log_warn "$(_tf 'An update is still running: $program. Wait until it is finished. The lock was not touched.')
+$(_tf 'The update has been running for $minutes min.')"
         exit 1
     fi
     if ! sudo test -e "${LOCK}"; then

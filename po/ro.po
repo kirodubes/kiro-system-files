@@ -1557,7 +1557,7 @@ msgstr "Se face o copie de rezervă a ~/.config în ~/.config-backup-$time"
 msgid "The lock is still there: this needs your password."
 msgstr "Blocajul este încă prezent: este nevoie de parola ta."
 
-#: usr/local/bin/kiro-unlock:45
+#: usr/local/bin/kiro-unlock:50
 #, sh-format
 msgid ""
 "An update is still running: $program. Wait until it is finished. The lock "
@@ -1566,11 +1566,16 @@ msgstr ""
 "O actualizare este încă în curs: $program. Așteaptă să se termine. Blocajul "
 "nu a fost modificat."
 
-#: usr/local/bin/kiro-unlock:49
+#: usr/local/bin/kiro-unlock:51
+#, sh-format
+msgid "The update has been running for $minutes min."
+msgstr "Actualizarea rulează de $minutes min."
+
+#: usr/local/bin/kiro-unlock:55
 msgid "pacman is not locked. You can update."
 msgstr "pacman nu este blocat. Poți actualiza."
 
-#: usr/local/bin/kiro-unlock:53
+#: usr/local/bin/kiro-unlock:59
 msgid ""
 "The lock is gone. No update was running, so you can update again: sudo "
 "pacman -Syu"

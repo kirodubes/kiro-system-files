@@ -1550,7 +1550,7 @@ msgstr "Создание резервной копии ~/.config в ~/.config-ba
 msgid "The lock is still there: this needs your password."
 msgstr "Блокировка всё ещё активна: нужен ваш пароль."
 
-#: usr/local/bin/kiro-unlock:45
+#: usr/local/bin/kiro-unlock:50
 #, sh-format
 msgid ""
 "An update is still running: $program. Wait until it is finished. The lock "
@@ -1559,11 +1559,16 @@ msgstr ""
 "Обновление всё ещё выполняется: $program. Дождитесь его завершения. "
 "Блокировку не трогали."
 
-#: usr/local/bin/kiro-unlock:49
+#: usr/local/bin/kiro-unlock:51
+#, sh-format
+msgid "The update has been running for $minutes min."
+msgstr "Обновление выполняется уже $minutes мин."
+
+#: usr/local/bin/kiro-unlock:55
 msgid "pacman is not locked. You can update."
 msgstr "pacman не заблокирован. Вы можете обновить систему."
 
-#: usr/local/bin/kiro-unlock:53
+#: usr/local/bin/kiro-unlock:59
 msgid ""
 "The lock is gone. No update was running, so you can update again: sudo "
 "pacman -Syu"

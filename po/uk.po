@@ -1445,7 +1445,7 @@ msgstr ""
 msgid "The lock is still there: this needs your password."
 msgstr "Блокування досі активне: потрібен ваш пароль."
 
-#: usr/local/bin/kiro-unlock:45
+#: usr/local/bin/kiro-unlock:50
 #, sh-format
 msgid ""
 "An update is still running: $program. Wait until it is finished. The lock "
@@ -1454,11 +1454,16 @@ msgstr ""
 "Оновлення ще триває: $program. Зачекайте, поки воно завершиться. Блокування "
 "не чіпали."
 
-#: usr/local/bin/kiro-unlock:49
+#: usr/local/bin/kiro-unlock:51
+#, sh-format
+msgid "The update has been running for $minutes min."
+msgstr "Оновлення триває вже $minutes хв."
+
+#: usr/local/bin/kiro-unlock:55
 msgid "pacman is not locked. You can update."
 msgstr "pacman не заблоковано. Ви можете оновити систему."
 
-#: usr/local/bin/kiro-unlock:53
+#: usr/local/bin/kiro-unlock:59
 msgid ""
 "The lock is gone. No update was running, so you can update again: sudo "
 "pacman -Syu"

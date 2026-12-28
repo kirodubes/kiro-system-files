@@ -6,6 +6,7 @@
 
 - **What Changed:** new command, started by the alias `unlock`. While an update is running it says which program that is and leaves the lock alone;
   a lock that was left behind is removed. In 16 languages besides English (Erik).
+  Later that day: it also says how long the update has been running.
 - **Technical Details:** pacman, paru and pamac keep `/var/lib/pacman/db.lck` open while they work, so an open file in `/proc/*/fd` is a sure sign, also
   after somebody deleted the file. Tested on a real system during an update whose lock was already deleted.
 - **Files Modified:** `usr/local/bin/kiro-unlock` (new), `po/*`, `usr/share/locale/*`, `README.md`

@@ -1478,18 +1478,23 @@ msgstr "正在将 ~/.config 备份到 ~/.config-backup-$time"
 msgid "The lock is still there: this needs your password."
 msgstr "锁还在：这需要您的密码。"
 
-#: usr/local/bin/kiro-unlock:45
+#: usr/local/bin/kiro-unlock:50
 #, sh-format
 msgid ""
 "An update is still running: $program. Wait until it is finished. The lock "
 "was not touched."
 msgstr "更新仍在进行：$program。请等它完成。锁没有被动过。"
 
-#: usr/local/bin/kiro-unlock:49
+#: usr/local/bin/kiro-unlock:51
+#, sh-format
+msgid "The update has been running for $minutes min."
+msgstr "更新已进行 $minutes 分钟。"
+
+#: usr/local/bin/kiro-unlock:55
 msgid "pacman is not locked. You can update."
 msgstr "pacman 没有被锁定。您可以更新。"
 
-#: usr/local/bin/kiro-unlock:53
+#: usr/local/bin/kiro-unlock:59
 msgid ""
 "The lock is gone. No update was running, so you can update again: sudo "
 "pacman -Syu"
