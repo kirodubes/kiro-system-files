@@ -129,7 +129,10 @@ line_present() {
             ! grep -qF "${LIMINE_INSTALLER_MARK}" "${LIMINE_CONF}" &&
                 grep -qF "${LIMINE_MARK}" "${LIMINE_CONF}" && grep -qF "guid(${WINDOWS})" "${LIMINE_CONF}"
             ;;
-        systemd-boot) [[ -f "${ENTRY}" && -f "${HELPER}/shellx64.efi" && -f "${HELPER}/startup.nsh" ]] ;;
+        systemd-boot)
+            [[ -f "${ENTRY}" && -f "${HELPER}/shellx64.efi" && -f "${HELPER}/startup.nsh" ]] &&
+                ! grep -q -e '-noconsolein' "${ENTRY}"
+            ;;
         GRUB) grep -qi "menuentry 'Windows" /boot/grub/grub.cfg ;;
     esac
 }
@@ -140,6 +143,7 @@ add_limine() {
 }
 
 # systemd-boot only starts files on its own partition, so a small EFI shell looks for Windows on the others.
+# Never -noconsolein: Windows inherits it, and then no key works on BitLocker's recovery screen (2026-12-29).
 add_systemd_boot() {
     install -Dm644 "${SHELL_EFI}" "${HELPER}/shellx64.efi" || return 1
     cat >"${HELPER}/startup.nsh" <<'NSH' || return 1
@@ -162,7 +166,7 @@ NSH
 title Windows
 sort-key windows
 efi /EFI/kiro-windows/shellx64.efi
-options -nointerrupt -noconsolein -noversion -nomap -delay 0
+options -nointerrupt -noversion -nomap -delay 0
 CONF
 }
 

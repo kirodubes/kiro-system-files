@@ -2,6 +2,15 @@
 
 ## 2026.12.29
 
+### `kiro-windows-menu`: the keyboard works on BitLocker's recovery screen
+
+- **What Changed:** with BitLocker on, Windows asks for its recovery key the first time you start it from Kiro's menu. With systemd-boot no key worked on that screen,
+  so nobody could type it. Now it does, and this update repairs the menu line that is already there. After the key Windows starts from the menu without a question.
+- **Technical Details:** the EFI shell in between was started with `-noconsolein`, and Windows inherits the missing keyboard. `line_present` counts a line with that option as
+  missing, so `--auto` writes it again. BitLocker (TPM, PCR 0, 2, 4, 11) accepts one way of starting: after the key from the menu, a start from the computer's own boot
+  menu asks again. Tested in QEMU with a real Windows 11 Pro, a virtual TPM and an encrypted Kiro. GRUB and Limine don't use the shell; not tested with BitLocker.
+- **Files Modified:** `usr/local/bin/kiro-windows-menu`
+
 ### `kiro-windows-menu`: one Windows line with Limine, not two
 
 - **What Changed:** on a KiroTux system with Limine the boot menu could show Windows twice, after an installation and after an update. Both lines worked. Now there is
