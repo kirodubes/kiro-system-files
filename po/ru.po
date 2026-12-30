@@ -145,7 +145,7 @@ msgstr "Для $name нужны права root — запрашивается �
 msgid "$name needs root — re-running with sudo..."
 msgstr "Для $name нужны права root — повторный запуск через sudo..."
 
-#: usr/local/bin/kiro-audit:350 usr/local/bin/kiro-audit:1705
+#: usr/local/bin/kiro-audit:350 usr/local/bin/kiro-audit:1731
 #: usr/local/bin/kiro-diag:227
 msgid "Kernel"
 msgstr "Ядро"
@@ -256,55 +256,59 @@ msgid "Tumbler / thumbnailing"
 msgstr "Tumbler / миниатюры"
 
 #: usr/local/bin/kiro-audit:1335
+msgid "Fonts"
+msgstr "Шрифты"
+
+#: usr/local/bin/kiro-audit:1361
 msgid "Failed systemd units"
 msgstr "Сбойные юниты systemd"
 
-#: usr/local/bin/kiro-audit:1353
+#: usr/local/bin/kiro-audit:1379
 msgid "Boot time and updates (info)"
 msgstr "Время загрузки и обновления (инфо)"
 
-#: usr/local/bin/kiro-audit:1369 usr/local/bin/kiro-diag:252
+#: usr/local/bin/kiro-audit:1395 usr/local/bin/kiro-diag:252
 msgid "Bootloader"
 msgstr "Загрузчик"
 
-#: usr/local/bin/kiro-audit:1405
+#: usr/local/bin/kiro-audit:1431
 msgid "Btrfs snapshots"
 msgstr "Снимки Btrfs"
 
-#: usr/local/bin/kiro-audit:1485
+#: usr/local/bin/kiro-audit:1511
 msgid "Disk format & encryption"
 msgstr "Формат и шифрование диска"
 
-#: usr/local/bin/kiro-audit:1595
+#: usr/local/bin/kiro-audit:1621
 msgid "Kiro Plasma theme/config"
 msgstr "Тема/конфигурация Kiro Plasma"
 
-#: usr/local/bin/kiro-audit:1701
+#: usr/local/bin/kiro-audit:1727
 msgid "Kiro ISO — Installed System Audit"
 msgstr "Kiro ISO — аудит установленной системы"
 
-#: usr/local/bin/kiro-audit:1705
+#: usr/local/bin/kiro-audit:1731
 msgid "Date"
 msgstr "Дата"
 
-#: usr/local/bin/kiro-audit:1705
+#: usr/local/bin/kiro-audit:1731
 msgid "Host"
 msgstr "Хост"
 
-#: usr/local/bin/kiro-audit:1705
+#: usr/local/bin/kiro-audit:1731
 msgid "Virt"
 msgstr "Виртуализация"
 
-#: usr/local/bin/kiro-audit:1720
+#: usr/local/bin/kiro-audit:1746
 #, sh-format
 msgid "$vm_type (virtual machine)"
 msgstr "$vm_type (виртуальная машина)"
 
-#: usr/local/bin/kiro-audit:1758
+#: usr/local/bin/kiro-audit:1785
 msgid "Audit Summary"
 msgstr "Итоги аудита"
 
-#: usr/local/bin/kiro-audit:1769
+#: usr/local/bin/kiro-audit:1796
 #, sh-format
 msgid ""
 "Audit found $FAIL failure(s); $FIXED fix(es) applied — re-run to confirm"
@@ -312,22 +316,22 @@ msgstr ""
 "Аудит обнаружил ошибки: $FAIL; применено исправлений: $FIXED — запустите "
 "снова для проверки"
 
-#: usr/local/bin/kiro-audit:1771
+#: usr/local/bin/kiro-audit:1798
 #, sh-format
 msgid "Audit completed with $FAIL failure(s)"
 msgstr "Аудит завершён, ошибок: $FAIL"
 
-#: usr/local/bin/kiro-audit:1775
+#: usr/local/bin/kiro-audit:1802
 #, sh-format
 msgid "Audit completed with $WARN warning(s)"
 msgstr "Аудит завершён, предупреждений: $WARN"
 
-#: usr/local/bin/kiro-audit:1779
+#: usr/local/bin/kiro-audit:1806
 #, sh-format
 msgid "$name — all checks passed"
 msgstr "$name — все проверки пройдены"
 
-#: usr/local/bin/kiro-audit:1785
+#: usr/local/bin/kiro-audit:1812
 #, sh-format
 msgid ""
 "You are running on a virtual machine ($vm_type).\n"
@@ -1301,7 +1305,7 @@ msgid "paru.conf already runs another PreBuildCommand; it was left alone."
 msgstr ""
 "paru.conf уже запускает другую PreBuildCommand; она оставлена без изменений."
 
-#: usr/local/bin/kiro-paru-aur-check:142 usr/local/bin/kiro-windows-menu:317
+#: usr/local/bin/kiro-paru-aur-check:142 usr/local/bin/kiro-windows-menu:343
 #: usr/local/bin/kiro-yay-aur-check:144
 msgid "This script must be run as root."
 msgstr "Этот скрипт нужно запускать от имени root."
@@ -1657,25 +1661,26 @@ msgstr "Проверка 3 — nvidia-smi"
 msgid "No nvidia driver present"
 msgstr "Драйвер nvidia отсутствует"
 
-#: usr/local/bin/kiro-windows-menu:218
+#: usr/local/bin/kiro-windows-menu:230
 msgid "Windows now starts by itself. You can still choose Linux in the menu."
 msgstr ""
 "Теперь Windows запускается автоматически. Вы по-прежнему можете выбрать "
 "Linux в меню."
 
-#: usr/local/bin/kiro-windows-menu:220 usr/local/bin/kiro-windows-menu:232
+#: usr/local/bin/kiro-windows-menu:232 usr/local/bin/kiro-windows-menu:248
+#: usr/local/bin/kiro-windows-menu:256
 msgid "The boot menu could not be changed."
 msgstr "Не удалось изменить загрузочное меню."
 
-#: usr/local/bin/kiro-windows-menu:237
+#: usr/local/bin/kiro-windows-menu:261
 msgid "Linux now starts by itself."
 msgstr "Теперь Linux запускается автоматически."
 
-#: usr/local/bin/kiro-windows-menu:251 usr/local/bin/kiro-windows-menu:286
+#: usr/local/bin/kiro-windows-menu:277 usr/local/bin/kiro-windows-menu:312
 msgid "Windows is in the boot menu."
 msgstr "Windows есть в загрузочном меню."
 
-#: usr/local/bin/kiro-windows-menu:259
+#: usr/local/bin/kiro-windows-menu:285
 msgid ""
 "Windows and Linux share one boot partition, so this menu always shows "
 "Windows."
@@ -1683,7 +1688,7 @@ msgstr ""
 "Windows и Linux используют один загрузочный раздел, поэтому это меню всегда "
 "показывает Windows."
 
-#: usr/local/bin/kiro-windows-menu:266
+#: usr/local/bin/kiro-windows-menu:292
 msgid ""
 "GRUB adds Windows by itself. To leave it out, put "
 "GRUB_DISABLE_OS_PROBER=true in /etc/default/grub."
@@ -1691,7 +1696,7 @@ msgstr ""
 "GRUB добавляет Windows автоматически. Чтобы не добавлять Windows в меню, "
 "укажите GRUB_DISABLE_OS_PROBER=true в /etc/default/grub."
 
-#: usr/local/bin/kiro-windows-menu:268
+#: usr/local/bin/kiro-windows-menu:294
 msgid ""
 "The Windows line is out of the boot menu. Run kiro-windows-menu again if you "
 "want it back."
@@ -1699,11 +1704,11 @@ msgstr ""
 "Строка Windows удалена из загрузочного меню. Запустите kiro-windows-menu ещё "
 "раз, если хотите вернуть её."
 
-#: usr/local/bin/kiro-windows-menu:278
+#: usr/local/bin/kiro-windows-menu:304
 msgid "There is no Windows on this computer that this menu can start."
 msgstr "На этом компьютере нет Windows, которую может запустить это меню."
 
-#: usr/local/bin/kiro-windows-menu:282
+#: usr/local/bin/kiro-windows-menu:308
 msgid ""
 "Secure Boot is on, so this menu can't start Windows. Choose Windows in the "
 "boot menu of your computer."
@@ -1711,27 +1716,27 @@ msgstr ""
 "Secure Boot включён, поэтому это меню не может запустить Windows. Выберите "
 "Windows в загрузочном меню компьютера."
 
-#: usr/local/bin/kiro-windows-menu:288
+#: usr/local/bin/kiro-windows-menu:314
 msgid "Windows could not be added to the boot menu."
 msgstr "Не удалось добавить Windows в загрузочное меню."
 
-#: usr/local/bin/kiro-windows-menu:296
+#: usr/local/bin/kiro-windows-menu:322
 msgid "Put Windows in the boot menu"
 msgstr "Добавить Windows в загрузочное меню"
 
-#: usr/local/bin/kiro-windows-menu:297
+#: usr/local/bin/kiro-windows-menu:323
 msgid "Let Windows start by itself"
 msgstr "Запускать Windows автоматически"
 
-#: usr/local/bin/kiro-windows-menu:298
+#: usr/local/bin/kiro-windows-menu:324
 msgid "Let Linux start by itself again"
 msgstr "Снова запускать Linux автоматически"
 
-#: usr/local/bin/kiro-windows-menu:299
+#: usr/local/bin/kiro-windows-menu:325
 msgid "Take the Windows line out of the boot menu"
 msgstr "Удалить строку Windows из загрузочного меню"
 
-#: usr/local/bin/kiro-windows-menu:322
+#: usr/local/bin/kiro-windows-menu:348
 msgid "No boot menu found that can show Windows."
 msgstr "Не найдено загрузочное меню, в котором можно отобразить Windows."
 

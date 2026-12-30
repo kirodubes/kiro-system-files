@@ -144,7 +144,7 @@ msgstr "$name には root 権限が必要です — パスワードを要求し�
 msgid "$name needs root — re-running with sudo..."
 msgstr "$name には root 権限が必要です — sudo で再実行します..."
 
-#: usr/local/bin/kiro-audit:350 usr/local/bin/kiro-audit:1705
+#: usr/local/bin/kiro-audit:350 usr/local/bin/kiro-audit:1731
 #: usr/local/bin/kiro-diag:227
 msgid "Kernel"
 msgstr "カーネル"
@@ -255,55 +255,59 @@ msgid "Tumbler / thumbnailing"
 msgstr "Tumbler / サムネイル生成"
 
 #: usr/local/bin/kiro-audit:1335
+msgid "Fonts"
+msgstr "フォント"
+
+#: usr/local/bin/kiro-audit:1361
 msgid "Failed systemd units"
 msgstr "失敗した systemd ユニット"
 
-#: usr/local/bin/kiro-audit:1353
+#: usr/local/bin/kiro-audit:1379
 msgid "Boot time and updates (info)"
 msgstr "起動時間とアップデート (情報)"
 
-#: usr/local/bin/kiro-audit:1369 usr/local/bin/kiro-diag:252
+#: usr/local/bin/kiro-audit:1395 usr/local/bin/kiro-diag:252
 msgid "Bootloader"
 msgstr "ブートローダー"
 
-#: usr/local/bin/kiro-audit:1405
+#: usr/local/bin/kiro-audit:1431
 msgid "Btrfs snapshots"
 msgstr "Btrfs スナップショット"
 
-#: usr/local/bin/kiro-audit:1485
+#: usr/local/bin/kiro-audit:1511
 msgid "Disk format & encryption"
 msgstr "ディスクのフォーマットと暗号化"
 
-#: usr/local/bin/kiro-audit:1595
+#: usr/local/bin/kiro-audit:1621
 msgid "Kiro Plasma theme/config"
 msgstr "Kiro Plasma のテーマ/設定"
 
-#: usr/local/bin/kiro-audit:1701
+#: usr/local/bin/kiro-audit:1727
 msgid "Kiro ISO — Installed System Audit"
 msgstr "Kiro ISO — インストール済みシステム監査"
 
-#: usr/local/bin/kiro-audit:1705
+#: usr/local/bin/kiro-audit:1731
 msgid "Date"
 msgstr "日付"
 
-#: usr/local/bin/kiro-audit:1705
+#: usr/local/bin/kiro-audit:1731
 msgid "Host"
 msgstr "ホスト"
 
-#: usr/local/bin/kiro-audit:1705
+#: usr/local/bin/kiro-audit:1731
 msgid "Virt"
 msgstr "仮想化"
 
-#: usr/local/bin/kiro-audit:1720
+#: usr/local/bin/kiro-audit:1746
 #, sh-format
 msgid "$vm_type (virtual machine)"
 msgstr "$vm_type (仮想マシン)"
 
-#: usr/local/bin/kiro-audit:1758
+#: usr/local/bin/kiro-audit:1785
 msgid "Audit Summary"
 msgstr "監査サマリー"
 
-#: usr/local/bin/kiro-audit:1769
+#: usr/local/bin/kiro-audit:1796
 #, sh-format
 msgid ""
 "Audit found $FAIL failure(s); $FIXED fix(es) applied — re-run to confirm"
@@ -311,22 +315,22 @@ msgstr ""
 "監査で失敗が見つかりました: $FAIL 件、適用した修正: $FIXED 件 — 確認のため再"
 "実行してください"
 
-#: usr/local/bin/kiro-audit:1771
+#: usr/local/bin/kiro-audit:1798
 #, sh-format
 msgid "Audit completed with $FAIL failure(s)"
 msgstr "監査が完了しました (失敗: $FAIL 件)"
 
-#: usr/local/bin/kiro-audit:1775
+#: usr/local/bin/kiro-audit:1802
 #, sh-format
 msgid "Audit completed with $WARN warning(s)"
 msgstr "監査が完了しました (警告: $WARN 件)"
 
-#: usr/local/bin/kiro-audit:1779
+#: usr/local/bin/kiro-audit:1806
 #, sh-format
 msgid "$name — all checks passed"
 msgstr "$name — すべてのチェックに合格しました"
 
-#: usr/local/bin/kiro-audit:1785
+#: usr/local/bin/kiro-audit:1812
 #, sh-format
 msgid ""
 "You are running on a virtual machine ($vm_type).\n"
@@ -1317,7 +1321,7 @@ msgid "paru.conf already runs another PreBuildCommand; it was left alone."
 msgstr ""
 "paru.conf はすでに別の PreBuildCommand を実行しています。そのままにしました。"
 
-#: usr/local/bin/kiro-paru-aur-check:142 usr/local/bin/kiro-windows-menu:317
+#: usr/local/bin/kiro-paru-aur-check:142 usr/local/bin/kiro-windows-menu:343
 #: usr/local/bin/kiro-yay-aur-check:144
 msgid "This script must be run as root."
 msgstr "このスクリプトは root として実行する必要があります。"
@@ -1669,25 +1673,26 @@ msgstr "チェック 3 — nvidia-smi"
 msgid "No nvidia driver present"
 msgstr "nvidia ドライバーがありません"
 
-#: usr/local/bin/kiro-windows-menu:218
+#: usr/local/bin/kiro-windows-menu:230
 msgid "Windows now starts by itself. You can still choose Linux in the menu."
 msgstr ""
 "Windowsが自動的に起動するようになりました。メニューでLinuxを選ぶこともできま"
 "す。"
 
-#: usr/local/bin/kiro-windows-menu:220 usr/local/bin/kiro-windows-menu:232
+#: usr/local/bin/kiro-windows-menu:232 usr/local/bin/kiro-windows-menu:248
+#: usr/local/bin/kiro-windows-menu:256
 msgid "The boot menu could not be changed."
 msgstr "ブートメニューを変更できませんでした。"
 
-#: usr/local/bin/kiro-windows-menu:237
+#: usr/local/bin/kiro-windows-menu:261
 msgid "Linux now starts by itself."
 msgstr "Linuxが自動的に起動するようになりました。"
 
-#: usr/local/bin/kiro-windows-menu:251 usr/local/bin/kiro-windows-menu:286
+#: usr/local/bin/kiro-windows-menu:277 usr/local/bin/kiro-windows-menu:312
 msgid "Windows is in the boot menu."
 msgstr "ブートメニューにWindowsがあります。"
 
-#: usr/local/bin/kiro-windows-menu:259
+#: usr/local/bin/kiro-windows-menu:285
 msgid ""
 "Windows and Linux share one boot partition, so this menu always shows "
 "Windows."
@@ -1695,7 +1700,7 @@ msgstr ""
 "WindowsとLinuxは1つの起動パーティションを共有しているため、このメニューには常"
 "にWindowsが表示されます。"
 
-#: usr/local/bin/kiro-windows-menu:266
+#: usr/local/bin/kiro-windows-menu:292
 msgid ""
 "GRUB adds Windows by itself. To leave it out, put "
 "GRUB_DISABLE_OS_PROBER=true in /etc/default/grub."
@@ -1703,7 +1708,7 @@ msgstr ""
 "GRUBはWindowsを自動的に追加します。追加しない場合は、/etc/default/grub に "
 "GRUB_DISABLE_OS_PROBER=true を設定してください。"
 
-#: usr/local/bin/kiro-windows-menu:268
+#: usr/local/bin/kiro-windows-menu:294
 msgid ""
 "The Windows line is out of the boot menu. Run kiro-windows-menu again if you "
 "want it back."
@@ -1711,12 +1716,12 @@ msgstr ""
 "Windowsの項目はブートメニューから削除されています。戻すには、kiro-windows-"
 "menuをもう一度実行してください。"
 
-#: usr/local/bin/kiro-windows-menu:278
+#: usr/local/bin/kiro-windows-menu:304
 msgid "There is no Windows on this computer that this menu can start."
 msgstr ""
 "このコンピューターには、このメニューから起動できるWindowsがありません。"
 
-#: usr/local/bin/kiro-windows-menu:282
+#: usr/local/bin/kiro-windows-menu:308
 msgid ""
 "Secure Boot is on, so this menu can't start Windows. Choose Windows in the "
 "boot menu of your computer."
@@ -1724,27 +1729,27 @@ msgstr ""
 "Secure Bootが有効なため、このメニューからWindowsを起動できません。コンピュー"
 "ターのブートメニューでWindowsを選んでください。"
 
-#: usr/local/bin/kiro-windows-menu:288
+#: usr/local/bin/kiro-windows-menu:314
 msgid "Windows could not be added to the boot menu."
 msgstr "Windowsをブートメニューに追加できませんでした。"
 
-#: usr/local/bin/kiro-windows-menu:296
+#: usr/local/bin/kiro-windows-menu:322
 msgid "Put Windows in the boot menu"
 msgstr "ブートメニューにWindowsを追加"
 
-#: usr/local/bin/kiro-windows-menu:297
+#: usr/local/bin/kiro-windows-menu:323
 msgid "Let Windows start by itself"
 msgstr "Windowsを自動的に起動"
 
-#: usr/local/bin/kiro-windows-menu:298
+#: usr/local/bin/kiro-windows-menu:324
 msgid "Let Linux start by itself again"
 msgstr "Linuxを再び自動的に起動"
 
-#: usr/local/bin/kiro-windows-menu:299
+#: usr/local/bin/kiro-windows-menu:325
 msgid "Take the Windows line out of the boot menu"
 msgstr "ブートメニューからWindowsの項目を削除"
 
-#: usr/local/bin/kiro-windows-menu:322
+#: usr/local/bin/kiro-windows-menu:348
 msgid "No boot menu found that can show Windows."
 msgstr "Windowsを表示できるブートメニューが見つかりませんでした。"
 

@@ -144,7 +144,7 @@ msgstr "$name braucht Root-Rechte — Passwort wird abgefragt..."
 msgid "$name needs root — re-running with sudo..."
 msgstr "$name braucht Root-Rechte — Neustart mit sudo..."
 
-#: usr/local/bin/kiro-audit:350 usr/local/bin/kiro-audit:1705
+#: usr/local/bin/kiro-audit:350 usr/local/bin/kiro-audit:1731
 #: usr/local/bin/kiro-diag:227
 msgid "Kernel"
 msgstr "Kernel"
@@ -255,55 +255,59 @@ msgid "Tumbler / thumbnailing"
 msgstr "Tumbler / Vorschaubilder"
 
 #: usr/local/bin/kiro-audit:1335
+msgid "Fonts"
+msgstr "Schriftarten"
+
+#: usr/local/bin/kiro-audit:1361
 msgid "Failed systemd units"
 msgstr "Fehlgeschlagene systemd-Units"
 
-#: usr/local/bin/kiro-audit:1353
+#: usr/local/bin/kiro-audit:1379
 msgid "Boot time and updates (info)"
 msgstr "Startzeit und Updates (Info)"
 
-#: usr/local/bin/kiro-audit:1369 usr/local/bin/kiro-diag:252
+#: usr/local/bin/kiro-audit:1395 usr/local/bin/kiro-diag:252
 msgid "Bootloader"
 msgstr "Bootloader"
 
-#: usr/local/bin/kiro-audit:1405
+#: usr/local/bin/kiro-audit:1431
 msgid "Btrfs snapshots"
 msgstr "Btrfs-Snapshots"
 
-#: usr/local/bin/kiro-audit:1485
+#: usr/local/bin/kiro-audit:1511
 msgid "Disk format & encryption"
 msgstr "Datenträgerformat & Verschlüsselung"
 
-#: usr/local/bin/kiro-audit:1595
+#: usr/local/bin/kiro-audit:1621
 msgid "Kiro Plasma theme/config"
 msgstr "Kiro-Plasma-Theme/-Konfiguration"
 
-#: usr/local/bin/kiro-audit:1701
+#: usr/local/bin/kiro-audit:1727
 msgid "Kiro ISO — Installed System Audit"
 msgstr "Kiro ISO — Audit des installierten Systems"
 
-#: usr/local/bin/kiro-audit:1705
+#: usr/local/bin/kiro-audit:1731
 msgid "Date"
 msgstr "Datum"
 
-#: usr/local/bin/kiro-audit:1705
+#: usr/local/bin/kiro-audit:1731
 msgid "Host"
 msgstr "Host"
 
-#: usr/local/bin/kiro-audit:1705
+#: usr/local/bin/kiro-audit:1731
 msgid "Virt"
 msgstr "Virtualisierung"
 
-#: usr/local/bin/kiro-audit:1720
+#: usr/local/bin/kiro-audit:1746
 #, sh-format
 msgid "$vm_type (virtual machine)"
 msgstr "$vm_type (virtuelle Maschine)"
 
-#: usr/local/bin/kiro-audit:1758
+#: usr/local/bin/kiro-audit:1785
 msgid "Audit Summary"
 msgstr "Audit-Zusammenfassung"
 
-#: usr/local/bin/kiro-audit:1769
+#: usr/local/bin/kiro-audit:1796
 #, sh-format
 msgid ""
 "Audit found $FAIL failure(s); $FIXED fix(es) applied — re-run to confirm"
@@ -311,22 +315,22 @@ msgstr ""
 "Audit fand Fehler: $FAIL; angewendete Korrekturen: $FIXED — zur Bestätigung "
 "erneut ausführen"
 
-#: usr/local/bin/kiro-audit:1771
+#: usr/local/bin/kiro-audit:1798
 #, sh-format
 msgid "Audit completed with $FAIL failure(s)"
 msgstr "Audit abgeschlossen, Fehler: $FAIL"
 
-#: usr/local/bin/kiro-audit:1775
+#: usr/local/bin/kiro-audit:1802
 #, sh-format
 msgid "Audit completed with $WARN warning(s)"
 msgstr "Audit abgeschlossen, Warnungen: $WARN"
 
-#: usr/local/bin/kiro-audit:1779
+#: usr/local/bin/kiro-audit:1806
 #, sh-format
 msgid "$name — all checks passed"
 msgstr "$name — alle Prüfungen bestanden"
 
-#: usr/local/bin/kiro-audit:1785
+#: usr/local/bin/kiro-audit:1812
 #, sh-format
 msgid ""
 "You are running on a virtual machine ($vm_type).\n"
@@ -1329,7 +1333,7 @@ msgstr ""
 "paru.conf führt bereits einen anderen PreBuildCommand aus; er wurde nicht "
 "verändert."
 
-#: usr/local/bin/kiro-paru-aur-check:142 usr/local/bin/kiro-windows-menu:317
+#: usr/local/bin/kiro-paru-aur-check:142 usr/local/bin/kiro-windows-menu:343
 #: usr/local/bin/kiro-yay-aur-check:144
 msgid "This script must be run as root."
 msgstr "Dieses Skript muss als root ausgeführt werden."
@@ -1684,25 +1688,26 @@ msgstr "Prüfung 3 — nvidia-smi"
 msgid "No nvidia driver present"
 msgstr "Kein nvidia-Treiber vorhanden"
 
-#: usr/local/bin/kiro-windows-menu:218
+#: usr/local/bin/kiro-windows-menu:230
 msgid "Windows now starts by itself. You can still choose Linux in the menu."
 msgstr ""
 "Windows startet ab jetzt automatisch. Du kannst Linux weiterhin im Menü "
 "auswählen."
 
-#: usr/local/bin/kiro-windows-menu:220 usr/local/bin/kiro-windows-menu:232
+#: usr/local/bin/kiro-windows-menu:232 usr/local/bin/kiro-windows-menu:248
+#: usr/local/bin/kiro-windows-menu:256
 msgid "The boot menu could not be changed."
 msgstr "Das Bootmenü konnte nicht geändert werden."
 
-#: usr/local/bin/kiro-windows-menu:237
+#: usr/local/bin/kiro-windows-menu:261
 msgid "Linux now starts by itself."
 msgstr "Linux startet ab jetzt automatisch."
 
-#: usr/local/bin/kiro-windows-menu:251 usr/local/bin/kiro-windows-menu:286
+#: usr/local/bin/kiro-windows-menu:277 usr/local/bin/kiro-windows-menu:312
 msgid "Windows is in the boot menu."
 msgstr "Windows ist im Bootmenü."
 
-#: usr/local/bin/kiro-windows-menu:259
+#: usr/local/bin/kiro-windows-menu:285
 msgid ""
 "Windows and Linux share one boot partition, so this menu always shows "
 "Windows."
@@ -1710,7 +1715,7 @@ msgstr ""
 "Windows und Linux teilen sich eine Bootpartition, deshalb zeigt dieses Menü "
 "immer Windows an."
 
-#: usr/local/bin/kiro-windows-menu:266
+#: usr/local/bin/kiro-windows-menu:292
 msgid ""
 "GRUB adds Windows by itself. To leave it out, put "
 "GRUB_DISABLE_OS_PROBER=true in /etc/default/grub."
@@ -1718,7 +1723,7 @@ msgstr ""
 "GRUB fügt Windows automatisch hinzu. Damit Windows nicht angezeigt wird, "
 "trage GRUB_DISABLE_OS_PROBER=true in /etc/default/grub ein."
 
-#: usr/local/bin/kiro-windows-menu:268
+#: usr/local/bin/kiro-windows-menu:294
 msgid ""
 "The Windows line is out of the boot menu. Run kiro-windows-menu again if you "
 "want it back."
@@ -1726,12 +1731,12 @@ msgstr ""
 "Der Windows-Eintrag wurde aus dem Bootmenü entfernt. Führe kiro-windows-menu "
 "erneut aus, wenn du ihn wieder hinzufügen möchtest."
 
-#: usr/local/bin/kiro-windows-menu:278
+#: usr/local/bin/kiro-windows-menu:304
 msgid "There is no Windows on this computer that this menu can start."
 msgstr ""
 "Auf diesem Computer gibt es kein Windows, das dieses Menü starten kann."
 
-#: usr/local/bin/kiro-windows-menu:282
+#: usr/local/bin/kiro-windows-menu:308
 msgid ""
 "Secure Boot is on, so this menu can't start Windows. Choose Windows in the "
 "boot menu of your computer."
@@ -1739,27 +1744,27 @@ msgstr ""
 "Secure Boot ist aktiviert, daher kann dieses Menü Windows nicht starten. "
 "Wähle Windows im Bootmenü deines Computers."
 
-#: usr/local/bin/kiro-windows-menu:288
+#: usr/local/bin/kiro-windows-menu:314
 msgid "Windows could not be added to the boot menu."
 msgstr "Windows konnte nicht zum Bootmenü hinzugefügt werden."
 
-#: usr/local/bin/kiro-windows-menu:296
+#: usr/local/bin/kiro-windows-menu:322
 msgid "Put Windows in the boot menu"
 msgstr "Windows ins Bootmenü aufnehmen"
 
-#: usr/local/bin/kiro-windows-menu:297
+#: usr/local/bin/kiro-windows-menu:323
 msgid "Let Windows start by itself"
 msgstr "Windows automatisch starten lassen"
 
-#: usr/local/bin/kiro-windows-menu:298
+#: usr/local/bin/kiro-windows-menu:324
 msgid "Let Linux start by itself again"
 msgstr "Linux wieder automatisch starten lassen"
 
-#: usr/local/bin/kiro-windows-menu:299
+#: usr/local/bin/kiro-windows-menu:325
 msgid "Take the Windows line out of the boot menu"
 msgstr "Den Windows-Eintrag aus dem Bootmenü entfernen"
 
-#: usr/local/bin/kiro-windows-menu:322
+#: usr/local/bin/kiro-windows-menu:348
 msgid "No boot menu found that can show Windows."
 msgstr "Kein Bootmenü gefunden, in dem Windows angezeigt werden kann."
 

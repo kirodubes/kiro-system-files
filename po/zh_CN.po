@@ -142,7 +142,7 @@ msgstr "$name 需要 root 权限 — 正在请求你的密码..."
 msgid "$name needs root — re-running with sudo..."
 msgstr "$name 需要 root 权限 — 正在使用 sudo 重新运行..."
 
-#: usr/local/bin/kiro-audit:350 usr/local/bin/kiro-audit:1705
+#: usr/local/bin/kiro-audit:350 usr/local/bin/kiro-audit:1731
 #: usr/local/bin/kiro-diag:227
 msgid "Kernel"
 msgstr "内核"
@@ -253,76 +253,80 @@ msgid "Tumbler / thumbnailing"
 msgstr "Tumbler / 缩略图"
 
 #: usr/local/bin/kiro-audit:1335
+msgid "Fonts"
+msgstr "字体"
+
+#: usr/local/bin/kiro-audit:1361
 msgid "Failed systemd units"
 msgstr "失败的 systemd 单元"
 
-#: usr/local/bin/kiro-audit:1353
+#: usr/local/bin/kiro-audit:1379
 msgid "Boot time and updates (info)"
 msgstr "启动时间与更新（信息）"
 
-#: usr/local/bin/kiro-audit:1369 usr/local/bin/kiro-diag:252
+#: usr/local/bin/kiro-audit:1395 usr/local/bin/kiro-diag:252
 msgid "Bootloader"
 msgstr "引导程序"
 
-#: usr/local/bin/kiro-audit:1405
+#: usr/local/bin/kiro-audit:1431
 msgid "Btrfs snapshots"
 msgstr "Btrfs 快照"
 
-#: usr/local/bin/kiro-audit:1485
+#: usr/local/bin/kiro-audit:1511
 msgid "Disk format & encryption"
 msgstr "磁盘格式与加密"
 
-#: usr/local/bin/kiro-audit:1595
+#: usr/local/bin/kiro-audit:1621
 msgid "Kiro Plasma theme/config"
 msgstr "Kiro Plasma 主题/配置"
 
-#: usr/local/bin/kiro-audit:1701
+#: usr/local/bin/kiro-audit:1727
 msgid "Kiro ISO — Installed System Audit"
 msgstr "Kiro ISO — 已安装系统审计"
 
-#: usr/local/bin/kiro-audit:1705
+#: usr/local/bin/kiro-audit:1731
 msgid "Date"
 msgstr "日期"
 
-#: usr/local/bin/kiro-audit:1705
+#: usr/local/bin/kiro-audit:1731
 msgid "Host"
 msgstr "主机"
 
-#: usr/local/bin/kiro-audit:1705
+#: usr/local/bin/kiro-audit:1731
 msgid "Virt"
 msgstr "虚拟化"
 
-#: usr/local/bin/kiro-audit:1720
+#: usr/local/bin/kiro-audit:1746
 #, sh-format
 msgid "$vm_type (virtual machine)"
 msgstr "$vm_type（虚拟机）"
 
-#: usr/local/bin/kiro-audit:1758
+#: usr/local/bin/kiro-audit:1785
 msgid "Audit Summary"
 msgstr "审计摘要"
 
-#: usr/local/bin/kiro-audit:1769
+#: usr/local/bin/kiro-audit:1796
 #, sh-format
 msgid ""
 "Audit found $FAIL failure(s); $FIXED fix(es) applied — re-run to confirm"
 msgstr "审计发现失败：$FAIL 项；已应用修复：$FIXED 项 — 请重新运行以确认"
 
-#: usr/local/bin/kiro-audit:1771
+#: usr/local/bin/kiro-audit:1798
 #, sh-format
 msgid "Audit completed with $FAIL failure(s)"
 msgstr "审计完成，失败：$FAIL 项"
 
-#: usr/local/bin/kiro-audit:1775
+#: usr/local/bin/kiro-audit:1802
 #, sh-format
 msgid "Audit completed with $WARN warning(s)"
 msgstr "审计完成，警告：$WARN 项"
 
-#: usr/local/bin/kiro-audit:1779
+#: usr/local/bin/kiro-audit:1806
 #, sh-format
 msgid "$name — all checks passed"
 msgstr "$name — 所有检查均已通过"
 
-#: usr/local/bin/kiro-audit:1785
+#: usr/local/bin/kiro-audit:1812
 #, sh-format
 msgid ""
 "You are running on a virtual machine ($vm_type).\n"
@@ -1242,7 +1246,7 @@ msgstr "检查摘要"
 msgid "paru.conf already runs another PreBuildCommand; it was left alone."
 msgstr "paru.conf 已在运行另一个 PreBuildCommand；保持不变。"
 
-#: usr/local/bin/kiro-paru-aur-check:142 usr/local/bin/kiro-windows-menu:317
+#: usr/local/bin/kiro-paru-aur-check:142 usr/local/bin/kiro-windows-menu:343
 #: usr/local/bin/kiro-yay-aur-check:144
 msgid "This script must be run as root."
 msgstr "此脚本必须以 root 身份运行。"
@@ -1579,29 +1583,30 @@ msgstr "检查 3 — nvidia-smi"
 msgid "No nvidia driver present"
 msgstr "没有 nvidia 驱动"
 
-#: usr/local/bin/kiro-windows-menu:218
+#: usr/local/bin/kiro-windows-menu:230
 msgid "Windows now starts by itself. You can still choose Linux in the menu."
 msgstr "现在 Windows 会自动启动。你仍然可以在菜单中选择 Linux。"
 
-#: usr/local/bin/kiro-windows-menu:220 usr/local/bin/kiro-windows-menu:232
+#: usr/local/bin/kiro-windows-menu:232 usr/local/bin/kiro-windows-menu:248
+#: usr/local/bin/kiro-windows-menu:256
 msgid "The boot menu could not be changed."
 msgstr "无法更改启动菜单。"
 
-#: usr/local/bin/kiro-windows-menu:237
+#: usr/local/bin/kiro-windows-menu:261
 msgid "Linux now starts by itself."
 msgstr "现在 Linux 会自动启动。"
 
-#: usr/local/bin/kiro-windows-menu:251 usr/local/bin/kiro-windows-menu:286
+#: usr/local/bin/kiro-windows-menu:277 usr/local/bin/kiro-windows-menu:312
 msgid "Windows is in the boot menu."
 msgstr "启动菜单中有 Windows。"
 
-#: usr/local/bin/kiro-windows-menu:259
+#: usr/local/bin/kiro-windows-menu:285
 msgid ""
 "Windows and Linux share one boot partition, so this menu always shows "
 "Windows."
 msgstr "Windows 和 Linux 共用一个启动分区，因此此菜单始终显示 Windows。"
 
-#: usr/local/bin/kiro-windows-menu:266
+#: usr/local/bin/kiro-windows-menu:292
 msgid ""
 "GRUB adds Windows by itself. To leave it out, put "
 "GRUB_DISABLE_OS_PROBER=true in /etc/default/grub."
@@ -1609,18 +1614,18 @@ msgstr ""
 "GRUB 会自动添加 Windows。若要将其排除，请在 /etc/default/grub 中设置 "
 "GRUB_DISABLE_OS_PROBER=true。"
 
-#: usr/local/bin/kiro-windows-menu:268
+#: usr/local/bin/kiro-windows-menu:294
 msgid ""
 "The Windows line is out of the boot menu. Run kiro-windows-menu again if you "
 "want it back."
 msgstr ""
 "Windows 条目已从启动菜单中移除。如果想恢复，请再次运行 kiro-windows-menu。"
 
-#: usr/local/bin/kiro-windows-menu:278
+#: usr/local/bin/kiro-windows-menu:304
 msgid "There is no Windows on this computer that this menu can start."
 msgstr "这台电脑上没有此菜单可以启动的 Windows。"
 
-#: usr/local/bin/kiro-windows-menu:282
+#: usr/local/bin/kiro-windows-menu:308
 msgid ""
 "Secure Boot is on, so this menu can't start Windows. Choose Windows in the "
 "boot menu of your computer."
@@ -1628,27 +1633,27 @@ msgstr ""
 "Secure Boot 已启用，因此此菜单无法启动 Windows。请在电脑的启动菜单中选择 "
 "Windows。"
 
-#: usr/local/bin/kiro-windows-menu:288
+#: usr/local/bin/kiro-windows-menu:314
 msgid "Windows could not be added to the boot menu."
 msgstr "无法将 Windows 添加到启动菜单。"
 
-#: usr/local/bin/kiro-windows-menu:296
+#: usr/local/bin/kiro-windows-menu:322
 msgid "Put Windows in the boot menu"
 msgstr "将 Windows 添加到启动菜单"
 
-#: usr/local/bin/kiro-windows-menu:297
+#: usr/local/bin/kiro-windows-menu:323
 msgid "Let Windows start by itself"
 msgstr "让 Windows 自动启动"
 
-#: usr/local/bin/kiro-windows-menu:298
+#: usr/local/bin/kiro-windows-menu:324
 msgid "Let Linux start by itself again"
 msgstr "让 Linux 恢复自动启动"
 
-#: usr/local/bin/kiro-windows-menu:299
+#: usr/local/bin/kiro-windows-menu:325
 msgid "Take the Windows line out of the boot menu"
 msgstr "从启动菜单中移除 Windows 条目"
 
-#: usr/local/bin/kiro-windows-menu:322
+#: usr/local/bin/kiro-windows-menu:348
 msgid "No boot menu found that can show Windows."
 msgstr "找不到可以显示 Windows 的启动菜单。"
 

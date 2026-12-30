@@ -2,6 +2,13 @@
 
 ## 2026.12.30
 
+### `kiro-audit` checks that all fonts are found
+
+- **What Changed:** new part "Fonts": it fails when fontconfig does not know every font folder (icons show as words or boxes), and `--fix` rebuilds the font cache. Before, a system that found 60 of 1114 fonts had 0 failures.
+- **Technical Details:** compares the folders with outline fonts in `/usr/share/fonts` with `fc-list`; bitmap fonts don't count, fontconfig may leave them out on purpose. Tested in a VM with the fault recreated:
+  1121 fonts PASS, 74 fonts FAIL, PASS again after `--fix`. The heading is translated in 16 languages.
+- **Files Modified:** `usr/local/bin/kiro-audit`, `po/*`, the `.mo` files
+
 ### `kiro-windows-menu --linux-first` also works after a new installation
 
 - **What Changed:** if you once let Windows start by itself and later installed Kiro again, Windows still started first with systemd-boot. `--linux-first` puts Linux first again now;

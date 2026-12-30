@@ -1331,6 +1331,32 @@ check_tumbler() {
         || fail "libgepub missing — tumbler logs 'cannot open shared object file: libgepub-0.7.so.0' on every file-manager launch"
 }
 
+check_fonts() {
+    log_section "$(_t "Fonts")"
+
+    if ! command -v fc-list &>/dev/null; then
+        info "fontconfig not installed — font check not applicable"
+        return
+    fi
+
+    # An ISO built with fontconfig 2.19 could install a stale cache: 60 of 1114 fonts were found, every other check
+    # passed (Kiro v27.01.03). Only outline fonts count: fontconfig may leave bitmap fonts out on purpose.
+    local known folder total=0 missing=()
+    known="$(fc-list --format '%{file}\n' 2>/dev/null || true)"
+    for folder in /usr/share/fonts/*/; do
+        [[ -n "$(find "${folder}" -type f \( -iname '*.ttf' -o -iname '*.otf' -o -iname '*.ttc' \) -print -quit)" ]] || continue
+        total=$((total + 1))
+        grep -qF "${folder}" <<< "${known}" || missing+=("$(basename "${folder}")")
+    done
+
+    if [[ ${#missing[@]} -eq 0 ]]; then
+        pass "all ${total} font folders are found by fontconfig"
+    else
+        fail "${#missing[@]} of ${total} font folders not found by fontconfig (icons show as words or boxes): ${missing[*]}"
+        apply_fix "rebuild the font cache" fc-cache -rs
+    fi
+}
+
 check_failed_units() {
     log_section "$(_t "Failed systemd units")"
 
@@ -1744,6 +1770,7 @@ main() {
     check_resolved_config
     check_tuned_profile
     check_tumbler
+    check_fonts
     check_failed_units
     check_dev_rel
     check_nvidia
