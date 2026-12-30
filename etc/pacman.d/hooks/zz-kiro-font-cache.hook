@@ -1,0 +1,15 @@
+# Rebuild the whole font cache after a kiro-system-files install or update. An ISO build sets SOURCE_DATE_EPOCH, and
+# fontconfig 2.19 then takes that time for every font folder: the cache its own install step makes halfway, with 2 of the
+# 12 folders, passes for up to date. Kiro v27.01.03 and two KiroTux ISOs (December 2026) found 60 of 1114 fonts, icons in
+# the bar were words or boxes, and no later update repaired it. -r removes that cache first. "zz": after every other hook.
+[Trigger]
+Type = Package
+Operation = Install
+Operation = Upgrade
+Target = kiro-system-files
+Target = kiro-system-files-nemesis
+
+[Action]
+Description = Rebuilding the font cache...
+When = PostTransaction
+Exec = /usr/bin/fc-cache -rs

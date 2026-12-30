@@ -1,5 +1,16 @@
 # CHANGELOG
 
+## 2026.12.30
+
+### All fonts are found again after a fresh install
+
+- **What Changed:** a computer installed from Kiro v27.01.03 or KiroTux Ohmychadwm v27.01.02 found 60 of its 1114 fonts, so icons were words or boxes. This update
+  repairs it, and new ISOs are right from the start.
+- **Technical Details:** new pacman hook `zz-kiro-font-cache.hook`, `fc-cache -rs` after an install or update of this package. An ISO build sets `SOURCE_DATE_EPOCH`;
+  fontconfig 2.19 takes that time for every font folder, so the cache made halfway through the installation passes for up to date, also later. Recreated in a VM:
+  1116 fonts, 60 with the fault, 60 after an ordinary font install, 1116 after this package. It takes 2.3 seconds.
+- **Files Modified:** `etc/pacman.d/hooks/zz-kiro-font-cache.hook`
+
 ## 2026.12.29
 
 ### `kiro-windows-menu`: the keyboard works on BitLocker's recovery screen
