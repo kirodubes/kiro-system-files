@@ -2,6 +2,14 @@
 
 ## 2026.12.30
 
+### `kiro-windows-menu --linux-first` also works after a new installation
+
+- **What Changed:** if you once let Windows start by itself and later installed Kiro again, Windows still started first with systemd-boot. `--linux-first` puts Linux first again now;
+  before, it only said so.
+- **Technical Details:** systemd-boot keeps that choice in the computer (`LoaderEntryDefault`), not on the disk, while the script only looked for its own note on the disk, which a new
+  installation doesn't have. It now reads the stored choice and clears it when it is Windows; a Linux kernel somebody chose there stays. Found and tested on picard.
+- **Files Modified:** `usr/local/bin/kiro-windows-menu`
+
 ### All fonts are found again after a fresh install
 
 - **What Changed:** a computer installed from Kiro v27.01.03 or KiroTux Ohmychadwm v27.01.02 found 60 of its 1114 fonts, so icons were words or boxes. This update
