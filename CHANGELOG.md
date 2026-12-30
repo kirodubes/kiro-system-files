@@ -8,7 +8,8 @@
   so nobody could type it. Now it does, and this update repairs the menu line that is already there. After the key Windows starts from the menu without a question.
 - **Technical Details:** the EFI shell in between was started with `-noconsolein`, and Windows inherits the missing keyboard. `line_present` counts a line with that option as
   missing, so `--auto` writes it again. BitLocker (TPM, PCR 0, 2, 4, 11) accepts one way of starting: after the key from the menu, a start from the computer's own boot
-  menu asks again. Tested in QEMU with a real Windows 11 Pro, a virtual TPM and an encrypted Kiro. GRUB and Limine don't use the shell; not tested with BitLocker.
+  menu asks again. Tested in QEMU with a real Windows 11 Pro, a virtual TPM and an encrypted Kiro. GRUB and Limine don't use the shell. Tested with BitLocker later:
+  both in QEMU, and GRUB on a real computer on 2026-12-30 (picard: asks once, the number keys work, then quiet).
 - **Files Modified:** `usr/local/bin/kiro-windows-menu`
 
 ### `kiro-windows-menu`: one Windows line with Limine, not two
