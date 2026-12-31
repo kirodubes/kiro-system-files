@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kiro-system-files\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 10:19+0100\n"
+"POT-Creation-Date: 2026-12-31 05:20+0100\n"
 "PO-Revision-Date: 2026-11-03 00:00+0100\n"
 "Last-Translator: Kiro\n"
 "Language-Team: Kiro\n"
@@ -22,8 +22,8 @@ msgid "System Integrity Checker"
 msgstr "系统完整性检查器"
 
 #: po/desktop/kiro-audit.desktop.in:6
-msgid "Check and repair Kiro system integrity"
-msgstr "检查并修复 Kiro 系统完整性"
+msgid "Check the integrity of your Kiro system"
+msgstr "检查 Kiro 系统的完整性"
 
 #: po/desktop/kiro-audit.desktop.in:12
 msgid "kiro;audit;system;integrity;check;"
@@ -132,201 +132,368 @@ msgstr "完整的系统和硬件报告（inxi）"
 msgid "inxi;system;hardware;info;information;"
 msgstr "系统;硬件;信息;inxi;system;hardware;info;information;"
 
-#: usr/local/bin/kiro-audit:166 usr/local/lib/kiro-common.sh:237
+#: usr/local/bin/kiro-audit:167 usr/local/lib/kiro-common.sh:237
 #, sh-format
 msgid "$name needs root — requesting your password..."
 msgstr "$name 需要 root 权限 — 正在请求你的密码..."
 
-#: usr/local/bin/kiro-audit:176 usr/local/lib/kiro-common.sh:244
+#: usr/local/bin/kiro-audit:177 usr/local/lib/kiro-common.sh:244
 #, sh-format
 msgid "$name needs root — re-running with sudo..."
 msgstr "$name 需要 root 权限 — 正在使用 sudo 重新运行..."
 
-#: usr/local/bin/kiro-audit:350 usr/local/bin/kiro-audit:1731
+#: usr/local/bin/kiro-audit:353 usr/local/bin/kiro-audit:1769
 #: usr/local/bin/kiro-diag:227
 msgid "Kernel"
 msgstr "内核"
 
-#: usr/local/bin/kiro-audit:398
+#: usr/local/bin/kiro-audit:354
+msgid ""
+"The core of the system: every installed kernel needs its boot files and "
+"headers."
+msgstr "系统的核心：每个已安装的内核都需要对应的启动文件和头文件。"
+
+#: usr/local/bin/kiro-audit:402
 msgid "Microcode"
 msgstr "微码"
 
-#: usr/local/bin/kiro-audit:416
+#: usr/local/bin/kiro-audit:403
+msgid "Fixes from Intel or AMD for your processor, loaded at every start."
+msgstr "为处理器加载 Intel 或 AMD 提供的修复程序，每次启动时都会加载。"
+
+#: usr/local/bin/kiro-audit:421
 msgid "mkinitcpio"
 msgstr "mkinitcpio"
 
-#: usr/local/bin/kiro-audit:455
+#: usr/local/bin/kiro-audit:422
+msgid ""
+"Builds the small system that starts your computer before the disk is opened."
+msgstr "构建在打开磁盘之前启动电脑的小型系统。"
+
+#: usr/local/bin/kiro-audit:461
 msgid "Audio stack"
 msgstr "音频栈"
 
-#: usr/local/bin/kiro-audit:465
+#: usr/local/bin/kiro-audit:462
+msgid "PipeWire plays and records all sound."
+msgstr "PipeWire 负责播放和录制所有声音。"
+
+#: usr/local/bin/kiro-audit:472
 msgid "Calamares cleanup"
 msgstr "Calamares 清理"
 
-#: usr/local/bin/kiro-audit:526
+#: usr/local/bin/kiro-audit:473
+msgid ""
+"The installer and its open doors (automatic login, no password) must be gone "
+"after the installation."
+msgstr "安装程序及其留下的免密码入口（自动登录、无需密码）必须在安装后移除。"
+
+#: usr/local/bin/kiro-audit:534
 msgid "kiro_final configuration"
 msgstr "kiro_final 配置"
 
-#: usr/local/bin/kiro-audit:572
+#: usr/local/bin/kiro-audit:535
+msgid ""
+"Settings the installer writes at the end: safe folder permissions, editor, "
+"Bluetooth, package building."
+msgstr "安装程序在最后写入的设置：安全的文件夹权限、编辑器、蓝牙和软件包构建。"
+
+#: usr/local/bin/kiro-audit:581
 msgid "Pacman repositories"
 msgstr "Pacman 软件源"
 
-#: usr/local/bin/kiro-audit:672
+#: usr/local/bin/kiro-audit:582
+msgid "Where your software comes from, and whether its signatures are checked."
+msgstr "软件的来源，以及是否会检查软件包签名。"
+
+#: usr/local/bin/kiro-audit:682
 msgid "Desktop environments"
 msgstr "桌面环境"
 
-#: usr/local/bin/kiro-audit:695
+#: usr/local/bin/kiro-audit:683
+msgid "The desktops you can choose on the login screen."
+msgstr "可在登录屏幕上选择的桌面环境。"
+
+#: usr/local/bin/kiro-audit:706
 msgid "SDDM"
 msgstr "SDDM"
 
-#: usr/local/bin/kiro-audit:775
+#: usr/local/bin/kiro-audit:707
+msgid "The login screen."
+msgstr "登录屏幕。"
+
+#: usr/local/bin/kiro-audit:787
 msgid "Wayland desktop"
 msgstr "Wayland 桌面"
 
-#: usr/local/bin/kiro-audit:839
+#: usr/local/bin/kiro-audit:788
+msgid "The Wayland desktop you are logged in to: bar, screen sharing and idle."
+msgstr "当前登录的 Wayland 桌面：面板、屏幕共享和空闲状态。"
+
+#: usr/local/bin/kiro-audit:852
 msgid "User groups"
 msgstr "用户组"
 
-#: usr/local/bin/kiro-audit:848
+#: usr/local/bin/kiro-audit:853
+msgid ""
+"Groups give your user access to sound, video, printers, network and "
+"administration."
+msgstr "用户组决定用户能否使用声音、视频、打印机、网络和管理功能。"
+
+#: usr/local/bin/kiro-audit:862
 #, sh-format
 msgid "Checking groups for user: $user"
 msgstr "正在检查用户的组：$user"
 
-#: usr/local/bin/kiro-audit:858
+#: usr/local/bin/kiro-audit:872
 msgid "Systemd services"
 msgstr "Systemd 服务"
 
-#: usr/local/bin/kiro-audit:922
+#: usr/local/bin/kiro-audit:873
+msgid ""
+"Background programs that start with the computer. ananicy-cpp keeps the "
+"desktop smooth under load."
+msgstr "随电脑启动的后台程序。ananicy-cpp 会在系统负载较高时保持桌面流畅。"
+
+#: usr/local/bin/kiro-audit:937
 msgid "Key file permissions"
 msgstr "关键文件权限"
 
-#: usr/local/bin/kiro-audit:955
+#: usr/local/bin/kiro-audit:938
+msgid "Files with passwords may only be read by the system."
+msgstr "含有密码的文件只能由系统读取。"
+
+#: usr/local/bin/kiro-audit:971
 msgid "ISO version"
 msgstr "ISO 版本"
 
-#: usr/local/bin/kiro-audit:966
+#: usr/local/bin/kiro-audit:972
+msgid "The Kiro ISO this system was installed from."
+msgstr "此系统安装所用的 Kiro ISO。"
+
+#: usr/local/bin/kiro-audit:983
 msgid "NVIDIA"
 msgstr "NVIDIA"
 
-#: usr/local/bin/kiro-audit:989
+#: usr/local/bin/kiro-audit:984
+msgid "Whether the graphics driver fits your card."
+msgstr "显卡驱动是否适配显卡。"
+
+#: usr/local/bin/kiro-audit:1007
 msgid "chwd driver install"
 msgstr "chwd 驱动安装"
 
-#: usr/local/bin/kiro-audit:1009
+#: usr/local/bin/kiro-audit:1008
+msgid "chwd chooses the drivers for your hardware during the installation."
+msgstr "chwd 会在安装过程中为硬件选择驱动。"
+
+#: usr/local/bin/kiro-audit:1028
 msgid "Package integrity (pacman -Qk)"
 msgstr "软件包完整性（pacman -Qk）"
 
-#: usr/local/bin/kiro-audit:1033
+#: usr/local/bin/kiro-audit:1029
+msgid ""
+"Looks for missing files only. Repair in the ArchLinux Tweak Tool also finds "
+"changed files."
+msgstr ""
+"只查找缺失的文件。ArchLinux Tweak Tool 中的 修复 选项卡还会查找已更改的文件。"
+
+#: usr/local/bin/kiro-audit:1053
 msgid "Sysctl security baseline"
 msgstr "Sysctl 安全基线"
 
-#: usr/local/bin/kiro-audit:1067 usr/local/bin/kiro-verify:202
+#: usr/local/bin/kiro-audit:1054
+msgid "Kernel settings that make attacks harder."
+msgstr "用于加强安全、抵御攻击的内核设置。"
+
+#: usr/local/bin/kiro-audit:1088 usr/local/bin/kiro-verify:202
 msgid "ZRAM"
 msgstr "ZRAM"
 
 #: usr/local/bin/kiro-audit:1089
+msgid "Compressed swap in memory: much faster than swap on a disk."
+msgstr "内存中的压缩交换空间：比磁盘上的交换空间快得多。"
+
+#: usr/local/bin/kiro-audit:1111
 msgid "Udev rules"
 msgstr "Udev 规则"
 
-#: usr/local/bin/kiro-audit:1124
+#: usr/local/bin/kiro-audit:1112
+msgid ""
+"Settings per type of hardware: disks, sound, network, USB, graphics card, "
+"laptop."
+msgstr "针对不同硬件类型的设置：磁盘、声音、网络、USB、显卡和笔记本电脑。"
+
+#: usr/local/bin/kiro-audit:1147
 msgid "Systemd drop-ins"
 msgstr "Systemd 附加配置"
 
-#: usr/local/bin/kiro-audit:1140
+#: usr/local/bin/kiro-audit:1148
+msgid "Kiro's own settings for services, logs and crash reports."
+msgstr "Kiro 对服务、日志和崩溃报告的专属设置。"
+
+#: usr/local/bin/kiro-audit:1164
 msgid "Modprobe & THP tuning"
 msgstr "Modprobe 与 THP 调优"
 
-#: usr/local/bin/kiro-audit:1154
+#: usr/local/bin/kiro-audit:1165
+msgid ""
+"Settings for network cards, and for THP (Transparent Huge Pages): larger "
+"memory blocks for speed."
+msgstr ""
+"网卡和 THP (Transparent Huge Pages) 的设置：使用更大的内存块来提升速度。"
+
+#: usr/local/bin/kiro-audit:1179
 msgid "Hardening & tuning (2026-05-28)"
 msgstr "加固与调优（2026-05-28）"
 
-#: usr/local/bin/kiro-audit:1253
+#: usr/local/bin/kiro-audit:1180
+msgid ""
+"systemd-oomd closes a program before memory runs out; Intel ME access is "
+"off; Bluetooth works again after sleep."
+msgstr ""
+"systemd-oomd 会在内存耗尽前关闭程序；Intel ME 访问已关闭；从睡眠唤醒后蓝牙可"
+"正常使用。"
+
+#: usr/local/bin/kiro-audit:1279
 msgid "systemd-resolved configuration"
 msgstr "systemd-resolved 配置"
 
-#: usr/local/bin/kiro-audit:1281
+#: usr/local/bin/kiro-audit:1280
+msgid "Finds the address of a website by its name (DNS)."
+msgstr "根据网站名称查找其地址 (DNS)。"
+
+#: usr/local/bin/kiro-audit:1308
 msgid "tuned-ppd power profile"
 msgstr "tuned-ppd 电源配置"
 
-#: usr/local/bin/kiro-audit:1321
+#: usr/local/bin/kiro-audit:1309
+msgid "The balance between speed and power use. Kiro starts with performance."
+msgstr "速度与耗电量之间的平衡。Kiro 默认使用性能模式。"
+
+#: usr/local/bin/kiro-audit:1349
 msgid "Tumbler / thumbnailing"
 msgstr "Tumbler / 缩略图"
 
-#: usr/local/bin/kiro-audit:1335
+#: usr/local/bin/kiro-audit:1350
+msgid "Makes the small previews in the file manager."
+msgstr "生成文件管理器中的小型预览图。"
+
+#: usr/local/bin/kiro-audit:1364
 msgid "Fonts"
 msgstr "字体"
 
-#: usr/local/bin/kiro-audit:1361
+#: usr/local/bin/kiro-audit:1365
+msgid "Every font must be found, or icons show as boxes."
+msgstr "必须能找到所有字体，否则图标会显示成方框。"
+
+#: usr/local/bin/kiro-audit:1391
 msgid "Failed systemd units"
 msgstr "失败的 systemd 单元"
 
-#: usr/local/bin/kiro-audit:1379
+#: usr/local/bin/kiro-audit:1392
+msgid "Background programs that did not start."
+msgstr "未能启动的后台程序。"
+
+#: usr/local/bin/kiro-audit:1410
 msgid "Boot time and updates (info)"
 msgstr "启动时间与更新（信息）"
 
-#: usr/local/bin/kiro-audit:1395 usr/local/bin/kiro-diag:252
+#: usr/local/bin/kiro-audit:1411
+msgid "For your information, nothing is judged here."
+msgstr "仅供参考，这里不会对任何内容作出评判。"
+
+#: usr/local/bin/kiro-audit:1427 usr/local/bin/kiro-diag:252
 msgid "Bootloader"
 msgstr "引导程序"
 
-#: usr/local/bin/kiro-audit:1431
+#: usr/local/bin/kiro-audit:1428
+msgid "Starts Kiro when you turn the computer on."
+msgstr "开机时启动 Kiro。"
+
+#: usr/local/bin/kiro-audit:1464
 msgid "Btrfs snapshots"
 msgstr "Btrfs 快照"
 
-#: usr/local/bin/kiro-audit:1511
+#: usr/local/bin/kiro-audit:1465
+msgid ""
+"Copies of the system you can go back to. Only with the Btrfs file system."
+msgstr "可供恢复的系统副本。仅适用于 Btrfs 文件系统。"
+
+#: usr/local/bin/kiro-audit:1545
 msgid "Disk format & encryption"
 msgstr "磁盘格式与加密"
 
-#: usr/local/bin/kiro-audit:1621
+#: usr/local/bin/kiro-audit:1546
+msgid "The file system of your disk, and whether the disk is encrypted."
+msgstr "磁盘使用的文件系统，以及磁盘是否已加密。"
+
+#: usr/local/bin/kiro-audit:1656
 msgid "Kiro Plasma theme/config"
 msgstr "Kiro Plasma 主题/配置"
 
-#: usr/local/bin/kiro-audit:1727
+#: usr/local/bin/kiro-audit:1657
+msgid "The look and settings Kiro gives Plasma."
+msgstr "Kiro 为 Plasma 提供的外观和设置。"
+
+#: usr/local/bin/kiro-audit:1764
+msgid "This only checks your system, nothing is changed."
+msgstr "这里只检查系统，不会更改任何内容。"
+
+#: usr/local/bin/kiro-audit:1765
 msgid "Kiro ISO — Installed System Audit"
 msgstr "Kiro ISO — 已安装系统审计"
 
-#: usr/local/bin/kiro-audit:1731
+#: usr/local/bin/kiro-audit:1769
 msgid "Date"
 msgstr "日期"
 
-#: usr/local/bin/kiro-audit:1731
+#: usr/local/bin/kiro-audit:1769
 msgid "Host"
 msgstr "主机"
 
-#: usr/local/bin/kiro-audit:1731
+#: usr/local/bin/kiro-audit:1769
 msgid "Virt"
 msgstr "虚拟化"
 
-#: usr/local/bin/kiro-audit:1746
+#: usr/local/bin/kiro-audit:1784
 #, sh-format
 msgid "$vm_type (virtual machine)"
 msgstr "$vm_type（虚拟机）"
 
-#: usr/local/bin/kiro-audit:1785
+#: usr/local/bin/kiro-audit:1823
 msgid "Audit Summary"
 msgstr "审计摘要"
 
-#: usr/local/bin/kiro-audit:1796
+#: usr/local/bin/kiro-audit:1834
 #, sh-format
 msgid ""
 "Audit found $FAIL failure(s); $FIXED fix(es) applied — re-run to confirm"
 msgstr "审计发现失败：$FAIL 项；已应用修复：$FIXED 项 — 请重新运行以确认"
 
-#: usr/local/bin/kiro-audit:1798
+#: usr/local/bin/kiro-audit:1836
 #, sh-format
 msgid "Audit completed with $FAIL failure(s)"
 msgstr "审计完成，失败：$FAIL 项"
 
-#: usr/local/bin/kiro-audit:1802
+#: usr/local/bin/kiro-audit:1840
 #, sh-format
 msgid "Audit completed with $WARN warning(s)"
 msgstr "审计完成，警告：$WARN 项"
 
-#: usr/local/bin/kiro-audit:1806
-#, sh-format
-msgid "$name — all checks passed"
-msgstr "$name — 所有检查均已通过"
+#: usr/local/bin/kiro-audit:1842
+msgid "All checks passed: your system is healthy, there is nothing to do."
+msgstr "所有检查均已通过：系统状态良好，无需处理。"
 
-#: usr/local/bin/kiro-audit:1812
+#: usr/local/bin/kiro-audit:1845
+#, sh-format
+msgid ""
+"kiro-audit can repair $FIXABLE of these itself. Run this in a terminal: kiro-"
+"audit --fix"
+msgstr ""
+"kiro-audit 可以自动修复其中的 $FIXABLE 项。在终端中运行：kiro-audit --fix"
+
+#: usr/local/bin/kiro-audit:1851
 #, sh-format
 msgid ""
 "You are running on a virtual machine ($vm_type).\n"
@@ -2325,3 +2492,10 @@ msgstr "正在创建系统报告：$report_file"
 #, sh-format
 msgid "System report created: $report_file"
 msgstr "系统报告已创建：$report_file"
+
+#~ msgid "Check and repair Kiro system integrity"
+#~ msgstr "检查并修复 Kiro 系统完整性"
+
+#, sh-format
+#~ msgid "$name — all checks passed"
+#~ msgstr "$name — 所有检查均已通过"

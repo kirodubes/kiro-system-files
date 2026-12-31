@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kiro-system-files\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 10:19+0100\n"
+"POT-Creation-Date: 2026-12-31 05:20+0100\n"
 "PO-Revision-Date: 2026-11-03 00:00+0100\n"
 "Last-Translator: Kiro\n"
 "Language-Team: Kiro\n"
@@ -22,8 +22,8 @@ msgid "System Integrity Checker"
 msgstr "Sistem bütünlüğü denetleyicisi"
 
 #: po/desktop/kiro-audit.desktop.in:6
-msgid "Check and repair Kiro system integrity"
-msgstr "Kiro sistem bütünlüğünü denetleyin ve onarın"
+msgid "Check the integrity of your Kiro system"
+msgstr "Kiro sisteminizin bütünlüğünü denetleyin"
 
 #: po/desktop/kiro-audit.desktop.in:12
 msgid "kiro;audit;system;integrity;check;"
@@ -132,180 +132,358 @@ msgstr "Tam sistem ve donanım raporu (inxi)"
 msgid "inxi;system;hardware;info;information;"
 msgstr "sistem;donanım;bilgi;inxi;system;hardware;info;information;"
 
-#: usr/local/bin/kiro-audit:166 usr/local/lib/kiro-common.sh:237
+#: usr/local/bin/kiro-audit:167 usr/local/lib/kiro-common.sh:237
 #, sh-format
 msgid "$name needs root — requesting your password..."
 msgstr "$name root yetkisi gerektiriyor — parolanız isteniyor..."
 
-#: usr/local/bin/kiro-audit:176 usr/local/lib/kiro-common.sh:244
+#: usr/local/bin/kiro-audit:177 usr/local/lib/kiro-common.sh:244
 #, sh-format
 msgid "$name needs root — re-running with sudo..."
 msgstr "$name root yetkisi gerektiriyor — sudo ile yeniden çalıştırılıyor..."
 
-#: usr/local/bin/kiro-audit:350 usr/local/bin/kiro-audit:1731
+#: usr/local/bin/kiro-audit:353 usr/local/bin/kiro-audit:1769
 #: usr/local/bin/kiro-diag:227
 msgid "Kernel"
 msgstr "Çekirdek"
 
-#: usr/local/bin/kiro-audit:398
+#: usr/local/bin/kiro-audit:354
+msgid ""
+"The core of the system: every installed kernel needs its boot files and "
+"headers."
+msgstr ""
+"Sistemin çekirdeği: yüklü her çekirdeğin önyükleme dosyaları ve başlıkları "
+"gerekir."
+
+#: usr/local/bin/kiro-audit:402
 msgid "Microcode"
 msgstr "Mikrokod"
 
-#: usr/local/bin/kiro-audit:416
+#: usr/local/bin/kiro-audit:403
+msgid "Fixes from Intel or AMD for your processor, loaded at every start."
+msgstr "İşlemciniz için Intel veya AMD düzeltmeleri her açılışta yüklenir."
+
+#: usr/local/bin/kiro-audit:421
 msgid "mkinitcpio"
 msgstr "mkinitcpio"
 
-#: usr/local/bin/kiro-audit:455
+#: usr/local/bin/kiro-audit:422
+msgid ""
+"Builds the small system that starts your computer before the disk is opened."
+msgstr "Disk açılmadan önce bilgisayarınızı başlatan küçük sistemi derler."
+
+#: usr/local/bin/kiro-audit:461
 msgid "Audio stack"
 msgstr "Ses yığını"
 
-#: usr/local/bin/kiro-audit:465
+#: usr/local/bin/kiro-audit:462
+msgid "PipeWire plays and records all sound."
+msgstr "PipeWire tüm sesleri çalar ve kaydeder."
+
+#: usr/local/bin/kiro-audit:472
 msgid "Calamares cleanup"
 msgstr "Calamares temizliği"
 
-#: usr/local/bin/kiro-audit:526
+#: usr/local/bin/kiro-audit:473
+msgid ""
+"The installer and its open doors (automatic login, no password) must be gone "
+"after the installation."
+msgstr ""
+"Kurulum programı ve parolasız giriş yolları (otomatik oturum açma, parola "
+"istemeden giriş) kurulumdan sonra kaldırılmalıdır."
+
+#: usr/local/bin/kiro-audit:534
 msgid "kiro_final configuration"
 msgstr "kiro_final yapılandırması"
 
-#: usr/local/bin/kiro-audit:572
+#: usr/local/bin/kiro-audit:535
+msgid ""
+"Settings the installer writes at the end: safe folder permissions, editor, "
+"Bluetooth, package building."
+msgstr ""
+"Kurulum programının sonunda yazdığı ayarlar: güvenli klasör izinleri, "
+"düzenleyici, Bluetooth, paket derleme."
+
+#: usr/local/bin/kiro-audit:581
 msgid "Pacman repositories"
 msgstr "Pacman depoları"
 
-#: usr/local/bin/kiro-audit:672
+#: usr/local/bin/kiro-audit:582
+msgid "Where your software comes from, and whether its signatures are checked."
+msgstr "Yazılımlarınızın kaynakları ve imzalarının doğrulanıp doğrulanmadığı."
+
+#: usr/local/bin/kiro-audit:682
 msgid "Desktop environments"
 msgstr "Masaüstü ortamları"
 
-#: usr/local/bin/kiro-audit:695
+#: usr/local/bin/kiro-audit:683
+msgid "The desktops you can choose on the login screen."
+msgstr "Oturum açma ekranında seçebileceğiniz masaüstleri."
+
+#: usr/local/bin/kiro-audit:706
 msgid "SDDM"
 msgstr "SDDM"
 
-#: usr/local/bin/kiro-audit:775
+#: usr/local/bin/kiro-audit:707
+msgid "The login screen."
+msgstr "Oturum açma ekranı."
+
+#: usr/local/bin/kiro-audit:787
 msgid "Wayland desktop"
 msgstr "Wayland masaüstü"
 
-#: usr/local/bin/kiro-audit:839
+#: usr/local/bin/kiro-audit:788
+msgid "The Wayland desktop you are logged in to: bar, screen sharing and idle."
+msgstr ""
+"Oturum açtığınız Wayland masaüstü: panel, ekran paylaşımı ve boşta kalma."
+
+#: usr/local/bin/kiro-audit:852
 msgid "User groups"
 msgstr "Kullanıcı grupları"
 
-#: usr/local/bin/kiro-audit:848
+#: usr/local/bin/kiro-audit:853
+msgid ""
+"Groups give your user access to sound, video, printers, network and "
+"administration."
+msgstr ""
+"Gruplar, kullanıcınıza ses, video, yazıcı, ağ ve yönetim erişimi sağlar."
+
+#: usr/local/bin/kiro-audit:862
 #, sh-format
 msgid "Checking groups for user: $user"
 msgstr "Kullanıcının grupları denetleniyor: $user"
 
-#: usr/local/bin/kiro-audit:858
+#: usr/local/bin/kiro-audit:872
 msgid "Systemd services"
 msgstr "Systemd hizmetleri"
 
-#: usr/local/bin/kiro-audit:922
+#: usr/local/bin/kiro-audit:873
+msgid ""
+"Background programs that start with the computer. ananicy-cpp keeps the "
+"desktop smooth under load."
+msgstr ""
+"Bilgisayarla birlikte başlayan arka plan programları. ananicy-cpp, yoğun yük "
+"altında masaüstünün akıcı kalmasını sağlar."
+
+#: usr/local/bin/kiro-audit:937
 msgid "Key file permissions"
 msgstr "Önemli dosya izinleri"
 
-#: usr/local/bin/kiro-audit:955
+#: usr/local/bin/kiro-audit:938
+msgid "Files with passwords may only be read by the system."
+msgstr "Parola içeren dosyalar yalnızca sistem tarafından okunabilmelidir."
+
+#: usr/local/bin/kiro-audit:971
 msgid "ISO version"
 msgstr "ISO sürümü"
 
-#: usr/local/bin/kiro-audit:966
+#: usr/local/bin/kiro-audit:972
+msgid "The Kiro ISO this system was installed from."
+msgstr "Bu sistemin kurulduğu Kiro ISO'su."
+
+#: usr/local/bin/kiro-audit:983
 msgid "NVIDIA"
 msgstr "NVIDIA"
 
-#: usr/local/bin/kiro-audit:989
+#: usr/local/bin/kiro-audit:984
+msgid "Whether the graphics driver fits your card."
+msgstr "Grafik sürücüsünün kartınıza uygun olup olmadığı."
+
+#: usr/local/bin/kiro-audit:1007
 msgid "chwd driver install"
 msgstr "chwd sürücü kurulumu"
 
-#: usr/local/bin/kiro-audit:1009
+#: usr/local/bin/kiro-audit:1008
+msgid "chwd chooses the drivers for your hardware during the installation."
+msgstr "chwd kurulum sırasında donanımınıza uygun sürücüleri seçer."
+
+#: usr/local/bin/kiro-audit:1028
 msgid "Package integrity (pacman -Qk)"
 msgstr "Paket bütünlüğü (pacman -Qk)"
 
-#: usr/local/bin/kiro-audit:1033
+#: usr/local/bin/kiro-audit:1029
+msgid ""
+"Looks for missing files only. Repair in the ArchLinux Tweak Tool also finds "
+"changed files."
+msgstr ""
+"Yalnızca eksik dosyaları arar. ArchLinux Tweak Tool'daki Onarım sekmesi "
+"değişmiş dosyaları da bulur."
+
+#: usr/local/bin/kiro-audit:1053
 msgid "Sysctl security baseline"
 msgstr "Sysctl güvenlik taban çizgisi"
 
-#: usr/local/bin/kiro-audit:1067 usr/local/bin/kiro-verify:202
+#: usr/local/bin/kiro-audit:1054
+msgid "Kernel settings that make attacks harder."
+msgstr "Saldırıları zorlaştıran çekirdek ayarları."
+
+#: usr/local/bin/kiro-audit:1088 usr/local/bin/kiro-verify:202
 msgid "ZRAM"
 msgstr "ZRAM"
 
 #: usr/local/bin/kiro-audit:1089
+msgid "Compressed swap in memory: much faster than swap on a disk."
+msgstr ""
+"Bellekte sıkıştırılmış takas alanı: diskteki takas alanından çok daha "
+"hızlıdır."
+
+#: usr/local/bin/kiro-audit:1111
 msgid "Udev rules"
 msgstr "Udev kuralları"
 
-#: usr/local/bin/kiro-audit:1124
+#: usr/local/bin/kiro-audit:1112
+msgid ""
+"Settings per type of hardware: disks, sound, network, USB, graphics card, "
+"laptop."
+msgstr ""
+"Donanım türüne göre ayarlar: diskler, ses, ağ, USB, grafik kartı, dizüstü "
+"bilgisayar."
+
+#: usr/local/bin/kiro-audit:1147
 msgid "Systemd drop-ins"
 msgstr "Systemd drop-in dosyaları"
 
-#: usr/local/bin/kiro-audit:1140
+#: usr/local/bin/kiro-audit:1148
+msgid "Kiro's own settings for services, logs and crash reports."
+msgstr ""
+"Kiro'nun hizmetler, günlükler ve kilitlenme raporları için kendi ayarları."
+
+#: usr/local/bin/kiro-audit:1164
 msgid "Modprobe & THP tuning"
 msgstr "Modprobe ve THP ayarları"
 
-#: usr/local/bin/kiro-audit:1154
+#: usr/local/bin/kiro-audit:1165
+msgid ""
+"Settings for network cards, and for THP (Transparent Huge Pages): larger "
+"memory blocks for speed."
+msgstr ""
+"Ağ kartları ve THP (Transparent Huge Pages) ayarları: hız için daha büyük "
+"bellek blokları."
+
+#: usr/local/bin/kiro-audit:1179
 msgid "Hardening & tuning (2026-05-28)"
 msgstr "Sıkılaştırma ve ayarlama (2026-05-28)"
 
-#: usr/local/bin/kiro-audit:1253
+#: usr/local/bin/kiro-audit:1180
+msgid ""
+"systemd-oomd closes a program before memory runs out; Intel ME access is "
+"off; Bluetooth works again after sleep."
+msgstr ""
+"systemd-oomd bellek tükenmeden önce bir programı kapatır; Intel ME erişimi "
+"kapalıdır; Bluetooth uykudan sonra yeniden çalışır."
+
+#: usr/local/bin/kiro-audit:1279
 msgid "systemd-resolved configuration"
 msgstr "systemd-resolved yapılandırması"
 
-#: usr/local/bin/kiro-audit:1281
+#: usr/local/bin/kiro-audit:1280
+msgid "Finds the address of a website by its name (DNS)."
+msgstr "Bir web sitesinin adresini adına göre bulur (DNS)."
+
+#: usr/local/bin/kiro-audit:1308
 msgid "tuned-ppd power profile"
 msgstr "tuned-ppd güç profili"
 
-#: usr/local/bin/kiro-audit:1321
+#: usr/local/bin/kiro-audit:1309
+msgid "The balance between speed and power use. Kiro starts with performance."
+msgstr "Hız ve güç tüketimi arasındaki denge. Kiro performans moduyla başlar."
+
+#: usr/local/bin/kiro-audit:1349
 msgid "Tumbler / thumbnailing"
 msgstr "Tumbler / küçük resimler"
 
-#: usr/local/bin/kiro-audit:1335
+#: usr/local/bin/kiro-audit:1350
+msgid "Makes the small previews in the file manager."
+msgstr "Dosya yöneticisindeki küçük önizlemeleri oluşturur."
+
+#: usr/local/bin/kiro-audit:1364
 msgid "Fonts"
 msgstr "Yazı tipleri"
 
-#: usr/local/bin/kiro-audit:1361
+#: usr/local/bin/kiro-audit:1365
+msgid "Every font must be found, or icons show as boxes."
+msgstr "Her yazı tipi bulunmalıdır, yoksa simgeler kutu olarak görünür."
+
+#: usr/local/bin/kiro-audit:1391
 msgid "Failed systemd units"
 msgstr "Başarısız systemd birimleri"
 
-#: usr/local/bin/kiro-audit:1379
+#: usr/local/bin/kiro-audit:1392
+msgid "Background programs that did not start."
+msgstr "Başlamayan arka plan programları."
+
+#: usr/local/bin/kiro-audit:1410
 msgid "Boot time and updates (info)"
 msgstr "Açılış süresi ve güncellemeler (bilgi)"
 
-#: usr/local/bin/kiro-audit:1395 usr/local/bin/kiro-diag:252
+#: usr/local/bin/kiro-audit:1411
+msgid "For your information, nothing is judged here."
+msgstr "Bilginiz olsun diye, burada hiçbir şey değerlendirilmez."
+
+#: usr/local/bin/kiro-audit:1427 usr/local/bin/kiro-diag:252
 msgid "Bootloader"
 msgstr "Önyükleyici"
 
-#: usr/local/bin/kiro-audit:1431
+#: usr/local/bin/kiro-audit:1428
+msgid "Starts Kiro when you turn the computer on."
+msgstr "Bilgisayarı açtığınızda Kiro'yu başlatır."
+
+#: usr/local/bin/kiro-audit:1464
 msgid "Btrfs snapshots"
 msgstr "Btrfs anlık görüntüleri"
 
-#: usr/local/bin/kiro-audit:1511
+#: usr/local/bin/kiro-audit:1465
+msgid ""
+"Copies of the system you can go back to. Only with the Btrfs file system."
+msgstr ""
+"Geri dönebileceğiniz sistem kopyaları. Yalnızca Btrfs dosya sistemiyle."
+
+#: usr/local/bin/kiro-audit:1545
 msgid "Disk format & encryption"
 msgstr "Disk biçimi ve şifreleme"
 
-#: usr/local/bin/kiro-audit:1621
+#: usr/local/bin/kiro-audit:1546
+msgid "The file system of your disk, and whether the disk is encrypted."
+msgstr "Diskinizin dosya sistemi ve diskin şifrelenmiş olup olmadığı."
+
+#: usr/local/bin/kiro-audit:1656
 msgid "Kiro Plasma theme/config"
 msgstr "Kiro Plasma teması/yapılandırması"
 
-#: usr/local/bin/kiro-audit:1727
+#: usr/local/bin/kiro-audit:1657
+msgid "The look and settings Kiro gives Plasma."
+msgstr "Kiro'nun Plasma'ya kazandırdığı görünüm ve ayarlar."
+
+#: usr/local/bin/kiro-audit:1764
+msgid "This only checks your system, nothing is changed."
+msgstr "Bu yalnızca sisteminizi denetler, hiçbir şey değiştirilmez."
+
+#: usr/local/bin/kiro-audit:1765
 msgid "Kiro ISO — Installed System Audit"
 msgstr "Kiro ISO — Kurulu Sistem Denetimi"
 
-#: usr/local/bin/kiro-audit:1731
+#: usr/local/bin/kiro-audit:1769
 msgid "Date"
 msgstr "Tarih"
 
-#: usr/local/bin/kiro-audit:1731
+#: usr/local/bin/kiro-audit:1769
 msgid "Host"
 msgstr "Ana makine"
 
-#: usr/local/bin/kiro-audit:1731
+#: usr/local/bin/kiro-audit:1769
 msgid "Virt"
 msgstr "Sanallaştırma"
 
-#: usr/local/bin/kiro-audit:1746
+#: usr/local/bin/kiro-audit:1784
 #, sh-format
 msgid "$vm_type (virtual machine)"
 msgstr "$vm_type (sanal makine)"
 
-#: usr/local/bin/kiro-audit:1785
+#: usr/local/bin/kiro-audit:1823
 msgid "Audit Summary"
 msgstr "Denetim Özeti"
 
-#: usr/local/bin/kiro-audit:1796
+#: usr/local/bin/kiro-audit:1834
 #, sh-format
 msgid ""
 "Audit found $FAIL failure(s); $FIXED fix(es) applied — re-run to confirm"
@@ -313,22 +491,30 @@ msgstr ""
 "Denetim hata buldu: $FAIL; uygulanan düzeltme: $FIXED — doğrulamak için "
 "yeniden çalıştırın"
 
-#: usr/local/bin/kiro-audit:1798
+#: usr/local/bin/kiro-audit:1836
 #, sh-format
 msgid "Audit completed with $FAIL failure(s)"
 msgstr "Denetim tamamlandı, hata sayısı: $FAIL"
 
-#: usr/local/bin/kiro-audit:1802
+#: usr/local/bin/kiro-audit:1840
 #, sh-format
 msgid "Audit completed with $WARN warning(s)"
 msgstr "Denetim tamamlandı, uyarı sayısı: $WARN"
 
-#: usr/local/bin/kiro-audit:1806
-#, sh-format
-msgid "$name — all checks passed"
-msgstr "$name — tüm denetimler başarılı"
+#: usr/local/bin/kiro-audit:1842
+msgid "All checks passed: your system is healthy, there is nothing to do."
+msgstr "Tüm denetimler başarılı: sisteminiz sağlıklı, yapılacak bir şey yok."
 
-#: usr/local/bin/kiro-audit:1812
+#: usr/local/bin/kiro-audit:1845
+#, sh-format
+msgid ""
+"kiro-audit can repair $FIXABLE of these itself. Run this in a terminal: kiro-"
+"audit --fix"
+msgstr ""
+"kiro-audit bunların $FIXABLE kadarını kendi başına onarabilir. Bunu "
+"terminalde çalıştırın: kiro-audit --fix"
+
+#: usr/local/bin/kiro-audit:1851
 #, sh-format
 msgid ""
 "You are running on a virtual machine ($vm_type).\n"
@@ -2424,3 +2610,10 @@ msgstr "Sistem raporu oluşturuluyor: $report_file"
 #, sh-format
 msgid "System report created: $report_file"
 msgstr "Sistem raporu oluşturuldu: $report_file"
+
+#~ msgid "Check and repair Kiro system integrity"
+#~ msgstr "Kiro sistem bütünlüğünü denetleyin ve onarın"
+
+#, sh-format
+#~ msgid "$name — all checks passed"
+#~ msgstr "$name — tüm denetimler başarılı"

@@ -1,5 +1,18 @@
 # CHANGELOG
 
+## 2026.12.31
+
+### `kiro-audit` explains what it checks
+
+- **What Changed:** every part now starts with one plain sentence about what it checks, in your own language. The end is clear too: "your system is healthy, there is nothing to do", or how many
+  problems `kiro-audit --fix` can repair. A video review showed that users could not tell what THP, cgroup delegation and OOMD were, and read an unencrypted disk as encrypted.
+- The menu entry said "Check and repair", but it only checks. It now says so, and the audit itself starts with "This only checks your system, nothing is changed".
+- Clearer results: "Disk encryption: not used", and the hosts file line says that blocking with hBlock keeps working.
+- On a virtual machine the note about failures only appears when there are failures.
+- **Technical Details:** `log_section` takes an optional second text; `apply_fix` counts what `--fix` could repair (`FIXABLE`). Findings stay English. 37 texts in 13 languages, the menu entry in 16.
+  Tested: a clean run in English and Dutch, `--json`, a failure that can be repaired and one that cannot (files hidden in a private mount), `tests/check.sh` 0 FAIL.
+- **Files Modified:** `usr/local/bin/kiro-audit`, `po/*`, `usr/share/applications/kiro-audit.desktop`, the `.mo` files
+
 ## 2026.12.30
 
 ### `kiro-audit` checks that all fonts are found

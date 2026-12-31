@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kiro-system-files\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 10:19+0100\n"
+"POT-Creation-Date: 2026-12-31 05:20+0100\n"
 "PO-Revision-Date: 2026-11-03 00:00+0100\n"
 "Last-Translator: Kiro\n"
 "Language-Team: Kiro\n"
@@ -22,8 +22,8 @@ msgid "System Integrity Checker"
 msgstr "Vérificateur d'intégrité du système"
 
 #: po/desktop/kiro-audit.desktop.in:6
-msgid "Check and repair Kiro system integrity"
-msgstr "Vérifiez et réparez l'intégrité du système Kiro"
+msgid "Check the integrity of your Kiro system"
+msgstr "Vérifiez l’intégrité de votre système Kiro"
 
 #: po/desktop/kiro-audit.desktop.in:12
 msgid "kiro;audit;system;integrity;check;"
@@ -132,180 +132,372 @@ msgstr "Rapport complet sur le système et le matériel (inxi)"
 msgid "inxi;system;hardware;info;information;"
 msgstr "système;matériel;informations;inxi;system;hardware;info;information;"
 
-#: usr/local/bin/kiro-audit:166 usr/local/lib/kiro-common.sh:237
+#: usr/local/bin/kiro-audit:167 usr/local/lib/kiro-common.sh:237
 #, sh-format
 msgid "$name needs root — requesting your password..."
 msgstr "$name nécessite les droits root — demande du mot de passe..."
 
-#: usr/local/bin/kiro-audit:176 usr/local/lib/kiro-common.sh:244
+#: usr/local/bin/kiro-audit:177 usr/local/lib/kiro-common.sh:244
 #, sh-format
 msgid "$name needs root — re-running with sudo..."
 msgstr "$name nécessite les droits root — relance avec sudo..."
 
-#: usr/local/bin/kiro-audit:350 usr/local/bin/kiro-audit:1731
+#: usr/local/bin/kiro-audit:353 usr/local/bin/kiro-audit:1769
 #: usr/local/bin/kiro-diag:227
 msgid "Kernel"
 msgstr "Noyau"
 
-#: usr/local/bin/kiro-audit:398
+#: usr/local/bin/kiro-audit:354
+msgid ""
+"The core of the system: every installed kernel needs its boot files and "
+"headers."
+msgstr ""
+"Le cœur du système : chaque noyau installé a besoin de ses fichiers de "
+"démarrage et de ses en-têtes."
+
+#: usr/local/bin/kiro-audit:402
 msgid "Microcode"
 msgstr "Microcode"
 
-#: usr/local/bin/kiro-audit:416
+#: usr/local/bin/kiro-audit:403
+msgid "Fixes from Intel or AMD for your processor, loaded at every start."
+msgstr ""
+"Correctifs d’Intel ou d’AMD pour votre processeur, chargés à chaque "
+"démarrage."
+
+#: usr/local/bin/kiro-audit:421
 msgid "mkinitcpio"
 msgstr "mkinitcpio"
 
-#: usr/local/bin/kiro-audit:455
+#: usr/local/bin/kiro-audit:422
+msgid ""
+"Builds the small system that starts your computer before the disk is opened."
+msgstr ""
+"Prépare le petit système qui démarre votre ordinateur avant l’ouverture du "
+"disque."
+
+#: usr/local/bin/kiro-audit:461
 msgid "Audio stack"
 msgstr "Pile audio"
 
-#: usr/local/bin/kiro-audit:465
+#: usr/local/bin/kiro-audit:462
+msgid "PipeWire plays and records all sound."
+msgstr "PipeWire lit et enregistre tous les sons."
+
+#: usr/local/bin/kiro-audit:472
 msgid "Calamares cleanup"
 msgstr "Nettoyage de Calamares"
 
-#: usr/local/bin/kiro-audit:526
+#: usr/local/bin/kiro-audit:473
+msgid ""
+"The installer and its open doors (automatic login, no password) must be gone "
+"after the installation."
+msgstr ""
+"L’installateur et ses accès sans mot de passe (connexion automatique, aucun "
+"mot de passe) doivent être supprimés après l’installation."
+
+#: usr/local/bin/kiro-audit:534
 msgid "kiro_final configuration"
 msgstr "Configuration de kiro_final"
 
-#: usr/local/bin/kiro-audit:572
+#: usr/local/bin/kiro-audit:535
+msgid ""
+"Settings the installer writes at the end: safe folder permissions, editor, "
+"Bluetooth, package building."
+msgstr ""
+"Paramètres appliqués par l’installateur à la fin : droits d’accès sûrs aux "
+"dossiers, éditeur, Bluetooth, compilation de paquets."
+
+#: usr/local/bin/kiro-audit:581
 msgid "Pacman repositories"
 msgstr "Dépôts pacman"
 
-#: usr/local/bin/kiro-audit:672
+#: usr/local/bin/kiro-audit:582
+msgid "Where your software comes from, and whether its signatures are checked."
+msgstr "Sources de vos logiciels et vérification de leurs signatures."
+
+#: usr/local/bin/kiro-audit:682
 msgid "Desktop environments"
 msgstr "Environnements de bureau"
 
-#: usr/local/bin/kiro-audit:695
+#: usr/local/bin/kiro-audit:683
+msgid "The desktops you can choose on the login screen."
+msgstr "Bureaux que vous pouvez choisir sur l’écran de connexion."
+
+#: usr/local/bin/kiro-audit:706
 msgid "SDDM"
 msgstr "SDDM"
 
-#: usr/local/bin/kiro-audit:775
+#: usr/local/bin/kiro-audit:707
+msgid "The login screen."
+msgstr "Écran de connexion."
+
+#: usr/local/bin/kiro-audit:787
 msgid "Wayland desktop"
 msgstr "Bureau Wayland"
 
-#: usr/local/bin/kiro-audit:839
+#: usr/local/bin/kiro-audit:788
+msgid "The Wayland desktop you are logged in to: bar, screen sharing and idle."
+msgstr ""
+"Bureau Wayland auquel vous êtes connecté : barre, partage d’écran et veille."
+
+#: usr/local/bin/kiro-audit:852
 msgid "User groups"
 msgstr "Groupes d'utilisateurs"
 
-#: usr/local/bin/kiro-audit:848
+#: usr/local/bin/kiro-audit:853
+msgid ""
+"Groups give your user access to sound, video, printers, network and "
+"administration."
+msgstr ""
+"Les groupes donnent à votre compte l’accès au son, à la vidéo, aux "
+"imprimantes, au réseau et à l’administration."
+
+#: usr/local/bin/kiro-audit:862
 #, sh-format
 msgid "Checking groups for user: $user"
 msgstr "Vérification des groupes de l'utilisateur : $user"
 
-#: usr/local/bin/kiro-audit:858
+#: usr/local/bin/kiro-audit:872
 msgid "Systemd services"
 msgstr "Services systemd"
 
-#: usr/local/bin/kiro-audit:922
+#: usr/local/bin/kiro-audit:873
+msgid ""
+"Background programs that start with the computer. ananicy-cpp keeps the "
+"desktop smooth under load."
+msgstr ""
+"Programmes en arrière-plan qui démarrent avec l’ordinateur. ananicy-cpp "
+"maintient la fluidité du bureau même quand le système est très sollicité."
+
+#: usr/local/bin/kiro-audit:937
 msgid "Key file permissions"
 msgstr "Permissions des fichiers clés"
 
-#: usr/local/bin/kiro-audit:955
+#: usr/local/bin/kiro-audit:938
+msgid "Files with passwords may only be read by the system."
+msgstr ""
+"Les fichiers contenant des mots de passe ne doivent être lisibles que par le "
+"système."
+
+#: usr/local/bin/kiro-audit:971
 msgid "ISO version"
 msgstr "Version de l'ISO"
 
-#: usr/local/bin/kiro-audit:966
+#: usr/local/bin/kiro-audit:972
+msgid "The Kiro ISO this system was installed from."
+msgstr "L’ISO Kiro utilisée pour installer ce système."
+
+#: usr/local/bin/kiro-audit:983
 msgid "NVIDIA"
 msgstr "NVIDIA"
 
-#: usr/local/bin/kiro-audit:989
+#: usr/local/bin/kiro-audit:984
+msgid "Whether the graphics driver fits your card."
+msgstr "Vérifie si le pilote graphique est adapté à votre carte."
+
+#: usr/local/bin/kiro-audit:1007
 msgid "chwd driver install"
 msgstr "Installation du pilote chwd"
 
-#: usr/local/bin/kiro-audit:1009
+#: usr/local/bin/kiro-audit:1008
+msgid "chwd chooses the drivers for your hardware during the installation."
+msgstr ""
+"chwd choisit les pilotes adaptés à votre matériel pendant l’installation."
+
+#: usr/local/bin/kiro-audit:1028
 msgid "Package integrity (pacman -Qk)"
 msgstr "Intégrité des paquets (pacman -Qk)"
 
-#: usr/local/bin/kiro-audit:1033
+#: usr/local/bin/kiro-audit:1029
+msgid ""
+"Looks for missing files only. Repair in the ArchLinux Tweak Tool also finds "
+"changed files."
+msgstr ""
+"Ne recherche que les fichiers manquants. L’onglet Réparation de l’ArchLinux "
+"Tweak Tool recherche aussi les fichiers modifiés."
+
+#: usr/local/bin/kiro-audit:1053
 msgid "Sysctl security baseline"
 msgstr "Base de sécurité Sysctl"
 
-#: usr/local/bin/kiro-audit:1067 usr/local/bin/kiro-verify:202
+#: usr/local/bin/kiro-audit:1054
+msgid "Kernel settings that make attacks harder."
+msgstr "Paramètres du noyau qui renforcent la protection contre les attaques."
+
+#: usr/local/bin/kiro-audit:1088 usr/local/bin/kiro-verify:202
 msgid "ZRAM"
 msgstr "ZRAM"
 
 #: usr/local/bin/kiro-audit:1089
+msgid "Compressed swap in memory: much faster than swap on a disk."
+msgstr "Swap compressé en mémoire : bien plus rapide que le swap sur disque."
+
+#: usr/local/bin/kiro-audit:1111
 msgid "Udev rules"
 msgstr "Règles Udev"
 
-#: usr/local/bin/kiro-audit:1124
+#: usr/local/bin/kiro-audit:1112
+msgid ""
+"Settings per type of hardware: disks, sound, network, USB, graphics card, "
+"laptop."
+msgstr ""
+"Paramètres selon le type de matériel : disques, son, réseau, USB, carte "
+"graphique, ordinateur portable."
+
+#: usr/local/bin/kiro-audit:1147
 msgid "Systemd drop-ins"
 msgstr "Drop-ins systemd"
 
-#: usr/local/bin/kiro-audit:1140
+#: usr/local/bin/kiro-audit:1148
+msgid "Kiro's own settings for services, logs and crash reports."
+msgstr ""
+"Paramètres propres à Kiro pour les services, les journaux et les rapports "
+"d’incident."
+
+#: usr/local/bin/kiro-audit:1164
 msgid "Modprobe & THP tuning"
 msgstr "Réglages Modprobe & THP"
 
-#: usr/local/bin/kiro-audit:1154
+#: usr/local/bin/kiro-audit:1165
+msgid ""
+"Settings for network cards, and for THP (Transparent Huge Pages): larger "
+"memory blocks for speed."
+msgstr ""
+"Paramètres des cartes réseau et de THP (Transparent Huge Pages) : des blocs "
+"mémoire plus grands pour gagner en vitesse."
+
+#: usr/local/bin/kiro-audit:1179
 msgid "Hardening & tuning (2026-05-28)"
 msgstr "Durcissement & réglages (2026-05-28)"
 
-#: usr/local/bin/kiro-audit:1253
+#: usr/local/bin/kiro-audit:1180
+msgid ""
+"systemd-oomd closes a program before memory runs out; Intel ME access is "
+"off; Bluetooth works again after sleep."
+msgstr ""
+"systemd-oomd arrête un programme avant que la mémoire ne soit épuisée ; "
+"l’accès à Intel ME est désactivé ; Bluetooth refonctionne après la mise en "
+"veille."
+
+#: usr/local/bin/kiro-audit:1279
 msgid "systemd-resolved configuration"
 msgstr "Configuration de systemd-resolved"
 
-#: usr/local/bin/kiro-audit:1281
+#: usr/local/bin/kiro-audit:1280
+msgid "Finds the address of a website by its name (DNS)."
+msgstr "Trouve l’adresse d’un site web à partir de son nom (DNS)."
+
+#: usr/local/bin/kiro-audit:1308
 msgid "tuned-ppd power profile"
 msgstr "Profil d'énergie tuned-ppd"
 
-#: usr/local/bin/kiro-audit:1321
+#: usr/local/bin/kiro-audit:1309
+msgid "The balance between speed and power use. Kiro starts with performance."
+msgstr ""
+"Équilibre entre vitesse et consommation d’énergie. Kiro démarre en mode "
+"performance."
+
+#: usr/local/bin/kiro-audit:1349
 msgid "Tumbler / thumbnailing"
 msgstr "Tumbler / miniatures"
 
-#: usr/local/bin/kiro-audit:1335
+#: usr/local/bin/kiro-audit:1350
+msgid "Makes the small previews in the file manager."
+msgstr "Crée les petits aperçus dans le gestionnaire de fichiers."
+
+#: usr/local/bin/kiro-audit:1364
 msgid "Fonts"
 msgstr "Polices"
 
-#: usr/local/bin/kiro-audit:1361
+#: usr/local/bin/kiro-audit:1365
+msgid "Every font must be found, or icons show as boxes."
+msgstr ""
+"Toutes les polices doivent être trouvées, sinon les icônes s’affichent sous "
+"forme de carrés."
+
+#: usr/local/bin/kiro-audit:1391
 msgid "Failed systemd units"
 msgstr "Unités systemd en échec"
 
-#: usr/local/bin/kiro-audit:1379
+#: usr/local/bin/kiro-audit:1392
+msgid "Background programs that did not start."
+msgstr "Programmes en arrière-plan qui n’ont pas démarré."
+
+#: usr/local/bin/kiro-audit:1410
 msgid "Boot time and updates (info)"
 msgstr "Temps de démarrage et mises à jour (info)"
 
-#: usr/local/bin/kiro-audit:1395 usr/local/bin/kiro-diag:252
+#: usr/local/bin/kiro-audit:1411
+msgid "For your information, nothing is judged here."
+msgstr "À titre informatif, rien n’est évalué ici."
+
+#: usr/local/bin/kiro-audit:1427 usr/local/bin/kiro-diag:252
 msgid "Bootloader"
 msgstr "Chargeur de démarrage"
 
-#: usr/local/bin/kiro-audit:1431
+#: usr/local/bin/kiro-audit:1428
+msgid "Starts Kiro when you turn the computer on."
+msgstr "Démarre Kiro lorsque vous allumez l’ordinateur."
+
+#: usr/local/bin/kiro-audit:1464
 msgid "Btrfs snapshots"
 msgstr "Instantanés Btrfs"
 
-#: usr/local/bin/kiro-audit:1511
+#: usr/local/bin/kiro-audit:1465
+msgid ""
+"Copies of the system you can go back to. Only with the Btrfs file system."
+msgstr ""
+"Copies du système auxquelles vous pouvez revenir. Uniquement avec le système "
+"de fichiers Btrfs."
+
+#: usr/local/bin/kiro-audit:1545
 msgid "Disk format & encryption"
 msgstr "Format du disque & chiffrement"
 
-#: usr/local/bin/kiro-audit:1621
+#: usr/local/bin/kiro-audit:1546
+msgid "The file system of your disk, and whether the disk is encrypted."
+msgstr "Système de fichiers de votre disque et état de son chiffrement."
+
+#: usr/local/bin/kiro-audit:1656
 msgid "Kiro Plasma theme/config"
 msgstr "Thème/configuration Kiro Plasma"
 
-#: usr/local/bin/kiro-audit:1727
+#: usr/local/bin/kiro-audit:1657
+msgid "The look and settings Kiro gives Plasma."
+msgstr "Apparence et paramètres que Kiro donne à Plasma."
+
+#: usr/local/bin/kiro-audit:1764
+msgid "This only checks your system, nothing is changed."
+msgstr ""
+"Cette vérification examine uniquement votre système, sans rien modifier."
+
+#: usr/local/bin/kiro-audit:1765
 msgid "Kiro ISO — Installed System Audit"
 msgstr "Kiro ISO — audit du système installé"
 
-#: usr/local/bin/kiro-audit:1731
+#: usr/local/bin/kiro-audit:1769
 msgid "Date"
 msgstr "Date"
 
-#: usr/local/bin/kiro-audit:1731
+#: usr/local/bin/kiro-audit:1769
 msgid "Host"
 msgstr "Hôte"
 
-#: usr/local/bin/kiro-audit:1731
+#: usr/local/bin/kiro-audit:1769
 msgid "Virt"
 msgstr "Virtualisation"
 
-#: usr/local/bin/kiro-audit:1746
+#: usr/local/bin/kiro-audit:1784
 #, sh-format
 msgid "$vm_type (virtual machine)"
 msgstr "$vm_type (machine virtuelle)"
 
-#: usr/local/bin/kiro-audit:1785
+#: usr/local/bin/kiro-audit:1823
 msgid "Audit Summary"
 msgstr "Résumé de l'audit"
 
-#: usr/local/bin/kiro-audit:1796
+#: usr/local/bin/kiro-audit:1834
 #, sh-format
 msgid ""
 "Audit found $FAIL failure(s); $FIXED fix(es) applied — re-run to confirm"
@@ -313,22 +505,32 @@ msgstr ""
 "Échecs de l'audit : $FAIL ; corrections appliquées : $FIXED — relancez pour "
 "confirmer"
 
-#: usr/local/bin/kiro-audit:1798
+#: usr/local/bin/kiro-audit:1836
 #, sh-format
 msgid "Audit completed with $FAIL failure(s)"
 msgstr "Audit terminé, échecs : $FAIL"
 
-#: usr/local/bin/kiro-audit:1802
+#: usr/local/bin/kiro-audit:1840
 #, sh-format
 msgid "Audit completed with $WARN warning(s)"
 msgstr "Audit terminé, avertissements : $WARN"
 
-#: usr/local/bin/kiro-audit:1806
-#, sh-format
-msgid "$name — all checks passed"
-msgstr "$name — toutes les vérifications ont réussi"
+#: usr/local/bin/kiro-audit:1842
+msgid "All checks passed: your system is healthy, there is nothing to do."
+msgstr ""
+"Toutes les vérifications ont réussi : votre système est en bon état, vous "
+"n’avez rien à faire."
 
-#: usr/local/bin/kiro-audit:1812
+#: usr/local/bin/kiro-audit:1845
+#, sh-format
+msgid ""
+"kiro-audit can repair $FIXABLE of these itself. Run this in a terminal: kiro-"
+"audit --fix"
+msgstr ""
+"kiro-audit peut réparer lui-même $FIXABLE de ces éléments. Exécutez cette "
+"commande dans un terminal : kiro-audit --fix"
+
+#: usr/local/bin/kiro-audit:1851
 #, sh-format
 msgid ""
 "You are running on a virtual machine ($vm_type).\n"
@@ -2435,3 +2637,10 @@ msgstr "Création du rapport système : $report_file"
 #, sh-format
 msgid "System report created: $report_file"
 msgstr "Rapport système créé : $report_file"
+
+#~ msgid "Check and repair Kiro system integrity"
+#~ msgstr "Vérifiez et réparez l'intégrité du système Kiro"
+
+#, sh-format
+#~ msgid "$name — all checks passed"
+#~ msgstr "$name — toutes les vérifications ont réussi"

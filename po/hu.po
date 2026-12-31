@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kiro-system-files\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 10:19+0100\n"
+"POT-Creation-Date: 2026-12-31 05:20+0100\n"
 "PO-Revision-Date: 2026-11-03 00:00+0100\n"
 "Last-Translator: Kiro\n"
 "Language-Team: Kiro\n"
@@ -22,8 +22,8 @@ msgid "System Integrity Checker"
 msgstr "Rendszerintegritás-ellenőrző"
 
 #: po/desktop/kiro-audit.desktop.in:6
-msgid "Check and repair Kiro system integrity"
-msgstr "Ellenőrizd és javítsd a Kiro-rendszer integritását"
+msgid "Check the integrity of your Kiro system"
+msgstr "Ellenőrizd a Kiro-rendszered épségét"
 
 #: po/desktop/kiro-audit.desktop.in:12
 msgid "kiro;audit;system;integrity;check;"
@@ -132,180 +132,371 @@ msgstr "Teljes rendszer- és hardverjelentés (inxi)"
 msgid "inxi;system;hardware;info;information;"
 msgstr "rendszer;hardver;információ;inxi;system;hardware;info;information;"
 
-#: usr/local/bin/kiro-audit:166 usr/local/lib/kiro-common.sh:237
+#: usr/local/bin/kiro-audit:167 usr/local/lib/kiro-common.sh:237
 #, sh-format
 msgid "$name needs root — requesting your password..."
 msgstr "$name rootjogosultságot igényel — a jelszavad kérése..."
 
-#: usr/local/bin/kiro-audit:176 usr/local/lib/kiro-common.sh:244
+#: usr/local/bin/kiro-audit:177 usr/local/lib/kiro-common.sh:244
 #, sh-format
 msgid "$name needs root — re-running with sudo..."
 msgstr "$name rootjogosultságot igényel — újrafuttatás sudo-val..."
 
-#: usr/local/bin/kiro-audit:350 usr/local/bin/kiro-audit:1731
+#: usr/local/bin/kiro-audit:353 usr/local/bin/kiro-audit:1769
 #: usr/local/bin/kiro-diag:227
 msgid "Kernel"
 msgstr "Kernel"
 
-#: usr/local/bin/kiro-audit:398
+#: usr/local/bin/kiro-audit:354
+msgid ""
+"The core of the system: every installed kernel needs its boot files and "
+"headers."
+msgstr ""
+"A rendszer magja: minden telepített kernelhez szükség van a rendszerindító "
+"fájljaira és a fejléceire."
+
+#: usr/local/bin/kiro-audit:402
 msgid "Microcode"
 msgstr "Mikrokód"
 
-#: usr/local/bin/kiro-audit:416
+#: usr/local/bin/kiro-audit:403
+msgid "Fixes from Intel or AMD for your processor, loaded at every start."
+msgstr ""
+"Intel vagy AMD javításai a processzorodhoz, amelyek minden indításkor "
+"betöltődnek."
+
+#: usr/local/bin/kiro-audit:421
 msgid "mkinitcpio"
 msgstr "mkinitcpio"
 
-#: usr/local/bin/kiro-audit:455
+#: usr/local/bin/kiro-audit:422
+msgid ""
+"Builds the small system that starts your computer before the disk is opened."
+msgstr ""
+"Összeállítja azt a kis rendszert, amely elindítja a számítógépedet a lemez "
+"megnyitása előtt."
+
+#: usr/local/bin/kiro-audit:461
 msgid "Audio stack"
 msgstr "Hangrendszer"
 
-#: usr/local/bin/kiro-audit:465
+#: usr/local/bin/kiro-audit:462
+msgid "PipeWire plays and records all sound."
+msgstr "A PipeWire kezeli az összes hang lejátszását és rögzítését."
+
+#: usr/local/bin/kiro-audit:472
 msgid "Calamares cleanup"
 msgstr "Calamares-takarítás"
 
-#: usr/local/bin/kiro-audit:526
+#: usr/local/bin/kiro-audit:473
+msgid ""
+"The installer and its open doors (automatic login, no password) must be gone "
+"after the installation."
+msgstr ""
+"A telepítőnek és a jelszó nélküli belépési lehetőségeinek (automatikus "
+"bejelentkezés, jelszó nélkül) el kell tűnniük a telepítés után."
+
+#: usr/local/bin/kiro-audit:534
 msgid "kiro_final configuration"
 msgstr "kiro_final beállítások"
 
-#: usr/local/bin/kiro-audit:572
+#: usr/local/bin/kiro-audit:535
+msgid ""
+"Settings the installer writes at the end: safe folder permissions, editor, "
+"Bluetooth, package building."
+msgstr ""
+"A telepítő által a végén beállított dolgok: biztonságos mappaengedélyek, "
+"szerkesztő, Bluetooth, csomagépítés."
+
+#: usr/local/bin/kiro-audit:581
 msgid "Pacman repositories"
 msgstr "Pacman tárolók"
 
-#: usr/local/bin/kiro-audit:672
+#: usr/local/bin/kiro-audit:582
+msgid "Where your software comes from, and whether its signatures are checked."
+msgstr ""
+"Honnan származnak a szoftvereid, és ellenőrzi-e a rendszer az aláírásukat."
+
+#: usr/local/bin/kiro-audit:682
 msgid "Desktop environments"
 msgstr "Asztali környezetek"
 
-#: usr/local/bin/kiro-audit:695
+#: usr/local/bin/kiro-audit:683
+msgid "The desktops you can choose on the login screen."
+msgstr "A bejelentkezési képernyőn választható asztali környezetek."
+
+#: usr/local/bin/kiro-audit:706
 msgid "SDDM"
 msgstr "SDDM"
 
-#: usr/local/bin/kiro-audit:775
+#: usr/local/bin/kiro-audit:707
+msgid "The login screen."
+msgstr "A bejelentkezési képernyő."
+
+#: usr/local/bin/kiro-audit:787
 msgid "Wayland desktop"
 msgstr "Wayland-asztal"
 
-#: usr/local/bin/kiro-audit:839
+#: usr/local/bin/kiro-audit:788
+msgid "The Wayland desktop you are logged in to: bar, screen sharing and idle."
+msgstr ""
+"A Wayland-asztal, amelybe be vagy jelentkezve: panel, képernyőmegosztás és "
+"tétlenség."
+
+#: usr/local/bin/kiro-audit:852
 msgid "User groups"
 msgstr "Felhasználói csoportok"
 
-#: usr/local/bin/kiro-audit:848
+#: usr/local/bin/kiro-audit:853
+msgid ""
+"Groups give your user access to sound, video, printers, network and "
+"administration."
+msgstr ""
+"A csoportok adják meg a felhasználódnak a hozzáférést a hanghoz, videóhoz, "
+"nyomtatókhoz, hálózathoz és adminisztrációhoz."
+
+#: usr/local/bin/kiro-audit:862
 #, sh-format
 msgid "Checking groups for user: $user"
 msgstr "Felhasználó csoportjainak ellenőrzése: $user"
 
-#: usr/local/bin/kiro-audit:858
+#: usr/local/bin/kiro-audit:872
 msgid "Systemd services"
 msgstr "Systemd szolgáltatások"
 
-#: usr/local/bin/kiro-audit:922
+#: usr/local/bin/kiro-audit:873
+msgid ""
+"Background programs that start with the computer. ananicy-cpp keeps the "
+"desktop smooth under load."
+msgstr ""
+"A számítógéppel együtt induló háttérprogramok. Az ananicy-cpp terhelés alatt "
+"is gördülékenyen tartja az asztali környezetet."
+
+#: usr/local/bin/kiro-audit:937
 msgid "Key file permissions"
 msgstr "Kulcsfájlok jogosultságai"
 
-#: usr/local/bin/kiro-audit:955
+#: usr/local/bin/kiro-audit:938
+msgid "Files with passwords may only be read by the system."
+msgstr "A jelszavakat tartalmazó fájlokat csak a rendszer olvashatja."
+
+#: usr/local/bin/kiro-audit:971
 msgid "ISO version"
 msgstr "ISO verzió"
 
-#: usr/local/bin/kiro-audit:966
+#: usr/local/bin/kiro-audit:972
+msgid "The Kiro ISO this system was installed from."
+msgstr "A Kiro ISO, amelyről ezt a rendszert telepítetted."
+
+#: usr/local/bin/kiro-audit:983
 msgid "NVIDIA"
 msgstr "NVIDIA"
 
-#: usr/local/bin/kiro-audit:989
+#: usr/local/bin/kiro-audit:984
+msgid "Whether the graphics driver fits your card."
+msgstr "Megfelel-e a grafikus illesztőprogram a videokártyádnak."
+
+#: usr/local/bin/kiro-audit:1007
 msgid "chwd driver install"
 msgstr "chwd illesztőprogram-telepítés"
 
-#: usr/local/bin/kiro-audit:1009
+#: usr/local/bin/kiro-audit:1008
+msgid "chwd chooses the drivers for your hardware during the installation."
+msgstr ""
+"A chwd a telepítés során kiválasztja a hardveredhez illő illesztőprogramokat."
+
+#: usr/local/bin/kiro-audit:1028
 msgid "Package integrity (pacman -Qk)"
 msgstr "Csomagintegritás (pacman -Qk)"
 
-#: usr/local/bin/kiro-audit:1033
+#: usr/local/bin/kiro-audit:1029
+msgid ""
+"Looks for missing files only. Repair in the ArchLinux Tweak Tool also finds "
+"changed files."
+msgstr ""
+"Csak a hiányzó fájlokat keresi. Az ArchLinux Tweak Tool Javítás lapja a "
+"módosult fájlokat is megkeresi."
+
+#: usr/local/bin/kiro-audit:1053
 msgid "Sysctl security baseline"
 msgstr "Sysctl biztonsági alapbeállítás"
 
-#: usr/local/bin/kiro-audit:1067 usr/local/bin/kiro-verify:202
+#: usr/local/bin/kiro-audit:1054
+msgid "Kernel settings that make attacks harder."
+msgstr "Kernelbeállítások, amelyek megnehezítik a támadásokat."
+
+#: usr/local/bin/kiro-audit:1088 usr/local/bin/kiro-verify:202
 msgid "ZRAM"
 msgstr "ZRAM"
 
 #: usr/local/bin/kiro-audit:1089
+msgid "Compressed swap in memory: much faster than swap on a disk."
+msgstr ""
+"Memóriában tárolt, tömörített swap: sokkal gyorsabb, mint a lemezen lévő "
+"swap."
+
+#: usr/local/bin/kiro-audit:1111
 msgid "Udev rules"
 msgstr "Udev szabályok"
 
-#: usr/local/bin/kiro-audit:1124
+#: usr/local/bin/kiro-audit:1112
+msgid ""
+"Settings per type of hardware: disks, sound, network, USB, graphics card, "
+"laptop."
+msgstr ""
+"Hardvertípusonkénti beállítások: lemezek, hang, hálózat, USB, videokártya, "
+"laptop."
+
+#: usr/local/bin/kiro-audit:1147
 msgid "Systemd drop-ins"
 msgstr "Systemd drop-in fájlok"
 
-#: usr/local/bin/kiro-audit:1140
+#: usr/local/bin/kiro-audit:1148
+msgid "Kiro's own settings for services, logs and crash reports."
+msgstr ""
+"A Kiro saját beállításai szolgáltatásokhoz, naplókhoz és összeomlási "
+"jelentésekhez."
+
+#: usr/local/bin/kiro-audit:1164
 msgid "Modprobe & THP tuning"
 msgstr "Modprobe és THP hangolás"
 
-#: usr/local/bin/kiro-audit:1154
+#: usr/local/bin/kiro-audit:1165
+msgid ""
+"Settings for network cards, and for THP (Transparent Huge Pages): larger "
+"memory blocks for speed."
+msgstr ""
+"Hálózati kártyák és a THP (Transparent Huge Pages) beállításai: nagyobb "
+"memóriablokkok a gyorsabb működésért."
+
+#: usr/local/bin/kiro-audit:1179
 msgid "Hardening & tuning (2026-05-28)"
 msgstr "Keményítés és hangolás (2026-05-28)"
 
-#: usr/local/bin/kiro-audit:1253
+#: usr/local/bin/kiro-audit:1180
+msgid ""
+"systemd-oomd closes a program before memory runs out; Intel ME access is "
+"off; Bluetooth works again after sleep."
+msgstr ""
+"A systemd-oomd bezár egy programot, mielőtt elfogyna a memória; az Intel ME "
+"hozzáférése ki van kapcsolva; a Bluetooth alvó állapot után is működik."
+
+#: usr/local/bin/kiro-audit:1279
 msgid "systemd-resolved configuration"
 msgstr "systemd-resolved beállítások"
 
-#: usr/local/bin/kiro-audit:1281
+#: usr/local/bin/kiro-audit:1280
+msgid "Finds the address of a website by its name (DNS)."
+msgstr "Egy weboldal címét keresi meg a neve alapján (DNS)."
+
+#: usr/local/bin/kiro-audit:1308
 msgid "tuned-ppd power profile"
 msgstr "tuned-ppd energiaprofil"
 
-#: usr/local/bin/kiro-audit:1321
+#: usr/local/bin/kiro-audit:1309
+msgid "The balance between speed and power use. Kiro starts with performance."
+msgstr ""
+"Az egyensúly a sebesség és az energiafogyasztás között. A Kiro "
+"teljesítményre állítva indul."
+
+#: usr/local/bin/kiro-audit:1349
 msgid "Tumbler / thumbnailing"
 msgstr "Tumbler / bélyegképek"
 
-#: usr/local/bin/kiro-audit:1335
+#: usr/local/bin/kiro-audit:1350
+msgid "Makes the small previews in the file manager."
+msgstr "Elkészíti a fájlkezelőben látható kis előnézeti képeket."
+
+#: usr/local/bin/kiro-audit:1364
 msgid "Fonts"
 msgstr "Betűkészletek"
 
-#: usr/local/bin/kiro-audit:1361
+#: usr/local/bin/kiro-audit:1365
+msgid "Every font must be found, or icons show as boxes."
+msgstr ""
+"Minden betűtípusnak elérhetőnek kell lennie, különben az ikonok helyén "
+"négyzetek jelennek meg."
+
+#: usr/local/bin/kiro-audit:1391
 msgid "Failed systemd units"
 msgstr "Sikertelen systemd-egységek"
 
-#: usr/local/bin/kiro-audit:1379
+#: usr/local/bin/kiro-audit:1392
+msgid "Background programs that did not start."
+msgstr "Háttérprogramok, amelyek nem indultak el."
+
+#: usr/local/bin/kiro-audit:1410
 msgid "Boot time and updates (info)"
 msgstr "Rendszerindítási idő és frissítések (infó)"
 
-#: usr/local/bin/kiro-audit:1395 usr/local/bin/kiro-diag:252
+#: usr/local/bin/kiro-audit:1411
+msgid "For your information, nothing is judged here."
+msgstr "Tájékoztatásul: itt semmit nem minősítünk."
+
+#: usr/local/bin/kiro-audit:1427 usr/local/bin/kiro-diag:252
 msgid "Bootloader"
 msgstr "Rendszerbetöltő"
 
-#: usr/local/bin/kiro-audit:1431
+#: usr/local/bin/kiro-audit:1428
+msgid "Starts Kiro when you turn the computer on."
+msgstr "Elindítja a Kirot, amikor bekapcsolod a számítógépet."
+
+#: usr/local/bin/kiro-audit:1464
 msgid "Btrfs snapshots"
 msgstr "Btrfs pillanatképek"
 
-#: usr/local/bin/kiro-audit:1511
+#: usr/local/bin/kiro-audit:1465
+msgid ""
+"Copies of the system you can go back to. Only with the Btrfs file system."
+msgstr ""
+"Rendszermásolatok, amelyekre visszaállhatsz. Csak Btrfs fájlrendszerrel."
+
+#: usr/local/bin/kiro-audit:1545
 msgid "Disk format & encryption"
 msgstr "Lemezformátum és titkosítás"
 
-#: usr/local/bin/kiro-audit:1621
+#: usr/local/bin/kiro-audit:1546
+msgid "The file system of your disk, and whether the disk is encrypted."
+msgstr "A lemezed fájlrendszere, és hogy titkosított-e a lemez."
+
+#: usr/local/bin/kiro-audit:1656
 msgid "Kiro Plasma theme/config"
 msgstr "Kiro Plasma téma/beállítás"
 
-#: usr/local/bin/kiro-audit:1727
+#: usr/local/bin/kiro-audit:1657
+msgid "The look and settings Kiro gives Plasma."
+msgstr "A megjelenés és a beállítások, amelyeket a Kiro ad a Plasma számára."
+
+#: usr/local/bin/kiro-audit:1764
+msgid "This only checks your system, nothing is changed."
+msgstr "Ez csak ellenőrzi a rendszeredet, semmit nem változtat meg."
+
+#: usr/local/bin/kiro-audit:1765
 msgid "Kiro ISO — Installed System Audit"
 msgstr "Kiro ISO — Telepített rendszer auditja"
 
-#: usr/local/bin/kiro-audit:1731
+#: usr/local/bin/kiro-audit:1769
 msgid "Date"
 msgstr "Dátum"
 
-#: usr/local/bin/kiro-audit:1731
+#: usr/local/bin/kiro-audit:1769
 msgid "Host"
 msgstr "Gép"
 
-#: usr/local/bin/kiro-audit:1731
+#: usr/local/bin/kiro-audit:1769
 msgid "Virt"
 msgstr "Virtualizáció"
 
-#: usr/local/bin/kiro-audit:1746
+#: usr/local/bin/kiro-audit:1784
 #, sh-format
 msgid "$vm_type (virtual machine)"
 msgstr "$vm_type (virtuális gép)"
 
-#: usr/local/bin/kiro-audit:1785
+#: usr/local/bin/kiro-audit:1823
 msgid "Audit Summary"
 msgstr "Audit összegzés"
 
-#: usr/local/bin/kiro-audit:1796
+#: usr/local/bin/kiro-audit:1834
 #, sh-format
 msgid ""
 "Audit found $FAIL failure(s); $FIXED fix(es) applied — re-run to confirm"
@@ -313,22 +504,30 @@ msgstr ""
 "Az audit hibákat talált: $FAIL; alkalmazott javítások: $FIXED — futtasd újra "
 "a megerősítéshez"
 
-#: usr/local/bin/kiro-audit:1798
+#: usr/local/bin/kiro-audit:1836
 #, sh-format
 msgid "Audit completed with $FAIL failure(s)"
 msgstr "Audit befejezve, hibák: $FAIL"
 
-#: usr/local/bin/kiro-audit:1802
+#: usr/local/bin/kiro-audit:1840
 #, sh-format
 msgid "Audit completed with $WARN warning(s)"
 msgstr "Audit befejezve, figyelmeztetések: $WARN"
 
-#: usr/local/bin/kiro-audit:1806
-#, sh-format
-msgid "$name — all checks passed"
-msgstr "$name — minden ellenőrzés sikeres"
+#: usr/local/bin/kiro-audit:1842
+msgid "All checks passed: your system is healthy, there is nothing to do."
+msgstr "Minden ellenőrzés sikeres: a rendszered rendben van, nincs teendőd."
 
-#: usr/local/bin/kiro-audit:1812
+#: usr/local/bin/kiro-audit:1845
+#, sh-format
+msgid ""
+"kiro-audit can repair $FIXABLE of these itself. Run this in a terminal: kiro-"
+"audit --fix"
+msgstr ""
+"A kiro-audit ezek közül $FIXABLE elemet tud önállóan kijavítani. Futtasd ezt "
+"terminálban: kiro-audit --fix"
+
+#: usr/local/bin/kiro-audit:1851
 #, sh-format
 msgid ""
 "You are running on a virtual machine ($vm_type).\n"
@@ -2441,3 +2640,10 @@ msgstr "Rendszerjelentés létrehozása: $report_file"
 #, sh-format
 msgid "System report created: $report_file"
 msgstr "Rendszerjelentés létrehozva: $report_file"
+
+#~ msgid "Check and repair Kiro system integrity"
+#~ msgstr "Ellenőrizd és javítsd a Kiro-rendszer integritását"
+
+#, sh-format
+#~ msgid "$name — all checks passed"
+#~ msgstr "$name — minden ellenőrzés sikeres"

@@ -73,6 +73,7 @@ log_section() {
     echo
     echo "${GREEN}############################################################################${RESET}"
     echo "$1"
+    if [[ -n "${2:-}" ]]; then echo "${CYAN}$2${RESET}"; fi
     echo "${GREEN}############################################################################${RESET}"
     echo
 }
@@ -260,6 +261,7 @@ PASS=0
 FAIL=0
 WARN=0
 FIXED=0
+FIXABLE=0
 
 pass() {
     if [[ "${JSON_MODE}" == true ]]; then
@@ -320,8 +322,9 @@ apply_fix() {
                 echo "  ${RED}ERR${RESET}   fix failed: $*"
             fi
         fi
-    elif [[ "${JSON_MODE}" != true ]]; then
-        echo "  ${CYAN}FIX?${RESET}  --fix: ${msg}"
+    else
+        FIXABLE=$((FIXABLE + 1))
+        if [[ "${JSON_MODE}" != true ]]; then echo "  ${CYAN}FIX?${RESET}  --fix: ${msg}"; fi
     fi
 }
 
@@ -347,7 +350,8 @@ detect_kernels() {
 }
 
 check_kernel() {
-    log_section "$(_t "Kernel")"
+    log_section "$(_t "Kernel")" \
+        "$(_t "The core of the system: every installed kernel needs its boot files and headers.")"
 
     local -a kernels=()
     mapfile -t kernels < <(detect_kernels)
@@ -395,7 +399,8 @@ microcode_in_initramfs() {
 }
 
 check_microcode() {
-    log_section "$(_t "Microcode")"
+    log_section "$(_t "Microcode")" \
+        "$(_t "Fixes from Intel or AMD for your processor, loaded at every start.")"
 
     if [[ -f /boot/intel-ucode.img ]]; then
         pass "intel-ucode.img present in /boot"
@@ -413,7 +418,8 @@ check_microcode() {
 }
 
 check_mkinitcpio() {
-    log_section "$(_t "mkinitcpio")"
+    log_section "$(_t "mkinitcpio")" \
+        "$(_t "Builds the small system that starts your computer before the disk is opened.")"
 
     local hooks
     hooks=$(grep '^HOOKS=' /etc/mkinitcpio.conf | head -1)
@@ -452,7 +458,8 @@ check_mkinitcpio() {
 }
 
 check_audio() {
-    log_section "$(_t "Audio stack")"
+    log_section "$(_t "Audio stack")" \
+        "$(_t "PipeWire plays and records all sound.")"
 
     for pkg in pipewire pipewire-alsa pipewire-audio pipewire-pulse wireplumber; do
         pkg_installed "${pkg}" && pass "${pkg} installed" || fail "${pkg} missing"
@@ -462,7 +469,8 @@ check_audio() {
 }
 
 check_calamares_cleanup() {
-    log_section "$(_t "Calamares cleanup")"
+    log_section "$(_t "Calamares cleanup")" \
+        "$(_t "The installer and its open doors (automatic login, no password) must be gone after the installation.")"
 
     pkg_missing calamares              && pass "calamares binary removed"              || fail "calamares still installed"
     pkg_missing mkinitcpio-archiso     && pass "mkinitcpio-archiso removed"            || fail "mkinitcpio-archiso still installed"
@@ -523,7 +531,8 @@ check_calamares_cleanup() {
 }
 
 check_kiro_final_config() {
-    log_section "$(_t "kiro_final configuration")"
+    log_section "$(_t "kiro_final configuration")" \
+        "$(_t "Settings the installer writes at the end: safe folder permissions, editor, Bluetooth, package building.")"
 
     # /root permissions
     local root_perm
@@ -569,7 +578,8 @@ check_kiro_final_config() {
 }
 
 check_pacman_repos() {
-    log_section "$(_t "Pacman repositories")"
+    log_section "$(_t "Pacman repositories")" \
+        "$(_t "Where your software comes from, and whether its signatures are checked.")"
 
     grep -q '^\[nemesis_repo\]' /etc/pacman.conf && pass "nemesis_repo in pacman.conf" || fail "nemesis_repo missing from pacman.conf"
     grep -q '^\[chaotic-aur\]'  /etc/pacman.conf && pass "chaotic-aur in pacman.conf"  || fail "chaotic-aur missing from pacman.conf"
@@ -669,7 +679,8 @@ check_pacman_repos() {
 }
 
 check_desktop() {
-    log_section "$(_t "Desktop environments")"
+    log_section "$(_t "Desktop environments")" \
+        "$(_t "The desktops you can choose on the login screen.")"
 
     # Edition-agnostic: KIB can build any edition (XFCE, ohmychadwm, the TWMs, Budgie, …),
     # so we don't demand a specific desktop — we verify at least one valid login session
@@ -692,7 +703,8 @@ check_desktop() {
 }
 
 check_sddm() {
-    log_section "$(_t "SDDM")"
+    log_section "$(_t "SDDM")" \
+        "$(_t "The login screen.")"
 
     pkg_installed sddm && pass "sddm installed" || fail "sddm not installed"
     systemctl is-enabled sddm &>/dev/null && pass "sddm.service enabled" || fail "sddm.service not enabled"
@@ -772,7 +784,8 @@ check_wayland_desktop() {
     done
     (( ${#installed[@]} > 0 )) || return 0
 
-    log_section "$(_t "Wayland desktop")"
+    log_section "$(_t "Wayland desktop")" \
+        "$(_t "The Wayland desktop you are logged in to: bar, screen sharing and idle.")"
 
     for p in Hyprland niri wayfire; do
         pid=$(pgrep -o -x "$p" || true)
@@ -836,7 +849,8 @@ check_wayland_desktop() {
 }
 
 check_user_groups() {
-    log_section "$(_t "User groups")"
+    log_section "$(_t "User groups")" \
+        "$(_t "Groups give your user access to sound, video, printers, network and administration.")"
 
     local user
     user=$(getent passwd 1000 | cut -d: -f1)
@@ -855,7 +869,8 @@ check_user_groups() {
 }
 
 check_services() {
-    log_section "$(_t "Systemd services")"
+    log_section "$(_t "Systemd services")" \
+        "$(_t "Background programs that start with the computer. ananicy-cpp keeps the desktop smooth under load.")"
 
     for svc in NetworkManager sddm bluetooth; do
         if [[ "${svc}" == bluetooth ]] && extra_removed bluez; then
@@ -919,7 +934,8 @@ check_services() {
 }
 
 check_permissions() {
-    log_section "$(_t "Key file permissions")"
+    log_section "$(_t "Key file permissions")" \
+        "$(_t "Files with passwords may only be read by the system.")"
 
     local shadow_perm gshadow_perm
     shadow_perm=$(stat -c '%a' /etc/shadow   2>/dev/null || echo "missing")
@@ -952,7 +968,8 @@ check_permissions() {
 }
 
 check_dev_rel() {
-    log_section "$(_t "ISO version")"
+    log_section "$(_t "ISO version")" \
+        "$(_t "The Kiro ISO this system was installed from.")"
 
     if [[ -f /etc/dev-rel ]]; then
         pass "/etc/dev-rel present"
@@ -963,7 +980,8 @@ check_dev_rel() {
 }
 
 check_nvidia() {
-    log_section "$(_t "NVIDIA")"
+    log_section "$(_t "NVIDIA")" \
+        "$(_t "Whether the graphics driver fits your card.")"
 
     if lspci 2>/dev/null | grep -qi nvidia; then
         log_info "NVIDIA GPU detected"
@@ -986,7 +1004,8 @@ check_nvidia() {
 }
 
 check_chwd() {
-    log_section "$(_t "chwd driver install")"
+    log_section "$(_t "chwd driver install")" \
+        "$(_t "chwd chooses the drivers for your hardware during the installation.")"
 
     # The Calamares chwd module leaves this breadcrumb when it could not install
     # the detected driver profile (e.g. a profile package was missing from the
@@ -1006,7 +1025,8 @@ check_chwd() {
 }
 
 check_package_integrity() {
-    log_section "$(_t "Package integrity (pacman -Qk)")"
+    log_section "$(_t "Package integrity (pacman -Qk)")" \
+        "$(_t "Looks for missing files only. Repair in the ArchLinux Tweak Tool also finds changed files.")"
 
     local missing
     missing=$(pacman -Qk 2>/dev/null \
@@ -1030,7 +1050,8 @@ check_package_integrity() {
 }
 
 check_sysctl_security() {
-    log_section "$(_t "Sysctl security baseline")"
+    log_section "$(_t "Sysctl security baseline")" \
+        "$(_t "Kernel settings that make attacks harder.")"
 
     local key expected actual
     declare -A expected_values=(
@@ -1064,7 +1085,8 @@ check_sysctl_security() {
 }
 
 check_zram() {
-    log_section "$(_t "ZRAM")"
+    log_section "$(_t "ZRAM")" \
+        "$(_t "Compressed swap in memory: much faster than swap on a disk.")"
 
     pkg_installed zram-generator && pass "zram-generator installed" || fail "zram-generator not installed"
     [[ -f /etc/systemd/zram-generator.conf ]] && pass "zram-generator.conf present" || fail "zram-generator.conf missing"
@@ -1086,7 +1108,8 @@ check_zram() {
 }
 
 check_udev_rules() {
-    log_section "$(_t "Udev rules")"
+    log_section "$(_t "Udev rules")" \
+        "$(_t "Settings per type of hardware: disks, sound, network, USB, graphics card, laptop.")"
 
     # All rule files the edu-system-files package ships
     local expected_rules=(
@@ -1121,7 +1144,8 @@ check_udev_rules() {
 }
 
 check_systemd_dropins() {
-    log_section "$(_t "Systemd drop-ins")"
+    log_section "$(_t "Systemd drop-ins")" \
+        "$(_t "Kiro's own settings for services, logs and crash reports.")"
 
     local dropins=(
         /etc/systemd/system.conf.d/10-kiro-system.conf
@@ -1137,7 +1161,8 @@ check_systemd_dropins() {
 }
 
 check_modprobe_thp() {
-    log_section "$(_t "Modprobe & THP tuning")"
+    log_section "$(_t "Modprobe & THP tuning")" \
+        "$(_t "Settings for network cards, and for THP (Transparent Huge Pages): larger memory blocks for speed.")"
 
     local f
     for f in intel-ethernet.conf realtek-ethernet.conf; do
@@ -1151,7 +1176,8 @@ check_modprobe_thp() {
 
 check_hardening_tuning() {
     # 5 hardening / tuning items adopted 2026-05-28, each verified kernel-agnostic
-    log_section "$(_t "Hardening & tuning (2026-05-28)")"
+    log_section "$(_t "Hardening & tuning (2026-05-28)")" \
+        "$(_t "systemd-oomd closes a program before memory runs out; Intel ME access is off; Bluetooth works again after sleep.")"
 
     # 1. systemd-oomd — config drop-ins + active daemon
     local oomd_files=(
@@ -1250,7 +1276,8 @@ check_hardening_tuning() {
 
 
 check_resolved_config() {
-    log_section "$(_t "systemd-resolved configuration")"
+    log_section "$(_t "systemd-resolved configuration")" \
+        "$(_t "Finds the address of a website by its name (DNS).")"
 
     local drop_in
     drop_in=$(grep -rl 'MulticastDNS=no' /etc/systemd/resolved.conf /etc/systemd/resolved.conf.d/ 2>/dev/null | head -1 || true)
@@ -1263,7 +1290,7 @@ check_resolved_config() {
     local hosts_no
     hosts_no=$(grep -rl 'ReadEtcHosts=no' /etc/systemd/resolved.conf /etc/systemd/resolved.conf.d/ 2>/dev/null | head -1 || true)
     if [[ -n "${hosts_no}" ]]; then
-        pass "ReadEtcHosts=no set (${hosts_no}) — resolved skips hBlock hosts file"
+        pass "ReadEtcHosts=no set (${hosts_no}) — the system reads /etc/hosts itself, blocking with hBlock keeps working"
     else
         warn "ReadEtcHosts not disabled; resolved will parse /etc/hosts on every boot (slow with hBlock)"
     fi
@@ -1278,7 +1305,8 @@ check_resolved_config() {
 }
 
 check_tuned_profile() {
-    log_section "$(_t "tuned-ppd power profile")"
+    log_section "$(_t "tuned-ppd power profile")" \
+        "$(_t "The balance between speed and power use. Kiro starts with performance.")"
 
     # Source of truth on an installed Kiro system:
     #   /etc/tuned/ppd_base_profile must contain "performance"
@@ -1318,7 +1346,8 @@ check_tuned_profile() {
 }
 
 check_tumbler() {
-    log_section "$(_t "Tumbler / thumbnailing")"
+    log_section "$(_t "Tumbler / thumbnailing")" \
+        "$(_t "Makes the small previews in the file manager.")"
 
     # libgepub is only needed by tumbler (Xfce); a Plasma-only install has neither.
     if pkg_missing tumbler; then
@@ -1332,7 +1361,8 @@ check_tumbler() {
 }
 
 check_fonts() {
-    log_section "$(_t "Fonts")"
+    log_section "$(_t "Fonts")" \
+        "$(_t "Every font must be found, or icons show as boxes.")"
 
     if ! command -v fc-list &>/dev/null; then
         info "fontconfig not installed — font check not applicable"
@@ -1358,7 +1388,8 @@ check_fonts() {
 }
 
 check_failed_units() {
-    log_section "$(_t "Failed systemd units")"
+    log_section "$(_t "Failed systemd units")" \
+        "$(_t "Background programs that did not start.")"
 
     local failed_count
     failed_count=$(systemctl --failed --no-legend 2>/dev/null | wc -l)
@@ -1376,7 +1407,8 @@ check_failed_units() {
 }
 
 check_boot_and_updates() {
-    log_section "$(_t "Boot time and updates (info)")"
+    log_section "$(_t "Boot time and updates (info)")" \
+        "$(_t "For your information, nothing is judged here.")"
 
     local boot_summary
     boot_summary=$(systemd-analyze 2>/dev/null | head -1)
@@ -1392,7 +1424,8 @@ check_boot_and_updates() {
 }
 
 check_bootloader() {
-    log_section "$(_t "Bootloader")"
+    log_section "$(_t "Bootloader")" \
+        "$(_t "Starts Kiro when you turn the computer on.")"
 
     if [[ -d /sys/firmware/efi ]]; then
         pass "System booted via UEFI"
@@ -1428,7 +1461,8 @@ check_bootloader() {
 }
 
 check_btrfs_snapshots() {
-    log_section "$(_t "Btrfs snapshots")"
+    log_section "$(_t "Btrfs snapshots")" \
+        "$(_t "Copies of the system you can go back to. Only with the Btrfs file system.")"
 
     # Only meaningful on a btrfs root. On ext4/xfs/etc. (and on the live ISO, which
     # is not btrfs) the snapshot stack simply does not apply — pass and move on.
@@ -1508,7 +1542,8 @@ check_btrfs_snapshots() {
 }
 
 check_disk_format() {
-    log_section "$(_t "Disk format & encryption")"
+    log_section "$(_t "Disk format & encryption")" \
+        "$(_t "The file system of your disk, and whether the disk is encrypted.")"
 
     # The partitioning/filesystem layout is a user choice in the Calamares
     # partition step (ext4 or btrfs root, optional full-disk LUKS, optional
@@ -1523,8 +1558,8 @@ check_disk_format() {
     mapfile -t luks_devs < <(lsblk -rpno NAME,FSTYPE 2>/dev/null | awk '$2=="crypto_LUKS"{print $1}')
 
     if [[ ${#luks_devs[@]} -eq 0 ]]; then
-        info "Root filesystem: ${root_fs} (unencrypted)"
-        pass "No LUKS containers — unencrypted install (expected default)"
+        info "Root filesystem: ${root_fs}"
+        pass "Disk encryption: not used (it is a choice in the installer)"
         return
     fi
 
@@ -1618,7 +1653,8 @@ check_kiro_plasma() {
     # Only relevant on a Plasma install — silent no-op on the tiling/XFCE editions
     pkg_installed plasma-desktop || command -v plasmashell &>/dev/null || return 0
 
-    log_section "$(_t "Kiro Plasma theme/config")"
+    log_section "$(_t "Kiro Plasma theme/config")" \
+        "$(_t "The look and settings Kiro gives Plasma.")"
 
     local pkgs
     pkgs=$(pacman -Qq 2>/dev/null | grep '^kiro-plasma-' || true)
@@ -1724,7 +1760,9 @@ check_kiro_plasma() {
 # Main
 #####################################################################
 main() {
-    log_section "$(_t "Kiro ISO — Installed System Audit")"
+    local intro=""
+    [[ "${FIX_MODE}" == true ]] || intro="$(_t "This only checks your system, nothing is changed.")"
+    log_section "$(_t "Kiro ISO — Installed System Audit")" "${intro}"
     # Translated labels differ in length: pad them to the longest so the colons line up.
     # (by characters, not bytes: printf's width would misalign Cyrillic and CJK labels)
     local l_host l_kernel l_date l_virt l w=0
@@ -1801,14 +1839,15 @@ main() {
     elif [[ ${WARN} -gt 0 ]]; then
         log_warn "$(_tf 'Audit completed with $WARN warning(s)')"
     else
-        local name
-        name="$(basename "$0")"
-        log_success "$(_tf '$name — all checks passed')"
+        log_success "$(_t "All checks passed: your system is healthy, there is nothing to do.")"
+    fi
+    if [[ ${FIXABLE} -gt 0 ]]; then
+        log_info "$(_tf 'kiro-audit can repair $FIXABLE of these itself. Run this in a terminal: kiro-audit --fix')"
     fi
 
     # Keep this last: on a VM the failures above are mostly environment
     # artifacts, so reassure the user rather than let them panic.
-    if [[ "${is_vm}" == true ]]; then
+    if [[ "${is_vm}" == true && ${FAIL} -gt 0 ]]; then
         log_warn "$(_tf 'You are running on a virtual machine ($vm_type).
 kiro-audit is intended for real (bare-metal) hardware — the
 failures above are most likely VM / live-environment artifacts,
