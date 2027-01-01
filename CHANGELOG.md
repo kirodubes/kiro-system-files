@@ -2,6 +2,13 @@
 
 ## 2027.01.01
 
+### Kiro Lean comes with this package
+
+- **What Changed:** everybody who has Kiro or KiroTux gets Kiro Lean with a normal update. It makes an installed system lean: free 5.0 GB with one click, or choose
+  which apps go, and put everything back later.
+- **Technical Details:** `kiro-lean` is a new dependency in the package recipe, next to `virtual-machine-tweak-tool`.
+- **Files Modified:** the recipe only (`KIRO-PKG-BUILD-APPS`)
+
 ### Two keyboard layouts: the switch key keeps working after the next login
 
 - **What Changed:** on X11 desktops the key that switches between two keyboard layouts was gone after logging in again, whichever app or installer had
