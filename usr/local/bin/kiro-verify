@@ -138,7 +138,7 @@ check_config_files() {
         /etc/udev/rules.d/67-laptop-optimization.rules
         /etc/udev/rules.d/68-sound-power.rules
         /etc/X11/xorg.conf.d/30-touchpad.conf
-        /etc/X11/xorg.conf.d/99-killX.conf
+        /etc/X11/xorg.conf.d/00-a-killX.conf
         /etc/pacman.d/hooks/bootloader-systemd-boot.hook
         /usr/local/lib/kiro-common.sh
     )

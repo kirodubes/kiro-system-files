@@ -1,5 +1,16 @@
 # CHANGELOG
 
+## 2027.01.01
+
+### Two keyboard layouts: the switch key keeps working after the next login
+
+- **What Changed:** on X11 desktops the key that switches between two keyboard layouts was gone after logging in again, whichever app or installer had
+  saved it. It stays now. Ctrl+Alt+Backspace still ends the session.
+- **Technical Details:** `99-killX.conf` is now `00-a-killX.conf`. X uses the last `XkbOptions` it reads, so `terminate:ctrl_alt_bksp` in the old file
+  replaced the options that localectl writes to `00-keyboard.conf`. The new name sorts before that file. Tested with a virtual hardware keyboard on
+  picard (Ohmychadwm), with a new login each time: two layouts switch, and one layout keeps Ctrl+Alt+Backspace.
+- **Files Modified:** `etc/X11/xorg.conf.d/00-a-killX.conf` (renamed), `usr/local/bin/kiro-verify`
+
 ## 2026.12.31
 
 ### `kiro-audit` explains what it checks
