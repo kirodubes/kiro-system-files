@@ -1,0 +1,15 @@
+# Kiro override of hplip's launcher: its Icon= is a fixed path no icon theme can replace. TryExec= hides it
+# where hplip is not installed. Everything else is hplip's own.
+[Desktop Entry]
+Encoding=UTF-8
+Type=Application
+Name=HP Device Manager
+GenericName=Printer Management Application
+Comment=View device status, ink levels and perform maintenance.
+TryExec=/usr/bin/hp-toolbox
+Exec=hp-toolbox
+Icon=hplip
+Terminal=false
+Categories=Application;Utility;
+X-KDE-StartupNotify=false
+StartupNotify=false

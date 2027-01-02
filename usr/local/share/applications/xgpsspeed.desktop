@@ -1,0 +1,13 @@
+# Kiro override of gpsd's launcher: its Icon= is a fixed path no icon theme can replace. TryExec= hides it
+# where gpsd is not installed. Everything else is gpsd's own.
+[Desktop Entry]
+Encoding=UTF-8
+Name=xgpsspeed
+GenericName=GPS speedometer
+Comment=Display GPS speed from a gpsd daemon
+TryExec=/usr/bin/xgpsspeed
+Exec=xgpsspeed
+Icon=gpsd-logo
+Terminal=false
+Type=Application
+Categories=Application;Maps;Utility;

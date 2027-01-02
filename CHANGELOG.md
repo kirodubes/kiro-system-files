@@ -2,6 +2,13 @@
 
 ## 2027.01.02
 
+### HP and GPS programs take the icon theme
+
+- **What Changed:** HP Device Manager, HP Scan, xgps and xgpsspeed kept their own picture, whatever icon theme was chosen. They follow the theme now.
+- **Technical Details:** their launchers name a picture file by its full path. Ours name an icon that Surfn, Surfn Kiro and Papirus have (`hplip`,
+  `scanner`, `gpsd-logo`), with `TryExec` so that they only show where the program is installed.
+- **Files Modified:** `usr/local/share/applications/hplip.desktop`, `hp-uiscan.desktop`, `xgps.desktop`, `xgpsspeed.desktop` (new)
+
 ### LSHW is in the menu only where it can start
 
 - **What Changed:** the menu showed LSHW on systems without the `lshw` package, and clicking it did nothing. It is hidden there now.
