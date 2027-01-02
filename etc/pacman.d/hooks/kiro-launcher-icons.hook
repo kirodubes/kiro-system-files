@@ -1,0 +1,18 @@
+# hplip, gpsd and lshw name a picture by its full path in their launchers, so no icon theme can replace it. This gives
+# them an icon name that Surfn, Surfn Kiro, Surfn Ink and Papirus have, in the program's own launcher: where the program
+# is not installed there is no launcher, also in menus that ignore TryExec (DankMaterialShell, 2027-01-02).
+[Trigger]
+Type = Path
+Operation = Install
+Operation = Upgrade
+Target = usr/share/applications/hplip.desktop
+Target = usr/share/applications/hp-uiscan.desktop
+Target = usr/share/applications/xgps.desktop
+Target = usr/share/applications/xgpsspeed.desktop
+Target = usr/share/applications/gtk-lshw.desktop
+Target = etc/pacman.d/hooks/kiro-launcher-icons.hook
+
+[Action]
+Description = Letting the icon theme draw the HP, GPS and LSHW launchers...
+When = PostTransaction
+Exec = /bin/sh -c 'cd /usr/share/applications || exit 0; for p in hplip=hplip hp-uiscan=scanner xgps=gpsd-logo xgpsspeed=gpsd-logo gtk-lshw=hwinfo; do f="${p%%=*}.desktop"; [ -f "$f" ] && sed -i "s|^Icon=/.*|Icon=${p#*=}|" "$f"; done; exit 0'
