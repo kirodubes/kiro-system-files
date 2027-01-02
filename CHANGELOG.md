@@ -1,5 +1,13 @@
 # CHANGELOG
 
+## 2027.01.02
+
+### LSHW is in the menu only where it can start
+
+- **What Changed:** the menu showed LSHW on systems without the `lshw` package, and clicking it did nothing. It is hidden there now.
+- **Technical Details:** `TryExec=/usr/bin/gtk-lshw` in our launcher. Menus leave out an entry whose `TryExec` program is missing.
+- **Files Modified:** `usr/local/share/applications/gtk-lshw.desktop`
+
 ## 2027.01.01
 
 ### Kiro Lean comes with this package
