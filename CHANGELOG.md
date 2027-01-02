@@ -2,6 +2,17 @@
 
 ## 2027.01.02
 
+### The AUR check warns about lookalike names
+
+- **What Changed:** when you build a little-used AUR package whose name is one letter away from a well-known one (`gogle-chrome`, `parru`, `firefx`), paru and yay
+  now show a warning with the name you probably meant. Such names are used to spread malware. It never stops a build.
+- **Technical Details:** the rule is CachyOS's `similarName`, with less noise: packages with 10 votes or more are never questioned, and Arch's own packages
+  only count from 7 letters. Measured on 12,000 little-used AUR packages: 1% gets the warning, against 2.4% with the plain rule. The well-known names are the
+  AUR packages with 50 votes or more (a list in this package, 1729 names) and everything in core and extra. Refresh the list with
+  `tools/update-aur-popular-names.py`. The check takes under a second.
+- **Files Modified:** `usr/local/bin/kiro-aur-check`, `usr/share/kiro/aur-popular-names` (new), `tools/update-aur-popular-names.py` (new),
+  `usr/share/man/man8/kiro-aur-check.8`, `po/` (line numbers only)
+
 ### HP, GPS and LSHW: right icon, and only where the program is installed
 
 - **What Changed:** HP Device Manager, HP Scan, xgps, xgpsspeed and LSHW follow the icon theme. Version 27.01-04 of this morning also showed the HP and GPS

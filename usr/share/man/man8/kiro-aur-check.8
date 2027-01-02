@@ -15,7 +15,9 @@ with
 downloading and running a script, reading keys, passwords or browser data, unverified
 sources, services enabled from an install script, and more. Nothing from the package is
 executed. It then adds the package's AUR history: orphaned, maintainer changed, less than
-30 days old, very few votes.
+30 days old, very few votes. It also warns when the name of a rarely used package is one letter
+away from a well-known one, such as gogle-chrome for google-chrome: lookalike names catch typing
+mistakes.
 .PP
 On Kiro, paru runs it before every AUR build through
 .B PreBuildCommand
@@ -57,6 +59,9 @@ confirmed).
 .TP
 .I /usr/bin/cachyos-pi-scan
 The scanner (package cachyos-pi-scan). Without it nothing is checked and the build goes on.
+.TP
+.I /usr/share/kiro/aur-popular-names
+The most used AUR packages, for the lookalike name check.
 .TP
 .I /usr/local/lib/kiro-common.sh
 Shared library.

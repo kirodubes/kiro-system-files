@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kiro-system-files\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-31 05:20+0100\n"
+"POT-Creation-Date: 2026-12-31 05:23+0100\n"
 "PO-Revision-Date: 2026-11-03 00:00+0100\n"
 "Last-Translator: Kiro\n"
 "Language-Team: Kiro\n"
@@ -536,7 +536,7 @@ msgstr ""
 "live,\n"
 "non da un'installazione danneggiata."
 
-#: usr/local/bin/kiro-aur-check:124
+#: usr/local/bin/kiro-aur-check:185
 #, sh-format
 msgid ""
 "The installed version $installed is not in the AUR history of this package, "
@@ -546,24 +546,24 @@ msgstr ""
 "pacchetto, quindi non ci sono modifiche da mostrare (normale per i pacchetti "
 "-git)."
 
-#: usr/local/bin/kiro-aur-check:133
+#: usr/local/bin/kiro-aur-check:194
 #, sh-format
 msgid ""
 "The package files have not changed since the installed version $installed."
 msgstr ""
 "I file del pacchetto non sono cambiati dalla versione installata $installed."
 
-#: usr/local/bin/kiro-aur-check:136
+#: usr/local/bin/kiro-aur-check:197
 #, sh-format
 msgid "Changes since the installed version $installed:"
 msgstr "Modifiche dalla versione installata $installed:"
 
-#: usr/local/bin/kiro-aur-check:144
+#: usr/local/bin/kiro-aur-check:205
 #, sh-format
 msgid "$more more lines. Read them all with: $where"
 msgstr "Altre $more righe. Leggile tutte con: $where"
 
-#: usr/local/bin/kiro-aur-check:174
+#: usr/local/bin/kiro-aur-check:235
 #, sh-format
 msgid ""
 "Dangerous lines found and nobody to ask: the build of $pkgbase is stopped."
@@ -572,12 +572,12 @@ msgstr ""
 "$pkgbase è stata fermata."
 
 #. Translators: keep [y/N] and the answer keys y/N as they are
-#: usr/local/bin/kiro-aur-check:179
+#: usr/local/bin/kiro-aur-check:240
 #, sh-format
 msgid "Continue building $pkgbase anyway? [y/N]"
 msgstr "Continuare comunque la compilazione di $pkgbase? [y/N]"
 
-#: usr/local/bin/kiro-aur-check:200 usr/local/bin/kiro-aur-check-notice:111
+#: usr/local/bin/kiro-aur-check:261 usr/local/bin/kiro-aur-check-notice:111
 #: usr/local/bin/kiro-calamares-log:177 usr/local/bin/kiro-chroot:1006
 #: usr/local/bin/kiro-diag:388 usr/local/bin/kiro-enable-ssh:55
 #: usr/local/bin/kiro-fix-gpg-conf:49 usr/local/bin/kiro-fix-mirrors:49
@@ -594,12 +594,12 @@ msgstr "Continuare comunque la compilazione di $pkgbase? [y/N]"
 msgid "Unknown option:"
 msgstr "Opzione sconosciuta:"
 
-#: usr/local/bin/kiro-aur-check:210
+#: usr/local/bin/kiro-aur-check:271
 #, sh-format
 msgid "AUR check: $pkgbase"
 msgstr "Controllo AUR: $pkgbase"
 
-#: usr/local/bin/kiro-aur-check:213
+#: usr/local/bin/kiro-aur-check:274
 msgid ""
 "cachyos-pi-scan is not installed, so nothing was checked. Install it with: "
 "sudo pacman -S cachyos-pi-scan"
@@ -607,17 +607,17 @@ msgstr ""
 "cachyos-pi-scan non è installato, quindi non è stato controllato nulla. "
 "Installalo con: sudo pacman -S cachyos-pi-scan"
 
-#: usr/local/bin/kiro-aur-check:225
+#: usr/local/bin/kiro-aur-check:286
 msgid "A reading aid, not a guarantee: read the PKGBUILD before you trust it."
 msgstr ""
 "Un aiuto alla lettura, non una garanzia: leggi il PKGBUILD prima di fidarti."
 
-#: usr/local/bin/kiro-aur-check:230
+#: usr/local/bin/kiro-aur-check:291
 #, sh-format
 msgid "Build of $pkgbase stopped."
 msgstr "Compilazione di $pkgbase fermata."
 
-#: usr/local/bin/kiro-aur-check:235
+#: usr/local/bin/kiro-aur-check:296
 msgid "The PKGBUILD could not be read, so it was not checked."
 msgstr ""
 "Non è stato possibile leggere il PKGBUILD, quindi non è stato controllato."
